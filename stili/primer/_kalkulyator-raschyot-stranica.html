@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ритм года · образец стиля «Калькулятор с расчётом»</title>
+<meta name="description" content="Образец: бесплатный расчёт ритма года по дате рождения и мини-курс на 5 дней. Тексты и цифры условные">
+<meta name="theme-color" content="#24232B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<!--STYLE-->
+</head>
+<body>
+<!-- ОБРАЗЕЦ стиля «Калькулятор с расчётом»: тема «ритм года» условная, методика и цифры придуманы для показа -->
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#top"><i></i>Ритм года</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#raschyot">Расчёт</a><a href="#programma">Программа</a><a href="#dlya-kogo">Для кого</a><a href="#cena">Цена</a><a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="btn" href="#raschyot">Мой ритм</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" id="raschyot">
+  <div class="dial" aria-hidden="true">
+    <svg viewBox="0 0 720 720"><g class="d-spin">
+      <circle class="d-thin" cx="360" cy="360" r="300"/>
+      <circle class="d-ticks" cx="360" cy="360" r="270"/>
+      <circle class="d-main" cx="360" cy="360" r="270"/>
+      <circle class="d-dash" cx="360" cy="360" r="230"/>
+      <circle class="d-thin" cx="360" cy="360" r="160"/>
+      <circle class="d-ring" cx="360" cy="360" r="90"/>
+    </g></svg>
+    <svg viewBox="0 0 720 720"><g class="d-run"><circle class="d-dot" cx="360" cy="60" r="10"/><circle class="d-dot2" cx="360" cy="200" r="5"/></g></svg>
+  </div>
+  <div class="stars" aria-hidden="true">
+    <i style="left:6%;top:14%"></i><i style="left:42%;top:8%;animation-delay:1s"></i><i style="left:30%;top:88%;animation-delay:2s"></i><i style="left:52%;top:62%;animation-delay:.5s"></i><i style="left:12%;top:72%;animation-delay:3s"></i><i style="left:88%;top:10%;animation-delay:1.5s"></i>
+  </div>
+  <div class="in">
+    <div class="hero-txt">
+      <span class="eyebrow">Бесплатный расчёт по дате рождения · образец</span>
+      <h1>Узнай <span class="pl">свой ритм</span> года <span class="v">по дате рождения</span></h1>
+      <p class="sub">Какой ритм ведёт тебя сейчас, до какого месяца он с тобой и что придёт следом</p>
+      <ul class="bul">
+        <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Твоё число ритма и точный срок</li>
+        <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Сильные стороны и на что обратить внимание</li>
+        <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Одно действие, которое стоит сделать сегодня</li>
+      </ul>
+    </div>
+
+    <form class="calc" id="kalk" novalidate autocomplete="off">
+      <h2>Посчитай свой ритм</h2>
+      <p class="hint">Введи дату рождения цифрами</p>
+      <div class="fields">
+        <div class="field"><label for="dd">День</label><input id="dd" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="ДД" aria-label="День рождения"></div>
+        <div class="field"><label for="mm">Месяц</label><input id="mm" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="ММ" aria-label="Месяц рождения"></div>
+        <div class="field"><label for="yy">Год</label><input id="yy" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="ГГГГ" aria-label="Год рождения"></div>
+      </div>
+      <div class="err" role="alert"></div>
+      <button class="btn" type="submit">Узнать свой ритм <span class="arr">→</span></button>
+      <p class="small">Без регистрации. Дата никуда не отправляется, расчёт идёт в твоём браузере</p>
+      <div class="ld" aria-live="polite">
+        <div class="ld-top"><span class="ld-dot"></span><span class="t">Считаю</span><b>0%</b></div>
+        <div class="ld-bar"><i></i></div>
+        <ul class="ld-steps"></ul>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band res-sec" id="rezultat" aria-live="polite">
+  <div class="in">
+    <div class="res">
+      <div class="res-top">
+        <div class="arc"><b data-r="n">0</b><small>ритм <span data-r="n"></span> из <span data-r="max"></span></small></div>
+        <div class="res-name">
+          <span class="k">Ритм твоего года</span>
+          <h2 data-r="nazv"></h2>
+          <p class="till">Этот ритм с тобой до <b data-r="do"></b></p>
+          <p class="per">Твой период: <span data-r="period"></span></p>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="box"><h3>Сильные стороны</h3><ul data-r="plus"></ul></div>
+        <div class="box warn"><h3>На что обратить внимание</h3><ul data-r="minus"></ul></div>
+        <p class="soft">Узнала себя во втором списке? <b>С тобой всё в порядке.</b> Это свойство ритма, а не характера, и на него можно влиять действиями</p>
+      </div>
+
+      <div class="act">
+        <span class="c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span>
+        <div><span class="k">Одно действие на сегодня</span><p data-r="deystvie"></p></div>
+      </div>
+
+      <div class="next">
+        <span class="n" data-r="next-n"></span>
+        <div>
+          <span class="k">Следующий ритм</span>
+          <h3><span data-r="next-n"></span> <span data-r="next-nazv"></span>, с <span data-r="next-s"></span></h3>
+          <div class="lock" aria-hidden="true"><i style="width:46%"></i><i style="width:30%"></i><i style="width:62%"></i><i style="width:24%"></i></div>
+          <p>Что он принесёт и как к нему подготовиться, разбираем на мини-курсе</p>
+        </div>
+      </div>
+
+      <div class="res-cta">
+        <p class="t">Ты посчитала свой ритм, поэтому для тебя мини-курс за 990₽ вместо 1.990₽ ещё <b data-timer>02:00:00</b></p>
+        <a class="btn" href="#cena">Хочу разобрать весь год <span class="arr">→</span></a>
+        <p class="note">Образец: методика расчёта и тексты условные, их заменяет автор</p>
+        <p class="note">Не является медицинской, психологической или финансовой консультацией. 18+</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nachalo" style="padding-top:clamp(20px,4vw,40px)">
+  <div class="in">
+    <div class="bridge rv">
+      <div>
+        <span class="eyebrow">Это только начало</span>
+        <h2>Ты узнала <em>один ритм</em>. На мини-курсе разберём весь твой год</h2>
+        <p>В какие месяцы действовать, а где притормозить. Как идут дела и отношения в каждом ритме. Как пройти смену ритма мягко. И на выходе - твой личный план на 12 месяцев</p>
+      </div>
+      <div class="year" data-mesyacy="tekushchiy" aria-hidden="true">
+        <span>янв</span><span>фев</span><span>мар</span><span>апр</span><span>май</span><span>июн</span><span>июл</span><span>авг</span><span>сен</span><span>окт</span><span>ноя</span><span>дек</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="programma">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Мини-курс «Ритм года» · 5 дней</span>
+      <h2 class="h2">Что будет <em>на курсе</em></h2>
+      <p class="lead">Каждый день короткий урок и задание на твоей дате. К пятому дню у тебя на руках план на год, расписанный по месяцам</p>
+    </div>
+    <div class="days">
+      <div class="day rv"><div class="n">День<b>1</b></div><div><h3>Как читать свой ритм</h3><p>Откуда берётся число, как найти текущий ритм и следующий</p></div><span class="tag">основа</span></div>
+      <div class="day rv"><div class="n">День<b>2</b></div><div><h3>Дела и деньги</h3><p>Когда запускать новое, а когда закреплять то, что уже есть</p></div><span class="tag">дела</span></div>
+      <div class="day rv"><div class="n">День<b>3</b></div><div><h3>Отношения</h3><p>Как ритм года влияет на близких и что с этим делать на практике</p></div><span class="tag">близкие</span></div>
+      <div class="day rv"><div class="n">День<b>4</b></div><div><h3>Смена ритма</h3><p>Как заранее увидеть смену и пройти её мягко: что завершить, что отложить</p></div><span class="tag">переходы</span></div>
+      <div class="day rv"><div class="n">День<b>5</b></div><div><h3>План на 12 месяцев</h3><p>Собираем твой год по месяцам: где действовать, где отдыхать</p></div><span class="tag">твой план</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dlya-kogo">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Для кого</span>
+      <h2 class="h2">Узнаёшь <em>себя</em>?</h2>
+    </div>
+    <div class="who">
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Хочешь понимать, когда действовать</h3><p>И когда лучше переждать, а не тратить силы впустую</p></div>
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 7-9 11-9-11z"/><path d="M3 10h18"/></svg></span><h3>Любишь планировать</h3><p>И хочешь видеть год целиком, а не по одной неделе</p></div>
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></span><h3>Работаешь с людьми</h3><p>И хочешь добавить клиентам расчёт на год как отдельную услугу</p></div>
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2-4 4-6 8-6s6 2 8 6"/><circle cx="12" cy="6" r="2.5"/></svg></span><h3>Год идёт тяжело</h3><p>Хочешь понять, что сейчас происходит и сколько ещё так будет</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight" id="ostanetsya">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">На выходе</span>
+      <h2 class="h2">Что у тебя <em>останется</em> после курса</h2>
+    </div>
+    <div class="get">
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><h3>План на 12 месяцев</h3><p>По месяцам: где действовать, где закреплять, где отдыхать</p></div></div>
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="line"><b></b></div></div><div><h3>Карта твоих ритмов</h3><p>Какой ритм сейчас, какой следующий и когда смена</p></div></div>
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="join"><span>6</span><em>→</em><span>7</span></div></div><div><h3>Как проходить смену</h3><p>Что делать в последние недели ритма, чтобы переход прошёл мягко</p></div></div>
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="chk"><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div></div></div><div><h3>Навык считать близким</h3><p>Сможешь посчитать ритм родным, подругам или клиентам</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight" id="avtor">
+  <div class="in">
+    <div class="author rv">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.4 4.3-6.6 8-6.6s6.8 2.2 8 6.6"/></svg><small>Место для фото</small></div>
+      <div class="txt">
+        <span class="eyebrow">Кто ведёт</span>
+        <h2 class="h2">Имя <em>ведущей</em></h2>
+        <ul class="facts"><li>Здесь 3-4 факта о ведущей: опыт в теме</li><li>Сколько расчётов и разборов уже провела</li><li>Своя история: как пришла к этому делу</li><li>Что меняется у учениц после работы с ней</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="cena">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Участие</span>
+      <h2 class="h2">Разбери <em>свой год</em> за 5 дней</h2>
+    </div>
+    <div class="price">
+      <div class="pcard rv">
+        <span class="tag"><span class="offer-only">Твоя цена после расчёта</span><span class="regular-only">Обычная цена</span></span>
+        <h3>Мини-курс «Ритм года»</h3>
+        <div class="sums"><span class="now offer-only">990₽</span><span class="now regular-only">1.990₽</span><span class="old offer-only">1.990₽</span></div>
+        <div class="timer offer-only">Цена держится ещё <b data-timer>02:00:00</b></div>
+        <p class="pstate regular-only">Посчитай свой ритм выше - откроется цена 990₽ на 2 часа. <a href="#raschyot">Посчитать</a></p>
+        <ul>
+          <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>5 уроков и заданий на твоей дате</li>
+          <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Разбор дел и отношений по ритмам</li>
+          <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Личный план на 12 месяцев</li>
+        </ul>
+        <a class="btn" href="#cena">Хочу на курс <span class="arr">→</span></a>
+      </div>
+      <div class="pside">
+        <div class="row rv"><b>Старт</b><span>Дата будет объявлена</span></div>
+        <div class="row rv"><b>Формат</b><span>Онлайн, 5 дней: урок и задание каждый день</span></div>
+        <div class="row rv"><b>Что нужно</b><span>Только дата рождения и телефон или компьютер</span></div>
+        <div class="row rv"><b>Возврат</b><span>По условиям оферты</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="voprosy">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Вопросы</span>
+      <h2 class="h2">Частые <em>вопросы</em></h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>А если я никогда этим не занималась?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Подойдёт. Всё считаем на твоей дате, заучивать формулы не нужно</p></details>
+      <details class="rv"><summary>Сколько времени нужно в день?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Образец ответа: 30-40 минут на урок и задание. Точное время автор укажет здесь</p></details>
+      <details class="rv"><summary>Будут ли записи?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Образец ответа: да, уроки в записи. Срок доступа автор укажет здесь</p></details>
+      <details class="rv"><summary>Что если мне не подойдёт?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Возврат по условиям оферты. Ссылка на оферту есть внизу страницы</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="final">
+  <div class="in">
+    <div class="final rv">
+      <div class="ringm" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="r1" cx="60" cy="60" r="50"/><circle class="r2" cx="60" cy="60" r="50"/><circle class="r3" cx="60" cy="60" r="12"/></svg></div>
+      <h2 class="h2">Знать свой год <em>заранее</em> спокойнее, чем угадывать</h2>
+      <p class="lead">Посчитай ритм бесплатно, а весь год разберём вместе на курсе</p>
+      <div class="btns">
+        <a class="btn" href="#cena">Хочу на курс <span class="arr">→</span></a>
+        <a class="btn quiet" href="#raschyot">Посчитать ритм</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- подвал: фишка podval, обезличенный образец -->
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="https://t.me/primer_school" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@primer_school</a>
+    </div>
+    <div class="pd-cab"><span>Уже оплатили и ищете уроки?</span><a href="#" target="_blank" rel="noopener">Вход в личный кабинет <span aria-hidden="true">&#8594;</span></a></div>
+    <p class="pd-note">*Инстаграм принадлежит компании Meta, признанной экстремистской организацией на территории РФ</p>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#" target="_blank" rel="noopener">Публичная оферта</a>
+      <a href="#" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на размещение отзывов</a>
+      <a href="#" target="_blank" rel="noopener">Отзывы клиентов</a>
+    </nav>
+    <p>&#169; ИП Образцова Анна Сергеевна (образец) · ИНН 000000000000 · ОГРНИП 000000000000000 · e-mail hello@primer.ru</p>
+    <p>2022-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+
+<!-- МЕТОДИКА ОБРАЗЦА (условная): сумма всех цифр даты, свёрнутая до 1-22; 6 текстов по кругу.
+     Ученица заменяет функцию chislo и таблицу tipy своими - подробности в templates/kalkulyator-raschyot/bloki.html -->
+<script>
+window.KALK = {
+  max: 22,
+  chislo: function (d, m, y) {
+    var s = String(d) + m + y, n = 0;
+    for (var i = 0; i < s.length; i++) n += +s[i];
+    while (n > 22) n = String(n).split('').reduce(function (a, c) { return a + (+c); }, 0);
+    return n || 22;
+  },
+  sleduyushchee: function (n) { return n % 22 + 1; },
+  tipy: [
+    { nazv: 'Искра', plus: ['Легко начинать новое и заражать идеей других', 'Решения приходят быстро и точно', 'Хорошо идут короткие проекты'], minus: ['Начать пять дел и не закончить ни одного', 'Торопить тех, кто думает медленнее'], deystvie: 'Выбери одно начатое дело и сделай в нём следующий шаг до вечера' },
+    { nazv: 'Росток', plus: ['Всё, во что вкладываешься, растёт медленно, но верно', 'Хорошо учиться и пробовать новое', 'Люди охотно помогают советом'], minus: ['Ждать быстрого результата и бросать', 'Сравнивать себя с теми, кто начал раньше'], deystvie: 'Запиши один маленький шаг и повторяй его каждый день неделю' },
+    { nazv: 'Опора', plus: ['Хорошо даются планы, порядок и договорённости', 'Можно навести порядок в деньгах и делах', 'Тебе доверяют и на тебя опираются'], minus: ['Тащить всё самой и не просить помощи', 'Застревать в контроле мелочей'], deystvie: 'Отдай одну задачу другому человеку и не переделывай за ним' },
+    { nazv: 'Волна', plus: ['Много движения: встречи, поездки, новые люди', 'Легко перестраиваться под обстоятельства', 'Хорошее время для перемен'], minus: ['Метаться между вариантами', 'Уставать от темпа и не замечать этого'], deystvie: 'Поставь в календарь один свободный вечер и никому его не отдавай' },
+    { nazv: 'Тишина', plus: ['Видишь суть там, где другие видят суету', 'Хорошо думается и пишется', 'Пауза даёт ответы'], minus: ['Закрыться от людей', 'Думать вместо того, чтобы делать'], deystvie: 'Побудь час без телефона и запиши, что для тебя сейчас по-настоящему важно' },
+    { nazv: 'Урожай', plus: ['Время собирать результаты прошлых усилий', 'Хорошо подводить итоги и благодарить', 'Легче принимать помощь и деньги'], minus: ['Обесценивать то, что уже сделано', 'Сразу хвататься за новое, не порадовавшись'], deystvie: 'Запиши три вещи, которые получились у тебя за этот год' }
+  ],
+  shagi: ['Складываю цифры даты {data}', 'Сворачиваю сумму до числа ритма', 'Ищу твой ритм в году', 'Смотрю, какой ритм придёт следом', 'Собираю расшифровку под тебя'],
+  gotovo: 'Ритм посчитан',
+  dlitelnost: 3600,
+  oferMinut: 120,
+  demo: '14.07.1992'
+};
+</script>
+<!--MOTION-->
+</body>
+</html>

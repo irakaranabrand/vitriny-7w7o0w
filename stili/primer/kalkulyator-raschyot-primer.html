@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ритм года · образец стиля «Калькулятор с расчётом»</title>
+<meta name="description" content="Образец: бесплатный расчёт ритма года по дате рождения и мини-курс на 5 дней. Тексты и цифры условные">
+<meta name="theme-color" content="#24232B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+/* Стиль «Калькулятор с расчётом» · скилл sayt-stili
+   Светлый фон + тёмные плашки. Первый экран с формой «посчитай», полоса расчёта с шагами,
+   результат со светящимся числом, тизер следующего периода, оффер с таймером, продающие блоки.
+   Цвета только через переменные :root, их подставляет scripts/sobrat.py */
+:root{
+  /* Палитра подставляется сборщиком scripts/sobrat.py из 5 цветов ученицы.
+     Здесь стартовая «Сливки и графит», чтобы шаблон открывался и без сборки */
+  --bg:#F4F0EA; --bg2:#EAE6E1; --paper:#FBF9F7; --card:#FFFFFF;
+  --ink:#1F1E24; --ink2:#36353A; --muted:#77747A; --line:#D8D4D0;
+  --acc:#8EB6FF; --acc-l:#B5CFFF; --acc-d:#7495D1; --acc-ink:#405273; --acc-50:#EEF4FF; --acc-rgb:142 182 255; --spark-h:219;
+  --ins:#2F55D4;
+  --dark:#24232B; --dark2:#33323A; --dark3:#19181E; --dark-line:#45444B;
+  --on-dark:#F4F0EA; --on-dark-mute:#ABA7A5; --on-dark-2:#D5D1CD;
+  --fd:'Oswald',system-ui,sans-serif; --fb:'Manrope',system-ui,sans-serif;
+  --r:18px; --r-lg:26px; --pill:999px;
+  --sh:0 2px 8px rgba(0,0,0,.04),0 14px 34px rgba(0,0,0,.07);
+  --glow:0 0 0 1px rgb(var(--acc-rgb) / .55),0 0 18px rgb(var(--acc-rgb) / .35),inset 0 0 14px rgb(var(--acc-rgb) / .08);
+  --ez:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fd);font-weight:700;text-transform:uppercase;line-height:1.08;margin:0;letter-spacing:.01em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+ul{margin:0;padding:0;list-style:none}
+svg{display:block}
+.in{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative}
+.band{padding-block:clamp(60px,9vw,110px);position:relative}
+.dark{background:var(--dark);color:var(--on-dark)}
+.band.tight{padding-top:0}
+/* режим одного блока (витрина, ?blok=id): блоку без верхнего отступа возвращаем воздух */
+html.kalk-odin .band.tight,html.kalk-odin #nachalo{padding-top:clamp(40px,5vw,64px)!important}
+html.kalk-odin .res-sec{padding-top:clamp(30px,4vw,48px)}
+
+/* ---------- надзаголовок с чертой, заголовок со вставкой ---------- */
+.eyebrow{font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ins);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+.dark .eyebrow{color:var(--acc)}
+.h2{font-size:clamp(30px,5vw,54px)}
+.h2 em,.h2-em{font-style:normal;color:var(--ins)}
+.dark .h2 em{color:var(--acc);text-shadow:0 0 18px rgb(var(--acc-rgb) / .45)}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:62ch}
+.dark .lead{color:var(--on-dark-mute)}
+.head{display:grid;gap:16px;margin-bottom:clamp(30px,5vw,54px)}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;padding:18px 30px;border-radius:var(--pill);background:var(--acc);color:var(--ink);border:0;cursor:pointer;box-shadow:0 10px 26px rgb(var(--acc-rgb) / .45);transition:transform .25s var(--ez),box-shadow .25s var(--ez);text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgb(var(--acc-rgb) / .6)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ins);outline-offset:3px}
+.btn .arr{transition:transform .25s var(--ez)}.btn:hover .arr{transform:translateX(4px)}
+.btn.quiet{background:transparent;box-shadow:none;border:2px solid currentColor;color:inherit;font-size:14px;padding:12px 20px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+/* ---------- шапка ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:11px}
+.logo{font-family:var(--fd);font-weight:700;font-size:18px;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:.03em;min-width:0}
+.logo i{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--acc);position:relative}
+.logo i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--acc)}
+.nav{display:flex;gap:22px;font-weight:600;font-size:14.5px}
+.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--ink)}
+.top .btn{padding:10px 18px;font-size:14px;box-shadow:none;flex:none}
+@media (max-width:860px){.nav{display:none}}
+
+/* ================= ПЕРВЫЙ ЭКРАН С ФОРМОЙ ================= */
+.hero{position:relative;overflow:hidden;padding-block:clamp(34px,6vw,80px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero-txt{display:grid;gap:22px;min-width:0;position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,6.4vw,76px);line-height:1.06}
+/* вставка на плашке акцента + вставка цветом. Плашка ниже строки шрифта, чтобы строки не налезали друг на друга */
+.hero h1 .pl{background:linear-gradient(var(--acc),var(--acc)) 0 60%/100% 70% no-repeat;padding:0 .12em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 .v{color:var(--ins)}
+.hero .sub{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:40ch}
+.bul{display:grid;gap:10px}
+.bul li{display:flex;gap:12px;align-items:center;font-weight:600}
+.ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:var(--ink);font-weight:800;font-size:15px;line-height:1}
+.ic svg{width:15px;height:15px}
+.bul .ic{width:28px;height:28px}
+.bul .ic svg{width:14px;height:14px}
+
+/* циферблат за формой: медленно вращается, точка бежит по кругу */
+.dial{position:absolute;right:-180px;top:50%;width:720px;height:720px;transform:translateY(-50%);pointer-events:none;z-index:0}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial .d-spin{animation:spin 120s linear infinite;transform-origin:360px 360px}
+.dial .d-run{animation:spin 18s linear infinite;transform-origin:360px 360px}
+.dial .d-thin{stroke:var(--line);stroke-width:1;fill:none}
+.dial .d-ticks{stroke:var(--ink);stroke-opacity:.22;stroke-width:12;stroke-dasharray:1.6 24.907;fill:none}
+.dial .d-main{stroke:var(--acc);stroke-width:22;stroke-dasharray:3 209.06;fill:none}
+.dial .d-dash{stroke:var(--acc);stroke-width:3;stroke-dasharray:2 10;fill:none}
+.dial .d-ring{stroke:var(--acc);stroke-width:3;fill:none}
+.dial .d-dot{fill:var(--acc)}
+.dial .d-dot2{fill:var(--ins)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--acc);animation:tw 4s ease-in-out infinite}
+.stars i:nth-child(2n){width:3px;height:3px;background:var(--ink);opacity:.25}
+@keyframes tw{50%{transform:scale(1.8);opacity:.4}}
+
+/* ---------- карточка-форма ---------- */
+.calc{position:relative;z-index:2;background:var(--card);border:3px solid var(--acc);border-radius:var(--r-lg);padding:clamp(22px,3vw,34px);box-shadow:var(--sh);display:grid;gap:18px;min-width:0}
+.calc h2{font-size:clamp(24px,2.6vw,30px)}
+.calc .hint{font-size:14.5px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:10px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input{width:100%;min-width:0;font-family:var(--fd);font-weight:700;font-size:28px;letter-spacing:.06em;text-align:center;padding:12px 6px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);-moz-appearance:textfield}
+.field input::placeholder{color:var(--muted);opacity:.45}
+.field input:focus{border-color:var(--acc);background:var(--card);outline:none;box-shadow:0 0 0 4px rgb(var(--acc-rgb) / .28)}
+.calc .btn{width:100%}
+.err{display:none;background:var(--acc-50);color:var(--ink);border-left:4px solid var(--ins);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600}
+.err.on{display:block}
+.calc .small{font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ---------- тёмная полоса расчёта: проценты + шаги загораются по очереди ---------- */
+.ld{display:none;padding:18px 20px;border-radius:18px;background:var(--dark);color:var(--on-dark)}
+.ld.on{display:block;animation:ldIn .35s ease}
+@keyframes ldIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ld-top{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px}
+.ld-top .t{flex:1;min-width:0}
+.ld-top b{color:var(--acc);font-family:var(--fd);font-size:22px;font-variant-numeric:tabular-nums}
+.ld-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:ldPulse 1s ease-in-out infinite}
+@keyframes ldPulse{50%{opacity:.35;transform:scale(.8)}}
+.ld-bar{margin-top:12px;height:10px;border-radius:10px;background:var(--dark-line);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--acc-d),var(--acc),var(--acc-l));box-shadow:0 0 12px rgb(var(--acc-rgb) / .8);transition:width .25s linear}
+.ld-steps{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--on-dark-mute)}
+.ld-steps li{padding-left:22px;position:relative;margin-top:5px;transition:color .3s}
+.ld-steps li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--on-dark-mute);transition:background .3s,border-color .3s,box-shadow .3s}
+.ld-steps li.done{color:var(--on-dark)}
+.ld-steps li.done::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 8px var(--acc)}
+.calc.busy .small{display:none}
+
+@media (max-width:900px){
+  .hero .in{grid-template-columns:minmax(0,1fr);gap:18px}
+  .dial{width:520px;height:520px;right:-300px;top:260px;transform:none;opacity:.35}
+  .hero-txt{display:contents}
+  .hero-txt>*{position:relative;z-index:2}
+  .hero .bul{order:3;margin-top:6px}
+  .calc{order:2}
+  .stars{display:none}
+}
+
+/* ================= РЕЗУЛЬТАТ ================= */
+.res-sec{display:none;padding-top:clamp(20px,4vw,40px);padding-bottom:clamp(30px,5vw,60px)}
+.res-sec.on{display:block}
+.res{display:grid;gap:20px}
+.res-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center;background:var(--dark);color:var(--on-dark);border-radius:var(--r-lg);padding:clamp(26px,4vw,44px);position:relative;overflow:hidden}
+.res-top::after{content:"";position:absolute;width:420px;height:420px;left:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgb(var(--acc-rgb) / .18),transparent 65%);pointer-events:none}
+.arc{position:relative;z-index:1;width:clamp(130px,18vw,180px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:var(--glow);border:3px solid var(--acc);margin:14px}
+.arc b{font-family:var(--fd);font-weight:700;font-size:clamp(64px,9vw,92px);line-height:1;color:var(--acc);text-shadow:0 0 22px rgb(var(--acc-rgb) / .6)}
+.arc::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgb(var(--acc-rgb) / .5);animation:spin 40s linear infinite}
+.arc small{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:var(--pill);white-space:nowrap}
+.res-name{display:grid;gap:10px;min-width:0;position:relative;z-index:1}
+.res-name .k{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.res-name h2{font-size:clamp(32px,4.6vw,52px)}
+.res-name .till{font-size:clamp(17px,2vw,21px);font-weight:600}
+.res-name .till b{color:var(--acc)}
+.res-name .per{font-size:14.5px;color:var(--on-dark-mute)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--card);border:3px solid var(--acc);border-radius:var(--r-lg);padding:clamp(20px,3vw,30px);display:grid;gap:14px;align-content:start;min-width:0}
+.box h3{font-size:22px}
+.box li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.box li+li{margin-top:10px}
+.box li .ic{margin-top:-2px}
+/* восклицательный знак в обводке акцента */
+.box.warn .ic{background:transparent;border:2.5px solid var(--acc);color:var(--ink);font-family:var(--fd);font-size:16px}
+.soft{background:var(--acc-50);border-radius:var(--r);padding:18px 22px;font-size:17px;font-weight:600;grid-column:1/-1}
+.soft b{color:var(--ins)}
+.act{background:var(--acc);color:var(--ink);border-radius:var(--r-lg);padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;position:relative;overflow:hidden}
+.act::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 66%);transform:translateX(-100%);animation:shine 5s ease-in-out infinite 1.2s;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+.act .c{width:54px;height:54px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--ink)}
+.act .c svg{width:26px;height:26px}
+.act .k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.act p{font-size:clamp(17px,2vw,20px);font-weight:700}
+.next{background:var(--dark);color:var(--on-dark);border-radius:var(--r-lg);padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;box-shadow:var(--glow)}
+.next .n{width:76px;height:76px;border-radius:50%;border:2px dashed var(--acc);display:grid;place-items:center;font-family:var(--fd);font-size:36px;color:var(--acc)}
+.next .k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.next h3{font-size:clamp(20px,2.6vw,26px);margin:4px 0 10px}
+/* размытые строки-заглушки: тизер того, что откроется на продукте */
+.lock{display:flex;gap:8px;flex-wrap:wrap;filter:blur(1.4px)}
+.lock i{height:12px;border-radius:6px;background:var(--dark-line);display:block;animation:lockGlow 2.4s ease-in-out infinite}
+.lock i:nth-child(2n){animation-delay:.6s}
+@keyframes lockGlow{50%{background:var(--dark2)}}
+.next p{color:var(--on-dark-mute);font-size:15px;margin-top:10px}
+.res-cta{display:grid;gap:12px;justify-items:center;text-align:center;padding-top:8px}
+.res-cta .t{font-weight:700;font-size:clamp(17px,1.8vw,19px);max-width:46ch}
+.res-cta .t b{color:var(--ins);font-family:var(--fd);font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:12.5px;color:var(--muted);text-align:center;max-width:70ch;margin:0 auto;line-height:1.5}
+.res.show>*{animation:resIn .7s var(--ez) both}
+.res.show>*:nth-child(2){animation-delay:.1s}.res.show>*:nth-child(3){animation-delay:.2s}.res.show>*:nth-child(4){animation-delay:.3s}.res.show>*:nth-child(5){animation-delay:.4s}.res.show>*:nth-child(6){animation-delay:.5s}
+@keyframes resIn{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:760px){
+  .cols{grid-template-columns:1fr}
+  .res-top{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .next{grid-template-columns:1fr;justify-items:start}
+}
+
+/* ================= «ЭТО ТОЛЬКО НАЧАЛО»: сетка ячеек, текущая выделена ================= */
+.bridge{background:var(--card);border:3px solid var(--acc);border-radius:var(--r-lg);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,48px);align-items:center}
+.bridge h2{font-size:clamp(28px,4vw,44px);margin-top:14px}
+.bridge h2 em{font-style:normal;color:var(--ins)}
+.bridge p{color:var(--muted);margin-top:14px;font-size:17px}
+.year{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.year span{aspect-ratio:1.3;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--muted);text-transform:uppercase;animation:mon 6s ease-in-out infinite}
+.year span.me{background:var(--acc);border-color:var(--acc);color:var(--ink);animation:none;box-shadow:0 6px 18px rgb(var(--acc-rgb) / .5);position:relative}
+.year span.me::after{content:"ты здесь";position:absolute;top:-10px;right:-6px;background:var(--dark);color:var(--on-dark);font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:var(--pill);white-space:nowrap}
+@keyframes mon{0%,100%{background:transparent}40%,55%{background:var(--acc-50);border-color:var(--acc);color:var(--ink)}}
+@media (max-width:820px){.bridge{grid-template-columns:1fr}}
+
+/* ================= «ЧТО БУДЕТ»: тёмный блок с днями-строками ================= */
+.days{display:grid;gap:14px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--dark2);border:1px solid var(--dark-line);border-radius:var(--r);padding:22px 26px;transition:box-shadow .3s var(--ez),border-color .3s var(--ez)}
+.day:hover{box-shadow:var(--glow);border-color:transparent}
+.day .n{font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-mute)}
+.day .n b{display:grid;place-items:center;width:62px;height:62px;margin-top:4px;border-radius:14px;background:var(--acc);color:var(--ink);font-size:38px;line-height:1;letter-spacing:0;box-shadow:0 0 18px rgb(var(--acc-rgb) / .45)}
+.day h3{font-size:clamp(20px,2.4vw,26px)}
+.day p{color:var(--on-dark-mute);font-size:15.5px;margin-top:6px}
+.day .tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:var(--pill);border:1px solid var(--acc);color:var(--acc);white-space:nowrap}
+@media (max-width:700px){.day{grid-template-columns:1fr;gap:10px;padding:20px}.day .n{display:flex;align-items:center;gap:12px}.day .n b{width:48px;height:48px;font-size:30px;margin:0}.day .tag{justify-self:start}}
+
+/* ================= «УЗНАЁШЬ СЕБЯ?»: 4 карточки с иконками ================= */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.w{background:var(--card);border:3px solid var(--acc);border-radius:var(--r-lg);padding:24px;display:grid;gap:14px;align-content:start;transition:transform .3s var(--ez),box-shadow .3s var(--ez);min-width:0}
+.w:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.w .ic{width:48px;height:48px}
+.w .ic svg{width:24px;height:24px}
+.w h3{font-size:20px;line-height:1.15}
+.w p{color:var(--muted);font-size:15.5px}
+@media (max-width:980px){.who{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.who{grid-template-columns:1fr}}
+
+/* ================= «ЧТО ОСТАНЕТСЯ»: карточки с мини-иллюстрациями ================= */
+.get{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.g{background:var(--card);border:3px solid var(--acc);border-radius:var(--r-lg);padding:24px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;min-width:0}
+.g h3{font-size:21px;line-height:1.15}
+.g p{color:var(--muted);font-size:15.5px;margin-top:8px}
+.mini{height:130px;border-radius:16px;background:var(--dark);position:relative;overflow:hidden;display:grid;place-items:center}
+/* мини 1: календарь, ячейки загораются по очереди */
+.cal{display:grid;grid-template-columns:repeat(4,18px);gap:6px}
+.cal i{width:18px;height:18px;border-radius:5px;background:var(--dark-line);animation:cal 4.8s ease-in-out infinite}
+.cal i:nth-child(2){animation-delay:.3s}.cal i:nth-child(3){animation-delay:.6s}.cal i:nth-child(4){animation-delay:.9s}.cal i:nth-child(5){animation-delay:1.2s}.cal i:nth-child(6){animation-delay:1.5s}.cal i:nth-child(7){animation-delay:1.8s}.cal i:nth-child(8){animation-delay:2.1s}.cal i:nth-child(9){animation-delay:2.4s}.cal i:nth-child(10){animation-delay:2.7s}.cal i:nth-child(11){animation-delay:3s}.cal i:nth-child(12){animation-delay:3.3s}
+@keyframes cal{0%,100%{background:var(--dark-line)}20%,60%{background:var(--acc);box-shadow:0 0 10px rgb(var(--acc-rgb) / .6)}}
+/* мини 2: шкала, по которой идёт точка */
+.line{position:relative;width:110px;height:4px;border-radius:4px;background:var(--dark-line)}
+.line::before,.line::after{content:"";position:absolute;top:-6px;width:2px;height:16px;background:var(--on-dark-mute)}
+.line::before{left:33%}.line::after{left:66%}
+.line b{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px rgb(var(--acc-rgb) / .8);animation:walk 5s ease-in-out infinite}
+@keyframes walk{0%{left:0}45%,55%{left:66%}100%{left:100%}}
+/* мини 3: переход одного числа в другое */
+.join{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-size:26px;color:var(--acc)}
+.join span{width:50px;height:50px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center}
+.join span:last-child{animation:pulse 2s ease-out infinite}
+.join em{font-style:normal;color:var(--on-dark-mute);font-size:18px;animation:arrow 2s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(var(--acc-rgb) / .6)}100%{box-shadow:0 0 0 16px rgb(var(--acc-rgb) / 0)}}
+@keyframes arrow{50%{transform:translateX(4px)}}
+/* мини 4: чек-лист, галочки ставятся по очереди */
+.chk{display:grid;gap:9px}
+.chk div{display:flex;gap:8px;align-items:center}
+.chk i{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc);animation:tick 4.5s steps(1) infinite}
+.chk div:nth-child(2) i{animation-delay:.9s}.chk div:nth-child(3) i{animation-delay:1.8s}
+.chk s{display:block;height:8px;border-radius:4px;background:var(--dark-line);width:70px}
+.chk div:nth-child(2) s{width:56px}.chk div:nth-child(3) s{width:80px}
+@keyframes tick{0%{background:transparent}20%,90%{background:var(--acc)}100%{background:transparent}}
+@media (max-width:820px){.get{grid-template-columns:1fr}}
+@media (max-width:460px){.g{grid-template-columns:1fr}.mini{height:110px}}
+
+/* ================= ВЕДУЩИЙ ================= */
+.author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ph{width:clamp(200px,26vw,300px);aspect-ratio:1;border-radius:50%;border:3px solid var(--acc);background:var(--card);display:grid;place-items:center;position:relative;margin:14px}
+.ph::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed var(--acc);animation:spin 60s linear infinite}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ph svg{width:38%;height:38%;color:var(--line)}
+.ph small{position:absolute;bottom:14%;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.author .txt{min-width:0}
+.author h2{margin-top:14px}
+.facts{display:grid;gap:10px;margin-top:20px;background:var(--card);border:2px dashed var(--acc);border-radius:var(--r);padding:20px 22px}
+.facts li{display:flex;gap:10px;color:var(--ink2)}
+.facts li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-top:9px}
+@media (max-width:760px){.author{grid-template-columns:1fr;justify-items:center}.author .txt{width:100%}}
+
+/* ================= ТАРИФ С ЦЕНОЙ И ТАЙМЕРОМ ================= */
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:stretch}
+.pcard{background:var(--card);color:var(--ink);border-radius:var(--r-lg);padding:clamp(24px,4vw,42px);display:grid;gap:18px;align-content:start;border:3px solid var(--acc);min-width:0}
+.pcard .tag{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ins)}
+.pcard h3{font-size:clamp(26px,3.4vw,36px)}
+.sums{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sums .now{font-family:var(--fd);font-weight:700;font-size:clamp(54px,8vw,84px);line-height:1;font-variant-numeric:tabular-nums}
+.sums .old{font-family:var(--fd);font-size:clamp(24px,3vw,32px);color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ins);text-decoration-thickness:3px}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--dark);color:var(--on-dark);border-radius:14px;padding:12px 16px;font-weight:600;font-size:15px}
+.timer b{font-family:var(--fd);font-size:24px;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.04em;text-shadow:0 0 12px rgb(var(--acc-rgb) / .5)}
+.pstate{font-size:15px;color:var(--muted)}
+.pstate a{color:var(--ink);font-weight:700}
+.pcard li{display:flex;gap:12px;font-size:16px}
+.pcard li+li{margin-top:10px}
+.pcard .btn{width:100%;font-size:19px;padding:20px}
+.pside{display:grid;gap:12px;align-content:start}
+.pside .row{background:var(--dark2);border:1px solid var(--dark-line);color:var(--on-dark);border-radius:var(--r);padding:20px 22px;display:grid;gap:4px}
+.pside .row b{font-family:var(--fd);font-size:18px;text-transform:uppercase;color:var(--acc);letter-spacing:.03em}
+.pside .row span{color:var(--on-dark-mute);font-size:15px}
+@media (max-width:820px){.price{grid-template-columns:1fr}}
+/* цена со скидкой видна после расчёта (класс offer-on у html), обычная - до него */
+.offer-only{display:none!important}
+html.offer-on .offer-only{display:revert!important}
+html.offer-on .timer.offer-only{display:flex!important}
+html.offer-on .sums .offer-only{display:inline!important}
+html.offer-on .regular-only{display:none!important}
+
+/* ================= ВОПРОСЫ ================= */
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--card);border:3px solid var(--acc);border-radius:var(--r);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:800;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pl{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-family:var(--fd);font-size:22px;transition:transform .3s var(--ez)}
+.faq details[open] summary .pl{transform:rotate(45deg)}
+.faq .a{padding:0 22px 20px;color:var(--muted)}
+.faq details[open] .a{animation:resIn .4s var(--ez)}
+
+/* ================= ФИНАЛ ================= */
+.final{text-align:center;display:grid;gap:22px;justify-items:center;position:relative}
+.final .h2{max-width:20ch}
+.final .ringm{width:120px;height:120px}
+.final .ringm svg{width:100%;height:100%;animation:spin 60s linear infinite}
+.final .ringm .r1{stroke:var(--acc);stroke-width:8;stroke-dasharray:1 3.909;opacity:.8;fill:none}
+.final .ringm .r2{stroke:var(--acc);stroke-width:14;stroke-dasharray:2 37.27;fill:none}
+.final .ringm .r3{fill:var(--acc);filter:drop-shadow(0 0 10px rgb(var(--acc-rgb) / .8))}
+.final .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+
+/* подвал - общая фишка templates/_fishki/podval, сборщик подключает её сам */
+
+@media (max-width:480px){.hero h1{font-size:36px;line-height:1.1}.hero .sub{font-size:16px}.bul li{font-size:15.5px}.eyebrow{font-size:11.5px}.field input{font-size:24px}.top .btn{padding:9px 14px;font-size:13px}}
+
+/* ---------- появление при прокрутке ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ez),transform .7s var(--ez)}
+.js .rv.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* Фишка «Подвал с документами» · скилл sayt-stili. Подходит к любому стилю.
+   Светлый блок помощи (оплата, кабинет, приписка про Meta) + тёмный тесный подвал с документами и реквизитами.
+   Цвета только через переменные сборщика */
+.podval,.podval *{box-sizing:border-box}
+.podval{font-family:var(--fb,'Manrope',system-ui,sans-serif);-webkit-font-smoothing:antialiased}
+.podval p,.podval nav{margin:0}
+.podval .pd-w{max-width:1100px;margin:0 auto;padding:0 16px}
+.podval .pd-svet{background:var(--bg);color:var(--ink);padding:44px 0 34px}
+.podval .pd-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:0 auto;max-width:820px;text-align:center;font-weight:600;font-size:16px;line-height:1.5;background:var(--paper);border:1px dashed var(--acc-d);border-radius:14px;padding:18px 22px}
+.podval .pd-tg{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--acc);border-radius:100px;padding:8px 16px}
+.podval .pd-tg svg{width:18px;height:18px}
+.podval .pd-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:22px auto 0;text-align:center;font-weight:600;font-size:16px}
+.podval .pd-cab a{display:inline-flex;align-items:center;gap:.5em;background:var(--acc);color:var(--ink);font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.02em;font-size:15px;padding:.8em 1.4em;border-radius:12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.podval .pd-cab a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.podval .pd-note{margin:24px auto 0;max-width:820px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+.podval .pd-ft{background:var(--dark);color:var(--on-dark-mute);font-size:13px;line-height:1.55;text-align:center;padding:20px 0 18px}
+.podval .pd-docs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:10px}
+.podval .pd-docs a{color:var(--on-dark);text-decoration:none;border-bottom:1px solid rgb(var(--acc-rgb) / .6)}
+.podval .pd-docs a:hover{color:var(--acc)}
+.podval .pd-ft p{margin-top:4px}
+
+/* Фишка «Окно согласия на cookie» · скилл sayt-stili. Обязательна на каждом сайте (152-ФЗ: cookie - персональные данные).
+   Карточка справа внизу, на телефоне полоса во всю ширину снизу. Цвета только через переменные сборщика */
+.cookie{position:fixed;right:30px;bottom:30px;z-index:100001;max-width:340px;font-family:var(--fb,'Manrope',system-ui,sans-serif)}
+.cookie[hidden]{display:none!important}
+.cookie .ck-in{position:relative;background:var(--card);color:var(--ink);border-radius:16px;padding:20px 26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.28);border:1px solid var(--line);text-align:center;animation:ck-up .5s cubic-bezier(.2,.7,.2,1) both}
+.cookie .ck-t{font-weight:600;font-size:14px;line-height:1.5;margin:0 0 14px}
+.cookie .ck-t a{color:var(--ins);text-decoration:none;border-bottom:1px solid currentColor}
+.cookie .ck-ok{display:inline-block;font:800 13px/1 var(--fb,'Manrope',system-ui,sans-serif);text-transform:uppercase;letter-spacing:.03em;background:var(--acc);color:var(--ink);border:0;border-radius:30px;padding:12px 20px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cookie .ck-ok:hover{transform:translateY(-1px);box-shadow:0 6px 18px -6px var(--acc)}
+.cookie .ck-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:transparent;cursor:pointer;color:var(--ink);opacity:.55;font-size:18px;line-height:1}
+.cookie .ck-x:hover{opacity:1}
+@keyframes ck-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (max-width:960px){
+  .cookie{left:0;right:0;bottom:0;max-width:100%}
+  .cookie .ck-in{border-radius:16px 16px 0 0;padding:16px 14px 18px}
+  .cookie .ck-x{display:none}
+}
+/* в витрине (?blok=cookie) окно стоит на месте, а не прилипает к углу */
+.cookie.ck-static{position:static;max-width:380px;margin:40px auto}
+@media (prefers-reduced-motion:reduce){.cookie .ck-in{animation:none}}
+
+:root{--bg:#F4F0EA;--bg2:#EAE7E1;--paper:#FBF9F7;--card:#FFFFFF;--ink:#1F1E24;--ink2:#39373C;--muted:#787677;--line:#D8D5D0;--acc:#8EB6FF;--acc-l:#B6D0FF;--acc-d:#7495D1;--acc-ink:#405273;--acc-50:#F0F6FF;--acc-rgb:142 182 255;--spark-h:219;--ins:#2F55D4;--dark:#24232B;--dark2:#33323A;--dark3:#19181E;--dark-line:#45444B;--on-dark:#F4F0EA;--on-dark-mute:#ABA8A7;--on-dark-2:#D7D3CF;}
+</style>
+<script>/*sobrat-blok*/(function(){var m=/[?&#]blok=([\w-]+)/.exec(location.search+location.hash);if(!m)return;
+var id=m[1],d=document.documentElement;d.classList.add('blok-mode');
+var s=document.createElement('style');s.textContent='html.blok-mode,html.blok-mode body{overflow:hidden!important;height:auto!important;min-height:0!important;scroll-behavior:auto!important}html.blok-mode .blok-skryt{display:none!important}html.blok-mode #'+id+'{margin-top:0!important;margin-bottom:0!important}';
+document.head.appendChild(s);
+function go(){var el=document.getElementById(id);if(!el)return;
+var n=el;while(n&&n!==document.body){var p=n.parentElement;if(!p)break;
+for(var i=0;i<p.children.length;i++){var c=p.children[i];if(c!==n&&!/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(c.tagName))c.classList.add('blok-skryt')}
+if(p!==document.body){p.style.padding='0';p.style.margin='0'}n=p}
+function h(){var r=Math.ceil(el.getBoundingClientRect().height);try{parent.postMessage({blok:id,blokH:r},'*')}catch(e){}}
+h();addEventListener('load',h);setTimeout(h,600);setTimeout(h,2000);
+if(window.ResizeObserver)new ResizeObserver(h).observe(el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script>
+</head>
+<body>
+<!-- ОБРАЗЕЦ стиля «Калькулятор с расчётом»: тема «ритм года» условная, методика и цифры придуманы для показа -->
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#top"><i></i>Ритм года</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#raschyot">Расчёт</a><a href="#programma">Программа</a><a href="#dlya-kogo">Для кого</a><a href="#cena">Цена</a><a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="btn" href="#raschyot">Мой ритм</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" id="raschyot">
+  <div class="dial" aria-hidden="true">
+    <svg viewBox="0 0 720 720"><g class="d-spin">
+      <circle class="d-thin" cx="360" cy="360" r="300"/>
+      <circle class="d-ticks" cx="360" cy="360" r="270"/>
+      <circle class="d-main" cx="360" cy="360" r="270"/>
+      <circle class="d-dash" cx="360" cy="360" r="230"/>
+      <circle class="d-thin" cx="360" cy="360" r="160"/>
+      <circle class="d-ring" cx="360" cy="360" r="90"/>
+    </g></svg>
+    <svg viewBox="0 0 720 720"><g class="d-run"><circle class="d-dot" cx="360" cy="60" r="10"/><circle class="d-dot2" cx="360" cy="200" r="5"/></g></svg>
+  </div>
+  <div class="stars" aria-hidden="true">
+    <i style="left:6%;top:14%"></i><i style="left:42%;top:8%;animation-delay:1s"></i><i style="left:30%;top:88%;animation-delay:2s"></i><i style="left:52%;top:62%;animation-delay:.5s"></i><i style="left:12%;top:72%;animation-delay:3s"></i><i style="left:88%;top:10%;animation-delay:1.5s"></i>
+  </div>
+  <div class="in">
+    <div class="hero-txt">
+      <span class="eyebrow">Бесплатный расчёт по дате рождения · образец</span>
+      <h1>Узнай <span class="pl">свой ритм</span> года <span class="v">по дате рождения</span></h1>
+      <p class="sub">Какой ритм ведёт тебя сейчас, до какого месяца он с тобой и что придёт следом</p>
+      <ul class="bul">
+        <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Твоё число ритма и точный срок</li>
+        <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Сильные стороны и на что обратить внимание</li>
+        <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Одно действие, которое стоит сделать сегодня</li>
+      </ul>
+    </div>
+
+    <form class="calc" id="kalk" novalidate autocomplete="off">
+      <h2>Посчитай свой ритм</h2>
+      <p class="hint">Введи дату рождения цифрами</p>
+      <div class="fields">
+        <div class="field"><label for="dd">День</label><input id="dd" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="ДД" aria-label="День рождения"></div>
+        <div class="field"><label for="mm">Месяц</label><input id="mm" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="ММ" aria-label="Месяц рождения"></div>
+        <div class="field"><label for="yy">Год</label><input id="yy" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="ГГГГ" aria-label="Год рождения"></div>
+      </div>
+      <div class="err" role="alert"></div>
+      <button class="btn" type="submit">Узнать свой ритм <span class="arr">→</span></button>
+      <p class="small">Без регистрации. Дата никуда не отправляется, расчёт идёт в твоём браузере</p>
+      <div class="ld" aria-live="polite">
+        <div class="ld-top"><span class="ld-dot"></span><span class="t">Считаю</span><b>0%</b></div>
+        <div class="ld-bar"><i></i></div>
+        <ul class="ld-steps"></ul>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band res-sec" id="rezultat" aria-live="polite">
+  <div class="in">
+    <div class="res">
+      <div class="res-top">
+        <div class="arc"><b data-r="n">0</b><small>ритм <span data-r="n"></span> из <span data-r="max"></span></small></div>
+        <div class="res-name">
+          <span class="k">Ритм твоего года</span>
+          <h2 data-r="nazv"></h2>
+          <p class="till">Этот ритм с тобой до <b data-r="do"></b></p>
+          <p class="per">Твой период: <span data-r="period"></span></p>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="box"><h3>Сильные стороны</h3><ul data-r="plus"></ul></div>
+        <div class="box warn"><h3>На что обратить внимание</h3><ul data-r="minus"></ul></div>
+        <p class="soft">Узнала себя во втором списке? <b>С тобой всё в порядке.</b> Это свойство ритма, а не характера, и на него можно влиять действиями</p>
+      </div>
+
+      <div class="act">
+        <span class="c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span>
+        <div><span class="k">Одно действие на сегодня</span><p data-r="deystvie"></p></div>
+      </div>
+
+      <div class="next">
+        <span class="n" data-r="next-n"></span>
+        <div>
+          <span class="k">Следующий ритм</span>
+          <h3><span data-r="next-n"></span> <span data-r="next-nazv"></span>, с <span data-r="next-s"></span></h3>
+          <div class="lock" aria-hidden="true"><i style="width:46%"></i><i style="width:30%"></i><i style="width:62%"></i><i style="width:24%"></i></div>
+          <p>Что он принесёт и как к нему подготовиться, разбираем на мини-курсе</p>
+        </div>
+      </div>
+
+      <div class="res-cta">
+        <p class="t">Ты посчитала свой ритм, поэтому для тебя мини-курс за 990₽ вместо 1.990₽ ещё <b data-timer>02:00:00</b></p>
+        <a class="btn" href="#cena">Хочу разобрать весь год <span class="arr">→</span></a>
+        <p class="note">Образец: методика расчёта и тексты условные, их заменяет автор</p>
+        <p class="note">Не является медицинской, психологической или финансовой консультацией. 18+</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nachalo" style="padding-top:clamp(20px,4vw,40px)">
+  <div class="in">
+    <div class="bridge rv">
+      <div>
+        <span class="eyebrow">Это только начало</span>
+        <h2>Ты узнала <em>один ритм</em>. На мини-курсе разберём весь твой год</h2>
+        <p>В какие месяцы действовать, а где притормозить. Как идут дела и отношения в каждом ритме. Как пройти смену ритма мягко. И на выходе - твой личный план на 12 месяцев</p>
+      </div>
+      <div class="year" data-mesyacy="tekushchiy" aria-hidden="true">
+        <span>янв</span><span>фев</span><span>мар</span><span>апр</span><span>май</span><span>июн</span><span>июл</span><span>авг</span><span>сен</span><span>окт</span><span>ноя</span><span>дек</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="programma">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Мини-курс «Ритм года» · 5 дней</span>
+      <h2 class="h2">Что будет <em>на курсе</em></h2>
+      <p class="lead">Каждый день короткий урок и задание на твоей дате. К пятому дню у тебя на руках план на год, расписанный по месяцам</p>
+    </div>
+    <div class="days">
+      <div class="day rv"><div class="n">День<b>1</b></div><div><h3>Как читать свой ритм</h3><p>Откуда берётся число, как найти текущий ритм и следующий</p></div><span class="tag">основа</span></div>
+      <div class="day rv"><div class="n">День<b>2</b></div><div><h3>Дела и деньги</h3><p>Когда запускать новое, а когда закреплять то, что уже есть</p></div><span class="tag">дела</span></div>
+      <div class="day rv"><div class="n">День<b>3</b></div><div><h3>Отношения</h3><p>Как ритм года влияет на близких и что с этим делать на практике</p></div><span class="tag">близкие</span></div>
+      <div class="day rv"><div class="n">День<b>4</b></div><div><h3>Смена ритма</h3><p>Как заранее увидеть смену и пройти её мягко: что завершить, что отложить</p></div><span class="tag">переходы</span></div>
+      <div class="day rv"><div class="n">День<b>5</b></div><div><h3>План на 12 месяцев</h3><p>Собираем твой год по месяцам: где действовать, где отдыхать</p></div><span class="tag">твой план</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dlya-kogo">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Для кого</span>
+      <h2 class="h2">Узнаёшь <em>себя</em>?</h2>
+    </div>
+    <div class="who">
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Хочешь понимать, когда действовать</h3><p>И когда лучше переждать, а не тратить силы впустую</p></div>
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 7-9 11-9-11z"/><path d="M3 10h18"/></svg></span><h3>Любишь планировать</h3><p>И хочешь видеть год целиком, а не по одной неделе</p></div>
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></span><h3>Работаешь с людьми</h3><p>И хочешь добавить клиентам расчёт на год как отдельную услугу</p></div>
+      <div class="w rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2-4 4-6 8-6s6 2 8 6"/><circle cx="12" cy="6" r="2.5"/></svg></span><h3>Год идёт тяжело</h3><p>Хочешь понять, что сейчас происходит и сколько ещё так будет</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight" id="ostanetsya">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">На выходе</span>
+      <h2 class="h2">Что у тебя <em>останется</em> после курса</h2>
+    </div>
+    <div class="get">
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><h3>План на 12 месяцев</h3><p>По месяцам: где действовать, где закреплять, где отдыхать</p></div></div>
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="line"><b></b></div></div><div><h3>Карта твоих ритмов</h3><p>Какой ритм сейчас, какой следующий и когда смена</p></div></div>
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="join"><span>6</span><em>→</em><span>7</span></div></div><div><h3>Как проходить смену</h3><p>Что делать в последние недели ритма, чтобы переход прошёл мягко</p></div></div>
+      <div class="g rv"><div class="mini" aria-hidden="true"><div class="chk"><div><i></i><s></s></div><div><i></i><s></s></div><div><i></i><s></s></div></div></div><div><h3>Навык считать близким</h3><p>Сможешь посчитать ритм родным, подругам или клиентам</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight" id="avtor">
+  <div class="in">
+    <div class="author rv">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.4 4.3-6.6 8-6.6s6.8 2.2 8 6.6"/></svg><small>Место для фото</small></div>
+      <div class="txt">
+        <span class="eyebrow">Кто ведёт</span>
+        <h2 class="h2">Имя <em>ведущей</em></h2>
+        <ul class="facts"><li>Здесь 3-4 факта о ведущей: опыт в теме</li><li>Сколько расчётов и разборов уже провела</li><li>Своя история: как пришла к этому делу</li><li>Что меняется у учениц после работы с ней</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="cena">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Участие</span>
+      <h2 class="h2">Разбери <em>свой год</em> за 5 дней</h2>
+    </div>
+    <div class="price">
+      <div class="pcard rv">
+        <span class="tag"><span class="offer-only">Твоя цена после расчёта</span><span class="regular-only">Обычная цена</span></span>
+        <h3>Мини-курс «Ритм года»</h3>
+        <div class="sums"><span class="now offer-only">990₽</span><span class="now regular-only">1.990₽</span><span class="old offer-only">1.990₽</span></div>
+        <div class="timer offer-only">Цена держится ещё <b data-timer>02:00:00</b></div>
+        <p class="pstate regular-only">Посчитай свой ритм выше - откроется цена 990₽ на 2 часа. <a href="#raschyot">Посчитать</a></p>
+        <ul>
+          <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>5 уроков и заданий на твоей дате</li>
+          <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Разбор дел и отношений по ритмам</li>
+          <li><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Личный план на 12 месяцев</li>
+        </ul>
+        <a class="btn" href="#cena">Хочу на курс <span class="arr">→</span></a>
+      </div>
+      <div class="pside">
+        <div class="row rv"><b>Старт</b><span>Дата будет объявлена</span></div>
+        <div class="row rv"><b>Формат</b><span>Онлайн, 5 дней: урок и задание каждый день</span></div>
+        <div class="row rv"><b>Что нужно</b><span>Только дата рождения и телефон или компьютер</span></div>
+        <div class="row rv"><b>Возврат</b><span>По условиям оферты</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="voprosy">
+  <div class="in">
+    <div class="head rv">
+      <span class="eyebrow">Вопросы</span>
+      <h2 class="h2">Частые <em>вопросы</em></h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>А если я никогда этим не занималась?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Подойдёт. Всё считаем на твоей дате, заучивать формулы не нужно</p></details>
+      <details class="rv"><summary>Сколько времени нужно в день?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Образец ответа: 30-40 минут на урок и задание. Точное время автор укажет здесь</p></details>
+      <details class="rv"><summary>Будут ли записи?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Образец ответа: да, уроки в записи. Срок доступа автор укажет здесь</p></details>
+      <details class="rv"><summary>Что если мне не подойдёт?<span class="pl" aria-hidden="true">+</span></summary><p class="a">Возврат по условиям оферты. Ссылка на оферту есть внизу страницы</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="final">
+  <div class="in">
+    <div class="final rv">
+      <div class="ringm" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="r1" cx="60" cy="60" r="50"/><circle class="r2" cx="60" cy="60" r="50"/><circle class="r3" cx="60" cy="60" r="12"/></svg></div>
+      <h2 class="h2">Знать свой год <em>заранее</em> спокойнее, чем угадывать</h2>
+      <p class="lead">Посчитай ритм бесплатно, а весь год разберём вместе на курсе</p>
+      <div class="btns">
+        <a class="btn" href="#cena">Хочу на курс <span class="arr">→</span></a>
+        <a class="btn quiet" href="#raschyot">Посчитать ритм</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- подвал: фишка podval, обезличенный образец -->
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="https://t.me/primer_school" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@primer_school</a>
+    </div>
+    <div class="pd-cab"><span>Уже оплатили и ищете уроки?</span><a href="#" target="_blank" rel="noopener">Вход в личный кабинет <span aria-hidden="true">&#8594;</span></a></div>
+    <p class="pd-note">*Инстаграм принадлежит компании Meta, признанной экстремистской организацией на территории РФ</p>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#" target="_blank" rel="noopener">Публичная оферта</a>
+      <a href="#" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на размещение отзывов</a>
+      <a href="#" target="_blank" rel="noopener">Отзывы клиентов</a>
+    </nav>
+    <p>&#169; ИП Образцова Анна Сергеевна (образец) · ИНН 000000000000 · ОГРНИП 000000000000000 · e-mail hello@primer.ru</p>
+    <p>2022-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+
+<!-- МЕТОДИКА ОБРАЗЦА (условная): сумма всех цифр даты, свёрнутая до 1-22; 6 текстов по кругу.
+     Ученица заменяет функцию chislo и таблицу tipy своими - подробности в templates/kalkulyator-raschyot/bloki.html -->
+<script>
+window.KALK = {
+  max: 22,
+  chislo: function (d, m, y) {
+    var s = String(d) + m + y, n = 0;
+    for (var i = 0; i < s.length; i++) n += +s[i];
+    while (n > 22) n = String(n).split('').reduce(function (a, c) { return a + (+c); }, 0);
+    return n || 22;
+  },
+  sleduyushchee: function (n) { return n % 22 + 1; },
+  tipy: [
+    { nazv: 'Искра', plus: ['Легко начинать новое и заражать идеей других', 'Решения приходят быстро и точно', 'Хорошо идут короткие проекты'], minus: ['Начать пять дел и не закончить ни одного', 'Торопить тех, кто думает медленнее'], deystvie: 'Выбери одно начатое дело и сделай в нём следующий шаг до вечера' },
+    { nazv: 'Росток', plus: ['Всё, во что вкладываешься, растёт медленно, но верно', 'Хорошо учиться и пробовать новое', 'Люди охотно помогают советом'], minus: ['Ждать быстрого результата и бросать', 'Сравнивать себя с теми, кто начал раньше'], deystvie: 'Запиши один маленький шаг и повторяй его каждый день неделю' },
+    { nazv: 'Опора', plus: ['Хорошо даются планы, порядок и договорённости', 'Можно навести порядок в деньгах и делах', 'Тебе доверяют и на тебя опираются'], minus: ['Тащить всё самой и не просить помощи', 'Застревать в контроле мелочей'], deystvie: 'Отдай одну задачу другому человеку и не переделывай за ним' },
+    { nazv: 'Волна', plus: ['Много движения: встречи, поездки, новые люди', 'Легко перестраиваться под обстоятельства', 'Хорошее время для перемен'], minus: ['Метаться между вариантами', 'Уставать от темпа и не замечать этого'], deystvie: 'Поставь в календарь один свободный вечер и никому его не отдавай' },
+    { nazv: 'Тишина', plus: ['Видишь суть там, где другие видят суету', 'Хорошо думается и пишется', 'Пауза даёт ответы'], minus: ['Закрыться от людей', 'Думать вместо того, чтобы делать'], deystvie: 'Побудь час без телефона и запиши, что для тебя сейчас по-настоящему важно' },
+    { nazv: 'Урожай', plus: ['Время собирать результаты прошлых усилий', 'Хорошо подводить итоги и благодарить', 'Легче принимать помощь и деньги'], minus: ['Обесценивать то, что уже сделано', 'Сразу хвататься за новое, не порадовавшись'], deystvie: 'Запиши три вещи, которые получились у тебя за этот год' }
+  ],
+  shagi: ['Складываю цифры даты {data}', 'Сворачиваю сумму до числа ритма', 'Ищу твой ритм в году', 'Смотрю, какой ритм придёт следом', 'Собираю расшифровку под тебя'],
+  gotovo: 'Ритм посчитан',
+  dlitelnost: 3600,
+  oferMinut: 120,
+  demo: '14.07.1992'
+};
+</script>
+<script>
+/* Стиль «Калькулятор с расчётом» · движение и механика расчёта.
+   Сама методика (как из даты получается число) и тексты результатов живут НЕ здесь, а в bloki.html
+   в блоке <script> с window.KALK - ученица меняет только его.
+   Здесь: появление блоков, поля даты, полоса расчёта с шагами, показ результата, таймер цены,
+   текущий месяц в сетке, режим витрины (?demo=1 и ?blok=<id>). Любой блок можно убрать - код проверяет, есть ли он */
+(function(){
+  var D=document,H=D.documentElement,K=window.KALK||{};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var Q=location.search+location.hash;
+  var bm=/[?&#]blok=([\w-]+)/.exec(Q),blok=bm?bm[1]:'';
+  var demo=/[?&#]demo=1(?!\d)/.test(Q);
+  if(blok)H.classList.add('kalk-odin');  // свой признак режима одного блока (слово из сборщика здесь писать нельзя: он по нему решает, вшивать ли свой скрипт)
+  var MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  function $(id){return D.getElementById(id)}
+  function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
+  function pad(n){return (n<10?'0':'')+n}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmt(t){return pad(t.d)+'.'+pad(t.m)+'.'+t.y}
+  function dim(y,m){return new Date(y,m,0).getDate()}
+  function cmp(a,b){return (a.y-b.y)||(a.m-b.m)||(a.d-b.d)}
+  function today(){var t=new Date();return{y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* --- появление блоков. В режиме одного блока (витрина) всё появляется само по очереди, без прокрутки --- */
+  var rvs=$$('.rv');
+  function on(e){e.classList.add('on')}
+  if(blok||reduce||!('IntersectionObserver' in window)){
+    var bEl=blok&&$(blok),j=0;
+    rvs.forEach(function(e){
+      if(reduce||(bEl&&!bEl.contains(e)))return on(e);
+      var i=j++;setTimeout(function(){on(e)},150+Math.min(i,14)*90);
+    });
+  }else{
+    try{
+      var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){on(en.target);io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+      rvs.forEach(function(e){io.observe(e)});
+    }catch(e){rvs.forEach(on)}
+  }
+
+  /* --- сетка «это только начало»: ячейки по очереди подсвечиваются, текущий месяц выделен --- */
+  $$('[data-mesyacy]').forEach(function(g){
+    var cells=[].slice.call(g.children),cur=g.getAttribute('data-mesyacy')==='tekushchiy'?new Date().getMonth():-1;
+    cells.forEach(function(c,i){c.style.animationDelay=(i*.4)+'s';if(cur>=0)c.classList.toggle('me',i===cur)});
+  });
+
+  /* --- цена со скидкой и таймер: включается после расчёта и держится K.oferMinut минут --- */
+  var OK='kalk_offer_until',OMS=(K.oferMinut||120)*60000,memUntil=0;
+  function until(){return memUntil||(+store(OK)||0)}
+  function startOffer(){
+    if(demo||blok){if(!memUntil)memUntil=Date.now()+OMS-1000;return}
+    if(until()-Date.now()<=0)store(OK,String(Date.now()+OMS));
+  }
+  function hms(ms){var s=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)}
+  function renderOffer(){
+    var left=until()-Date.now();
+    H.classList.toggle('offer-on',left>0);
+    $$('[data-timer]').forEach(function(t){t.textContent=hms(left)});
+  }
+  if(blok&&blok!=='raschyot')startOffer();
+  renderOffer();setInterval(renderOffer,1000);
+
+  /* --- форма: только цифры, автопереход между полями, вставка целой даты --- */
+  var form=$('kalk');
+  if(!form)return;
+  var ids=['dd','mm','yy'],btn=form.querySelector('.btn');
+  ids.forEach(function(id,i){
+    var el=$(id);if(!el)return;
+    el.addEventListener('input',function(){
+      var raw=el.value.match(/^\s*(\d{1,2})[.\/\-\s](\d{1,2})[.\/\-\s](\d{4})\s*$/);
+      if(raw){$('dd').value=raw[1];$('mm').value=raw[2];$('yy').value=raw[3];$('yy').focus();return}
+      el.value=el.value.replace(/\D/g,'').slice(0,el.maxLength);
+      if(el.value.length===el.maxLength&&i<2)$(ids[i+1]).focus();
+    });
+    el.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!el.value&&i>0)$(ids[i-1]).focus()});
+  });
+
+  function check(ds,ms,ys,t){
+    var s=[ds,ms,ys].map(function(x){return String(x==null?'':x).trim()});
+    if(!s[0]||!s[1]||!s[2])return{ok:false,error:'Заполни день, месяц и год рождения'};
+    if(!/^\d{1,2}$/.test(s[0])||!/^\d{1,2}$/.test(s[1])||!/^\d{4}$/.test(s[2]))return{ok:false,error:'Только цифры: день и месяц двумя цифрами, год четырьмя, например 07.03.1990'};
+    var d=+s[0],m=+s[1],y=+s[2];
+    if(m<1||m>12)return{ok:false,error:'Месяц должен быть от 01 до 12'};
+    if(y<1900)return{ok:false,error:'Проверь год рождения'};
+    if(d<1||d>dim(y,m))return{ok:false,error:'Такой даты нет: в этом месяце '+dim(y,m)+' дней. Проверь число'};
+    var b={y:y,m:m,d:d};
+    if(cmp(b,t)>0)return{ok:false,error:'Эта дата ещё не наступила. Проверь год рождения'};
+    return{ok:true,birth:b};
+  }
+
+  /* --- расчёт по методике из bloki.html (window.KALK) --- */
+  function fold(n,max){max=max||22;while(n>max)n=String(n).split('').reduce(function(s,c){return s+(+c)},0);return n<1?max:n}
+  function calc(b,t){
+    var max=K.max||22;
+    var n=K.chislo?K.chislo(b.d,b.m,b.y):fold((''+b.d+b.m+b.y).split('').reduce(function(s,c){return s+(+c)},0),max);
+    var nx=K.sleduyushchee?K.sleduyushchee(n):(n%max)+1;
+    var list=K.tipy||[];
+    function tip(x){return K.tip?K.tip(x):(list.length?list[(x-1)%list.length]:{})}
+    // срок: от прошлого дня рождения до следующего (свой срок - функция K.srok)
+    var y0=(cmp({y:t.y,m:b.m,d:b.d},t)<=0)?t.y:t.y-1;
+    var start={y:y0,m:b.m,d:Math.min(b.d,dim(y0,b.m))},end={y:y0+1,m:b.m,d:Math.min(b.d,dim(y0+1,b.m))};
+    if(K.srok){var s=K.srok(b,t);if(s){start=s.start||start;end=s.end||end}}
+    return{n:n,max:max,tip:tip(n),nx:nx,nxTip:tip(nx),start:start,end:end};
+  }
+
+  var CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+  function put(key,val,html){$$('[data-r="'+key+'"]').forEach(function(e){if(html)e.innerHTML=val;else e.textContent=val})}
+  function showResult(b,t,noScroll){
+    var F=calc(b,t),T=F.tip||{},N=F.nxTip||{};
+    put('n',F.n);put('max',F.max);put('nazv',T.nazv||'');
+    put('do',MES[F.end.m-1]+' '+F.end.y);
+    put('period',fmt(F.start)+' - '+fmt(F.end));
+    put('data',fmt(b));
+    put('plus',(T.plus||[]).map(function(x){return '<li><span class="ic">'+CHECK+'</span><span>'+esc(x)+'</span></li>'}).join(''),true);
+    put('minus',(T.minus||[]).map(function(x){return '<li><span class="ic">!</span><span>'+esc(x)+'</span></li>'}).join(''),true);
+    put('deystvie',T.deystvie||'');
+    put('next-n',F.nx);put('next-nazv',N.nazv||'');
+    put('next-s',F.end.d+' '+MES[F.end.m-1]+' '+F.end.y);
+    startOffer();renderOffer();
+    var sec=$('rezultat'),res=sec&&sec.querySelector('.res');
+    if(!sec)return;
+    sec.classList.add('on');
+    if(res){res.classList.remove('show');void res.offsetWidth;res.classList.add('show')}
+    if(!noScroll)setTimeout(function(){sec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},60);
+  }
+
+  /* --- полоса расчёта: проценты растут, шаги загораются по очереди --- */
+  var ld=form.querySelector('.ld'),busy=false;
+  function runLoader(b,done,quiet){
+    if(busy)return;busy=true;
+    if(btn)btn.disabled=true;form.classList.add('busy');
+    var total=reduce?1200:(K.dlitelnost||3600);
+    var steps=(K.shagi||['Считаю']).map(function(s){return s.replace('{data}',fmt(b))});
+    var ul=ld.querySelector('.ld-steps'),tx=ld.querySelector('.ld-top .t'),pc=ld.querySelector('.ld-top b'),bar=ld.querySelector('.ld-bar i');
+    ul.innerHTML=steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('');
+    var lis=ul.children;
+    ld.classList.add('on');
+    if(!quiet&&ld.getBoundingClientRect().bottom>innerHeight)ld.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    var t0=Date.now();
+    (function tick(){
+      var k=Math.min(1,(Date.now()-t0)/total);
+      var p=Math.round(100*(1-Math.pow(1-k,1.6)));
+      bar.style.width=p+'%';pc.textContent=p+'%';
+      var si=Math.min(steps.length-1,Math.floor(k*steps.length));
+      tx.textContent=k<1?steps[si]:(K.gotovo||'Готово');
+      for(var i=0;i<lis.length;i++)lis[i].classList.toggle('done',i<si||k>=1);
+      if(k<1)return setTimeout(tick,70);
+      setTimeout(function(){busy=false;if(btn)btn.disabled=false;form.classList.remove('busy');done()},450);
+    })();
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=today(),v=check($('dd').value,$('mm').value,$('yy').value,t),err=form.querySelector('.err');
+    if(!v.ok){if(err){err.textContent=v.error;err.classList.add('on')}return}
+    if(err)err.classList.remove('on');
+    runLoader(v.birth,function(){ld.classList.remove('on');showResult(v.birth,t)});
+  });
+
+  /* --- витрина: ?demo=1 - расчёт сам с условной датой через секунду; ?blok=rezultat - результат сразу --- */
+  var dm=String(K.demo||'14.07.1992').split('.');
+  var demoBirth={d:+dm[0],m:+dm[1],y:+dm[2]};
+  function typeDemo(cb){
+    var vals=[pad(demoBirth.d),pad(demoBirth.m),String(demoBirth.y)],f=0,c=0;
+    ids.forEach(function(id){$(id).value=''});
+    (function step(){
+      if(f>2)return cb();
+      var el=$(ids[f]);el.value=vals[f].slice(0,++c);
+      if(c>=vals[f].length){f++;c=0}
+      setTimeout(step,reduce?0:90);
+    })();
+  }
+  function demoRun(){
+    typeDemo(function(){
+      runLoader(demoBirth,function(){
+        if(blok==='raschyot'){setTimeout(function(){ld.classList.remove('on');demoRun()},2600);return}
+        ld.classList.remove('on');showResult(demoBirth,today(),true);
+      },true);
+    });
+  }
+  if(blok==='rezultat'){showResult(demoBirth,today(),true)}
+  else if(demo){setTimeout(demoRun,1000)}
+})();
+
+/* Фишка «Подвал с документами»: год всегда текущий, руками не обновлять */
+document.querySelectorAll('.podval .pd-year').forEach(function(y){y.textContent=String(new Date().getFullYear())});
+
+/* Фишка «Окно согласия на cookie»: показываем, пока человек не нажал «Хорошо» или крестик, ответ помним в браузере */
+(function(){
+  var el=document.querySelector('.cookie');if(!el)return;
+  var key='cookie-ok-'+location.hostname, q=location.search+location.hash, m=/[?&#]blok=([\w-]+)/.exec(q);
+  if(m){ if(m[1]==='cookie'){el.classList.add('ck-static');el.hidden=false} else el.hidden=true; return }
+  var ok=null;try{ok=localStorage.getItem(key)}catch(e){}
+  if(ok)return;
+  setTimeout(function(){el.hidden=false},1200);
+  el.addEventListener('click',function(e){
+    if(e.target.closest('.ck-ok,.ck-x')){el.hidden=true;try{localStorage.setItem(key,String(Date.now()))}catch(er){}}
+  });
+})();
+
+</script>
+</body>
+</html>
