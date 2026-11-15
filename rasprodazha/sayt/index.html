@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чёрная пятница · Ирина Шпагина</title>
+<meta name="description" content="Клуб, миники и флагман по нейросетям, каруселям и сайтам со скидкой до 50%. Три дня, потом цены вернутся к обычным">
+<meta property="og:title" content="Чёрная пятница · Ирина Шпагина">
+<meta property="og:description" content="Клуб, миники и флагман по нейросетям, каруселям и сайтам со скидкой до 50%. Три дня, потом цены вернутся к обычным">
+<meta property="og:image" content="img/anons-post.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --milk:#FFFAF4; --ink:#222222; --muted:#6B605B; --yellow:#FFBA1F; --accent:#D63A21;
+  --soft:#FAE3DB; --dark:#161412; --dark2:#22201D; --line:rgba(34,34,34,.12);
+  --head:'Oswald','Arial Narrow',Impact,sans-serif; --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--milk);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+h2{font-size:clamp(30px,5vw,48px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:640px}
+.accent{color:var(--accent)}
+
+/* демо-полоса */
+.demo{background:var(--accent);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+
+/* липкая полоса с таймером */
+.bar{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;border-bottom:2px solid var(--yellow)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.bar b{font-family:var(--head);text-transform:uppercase;letter-spacing:.04em;color:var(--yellow);font-weight:500}
+.bar .mini{font-variant-numeric:tabular-nums;font-weight:800}
+.bar .btn{padding:10px 18px;font-size:14px}
+.bar .wrap>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.bar .lbl{display:none}.bar .wrap>span{font-size:14px}.bar .btn{padding:9px 14px}}
+
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;text-decoration:none;border-radius:14px;padding:16px 28px;font-size:17px;border:0;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 0 0 0 rgba(255,186,31,.0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,186,31,.45)}
+.btn:active{transform:translateY(0)}
+
+/* первый экран */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:20px;padding-top:56px}
+.hero .txt{padding-bottom:64px}
+.pill{display:inline-block;border:2px solid var(--yellow);color:var(--yellow);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:clamp(54px,10vw,112px);margin:18px 0 10px;color:var(--yellow);text-shadow:0 0 18px rgba(255,186,31,.55),0 0 44px rgba(255,186,31,.25)}
+.hero .sub{font-size:clamp(18px,2.4vw,22px);color:#EDE6DD;max-width:520px;margin-bottom:22px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.off{background:var(--yellow);color:var(--ink);font-family:var(--head);font-weight:700;font-size:34px;padding:2px 16px;border-radius:12px;transform:rotate(-3deg);display:inline-block}
+.dates{font-family:var(--head);font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+.hero .pic{align-self:end;display:flex;justify-content:center}
+.hero .pic img{width:100%;height:auto;max-width:420px;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:36px}
+  .hero .txt{padding-bottom:8px}
+  .hero .pic img{max-width:240px}
+}
+
+/* бегущая строка */
+.marquee{background:var(--yellow);overflow:hidden;white-space:nowrap;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.marquee span{display:inline-block;font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.06em;padding:12px 0;animation:run 28s linear infinite}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee span{animation:none}}
+
+/* таймер */
+.timer-sec{padding:56px 0 8px;text-align:center}
+.timer-sec .t-lbl{font-family:var(--head);text-transform:uppercase;font-size:22px;letter-spacing:.06em;margin-bottom:14px}
+.timer{display:inline-flex;gap:10px}
+.timer div{background:var(--dark);color:var(--yellow);border-radius:16px;min-width:84px;padding:12px 8px 8px}
+.timer b{display:block;font-family:var(--head);font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.timer small{color:#CFC6BB;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:420px){.timer div{min-width:66px}.timer b{font-size:36px}}
+
+/* продукты */
+.products{padding:56px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:28px}
+.card{background:#fff;border:3px solid var(--yellow);border-radius:22px;padding:26px 24px 24px;display:flex;flex-direction:column;position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(34,34,34,.10)}
+.badge{position:absolute;top:-16px;right:18px;background:var(--accent);color:#fff;font-family:var(--head);font-size:22px;padding:2px 14px;border-radius:10px;transform:rotate(3deg)}
+.nov{position:absolute;top:-14px;left:18px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;transform:rotate(-3deg)}
+.card .kind{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:28px;margin:6px 0 10px}
+.card p{color:var(--muted);margin-bottom:14px}
+.card ul{list-style:none;margin-bottom:20px;flex:1}
+.card li{padding-left:30px;position:relative;margin-bottom:8px}
+.card li:before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--yellow)}
+.card li:after{content:"";position:absolute;left:7px;top:8px;width:5px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.price .new{font-family:var(--head);font-size:44px;font-weight:700}
+.price .old{color:var(--muted);text-decoration:line-through;font-size:20px}
+.price .per{color:var(--muted);font-size:15px}
+.card .btn{text-align:center}
+.card .note{background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:15px;font-weight:600}
+.card.flagship{background:var(--dark);color:#fff;grid-column:1/-1;box-shadow:0 0 0 4px rgba(255,186,31,.12),0 0 50px rgba(255,186,31,.15) inset}
+.card.flagship .kind,.card.flagship p,.card.flagship .price .old,.card.flagship .price .per{color:#CFC6BB}
+.card.flagship h3,.card.flagship .price .new{color:var(--yellow)}
+.card.flagship .note{background:rgba(255,186,31,.14);color:#fff}
+.card.flagship li:after{border-color:var(--ink)}
+
+/* пакет «забрать всё» */
+.bundle{background:var(--dark);color:#fff;border-radius:28px;padding:44px 36px;margin:10px 0 56px;position:relative;overflow:hidden;border:2px solid var(--yellow);box-shadow:0 0 0 4px rgba(255,186,31,.12),0 0 60px rgba(255,186,31,.18) inset}
+.bundle h2{color:var(--yellow);text-shadow:0 0 14px rgba(255,186,31,.5)}
+.bundle .lead{color:#E3DBD1}
+.bundle ul{list-style:none;margin:22px 0;display:grid;gap:10px}
+.bundle li{padding-left:34px;position:relative;font-weight:600}
+.bundle li:before{content:"✦";position:absolute;left:4px;color:var(--yellow)}
+.bundle .price .new{color:var(--yellow);font-size:58px}
+.bundle .price .old{color:#A99F94}
+.bundle .bez-m{position:absolute;top:22px;right:24px;border:2px solid var(--yellow);color:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 14px}
+.bundle .bez{margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(255,186,31,.14);color:#fff;font-weight:700}
+.bundle .razb{color:#A99F94;font-size:15px;margin:-6px 0 12px}
+.flag-grid{margin:0 0 56px}
+@media(max-width:640px){.bundle .bez-m{position:static;display:inline-block;margin-bottom:12px}}
+.bundle .save{display:inline-block;background:var(--accent);color:#fff;font-weight:800;border-radius:10px;padding:4px 12px;font-size:15px}
+
+/* флагман */
+.flag{background:var(--soft);border-radius:24px;padding:34px 30px;margin-bottom:56px}
+.flag h3{font-size:30px;margin-bottom:10px}
+.flag .code{display:inline-block;margin-top:12px;background:#fff;border:3px solid var(--yellow);border-radius:12px;padding:8px 14px;font-weight:800}
+
+/* почему сейчас */
+.why{padding:8px 0 56px}
+.why .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.why .it{background:#fff;border-radius:20px;padding:22px;border:1px solid var(--line)}
+.why .num{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--yellow);align-items:center;justify-content:center;font-family:var(--head);font-size:20px;margin-bottom:10px}
+.why b{display:block;font-size:18px;margin-bottom:4px}
+
+/* вопросы */
+.faq{padding:8px 0 56px}
+.faq details{background:#fff;border-radius:16px;border:1px solid var(--line);margin-top:12px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:800;padding:18px 0;list-style:none;position:relative;padding-right:30px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:12px;font-size:26px;color:var(--accent);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding-bottom:18px;color:var(--muted)}
+
+/* финал */
+.final{background:var(--dark);color:#fff;text-align:center;padding:60px 0}
+.final h2{color:var(--yellow)}
+.final .lead{margin:0 auto 24px;color:#E3DBD1}
+.final .timer{margin-bottom:26px}
+
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+
+/* распродажа закончилась / ещё не началась */
+.ended-note,.soon-note{display:none;font-weight:800;color:var(--accent)}
+body.ended .buy,body.ended .bar .btn{display:none}
+body.ended .ended-note{display:block}
+body.ended .price .new{text-decoration:line-through;opacity:.5}
+body.soon .buy{opacity:.45;pointer-events:none}
+body.soon .soon-note{display:block}
+</style>
+</head>
+<body>
+<div class="demo">ПРИМЕР для просмотра · цены условные · не публиковать</div>
+<div class="bar"><div class="wrap">
+  <span><b>Чёрная пятница</b> <span class="lbl" data-lbl>· до конца цен</span> <span class="mini" data-mini>--:--:--</span></span>
+  <a class="btn" href="#produkty">Выбрать</a>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="txt">
+    <span class="pill">Главная распродажа года</span>
+    <h1>Чёрная пятница</h1>
+    <p class="sub">Клуб, миники и флагман по нейросетям, каруселям и сайтам со скидкой до 50%. Три дня, потом цены вернутся к обычным</p>
+    <div class="meta"><span class="off">-50%</span><span class="dates">27-29 ноября</span></div>
+    <a class="btn buy" href="#produkty">Выбрать обучение</a>
+  </div>
+  <div class="pic"><img src="img/personazh.webp" alt="Ирина Шпагина" width="639" height="1000" loading="eager" fetchpriority="high"></div>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><span>ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ ЧЁРНАЯ ПЯТНИЦА ✦ ЦЕНЫ СГОРЯТ ЧЕРЕЗ 3 ДНЯ ✦ НЕЙРОСЕТИ ДЛЯ ПРОДВИЖЕНИЯ ✦ </span></div>
+
+<section class="timer-sec"><div class="wrap">
+  <div class="t-lbl" data-tlbl>Цены сгорят через</div>
+  <div class="timer" data-t><div><b data-d>00</b><small>дней</small></div><div><b data-h>00</b><small>часов</small></div><div><b data-m>00</b><small>минут</small></div><div><b data-s>00</b><small>секунд</small></div></div>
+  <p class="ended-note">Распродажа закончилась, цены вернулись к обычным</p>
+  <p class="soon-note">Распродажа ещё не началась, цены откроются в день старта</p>
+</div></section>
+
+<section class="products" id="produkty"><div class="wrap">
+  <h2>Что на распродаже</h2>
+  <p class="lead">Можно забрать одно обучение, а можно клуб и миник сразу пакетом. Флагман - отдельной карточкой после пакета</p>
+  <div class="grid"><article class="card"><span class="badge">-33%</span><span class="kind">клуб · 3 месяца</span><h3>КЛУБ 10 В 1</h3><p>Каждый месяц новые промты, уроки по нейросетям и созвоны клуба</p><ul><li>Промты анализа аудитории и сборки мини-продукта</li><li>Нейрофотосессия со своим лицом</li><li>Нейровидео для рилс из своих фото</li><li>Сценарии рилс и запретные слова Instagram</li></ul><div class="price"><span class="new">1.990₽</span><span class="old">2.970₽</span><span class="per">за 3 месяца</span></div><a class="btn buy" href="https://t.me/reelstg_bot?start=c1745348268818-ds" target="_blank" rel="noopener">Забрать за 1.990₽</a></article><article class="card"><span class="badge">-50%</span><span class="kind">миник · доступ 3 месяца</span><h3>Искусство Нейровизуала</h3><p>Вайбдизайн: карусели, мини-сайты и посты в ChatGPT</p><ul><li>Премиальные карусели без дизайнера за 5-10 минут</li><li>Стильные мини-сайты за 10-15 минут</li><li>Обычные фото, скрины и тексты в дорогую упаковку</li><li>Групповой созвон в течение месяца</li></ul><div class="price"><span class="new">495₽</span><span class="old">995₽</span></div><a class="btn buy" href="https://irinakarana.com/carousels" target="_blank" rel="noopener">Забрать за 495₽</a></article></div>
+</div></section>
+
+<div class="wrap"><section class="bundle"><span class="bez-m">кроме флагмана</span><h2>Пакет «Забрать всё»</h2><p class="lead">Клуб на 3 месяца и Искусство Нейровизуала одной оплатой</p><p class="bez">Всё, кроме флагмана «Искусство Продвижения 8.0 ВАЙБКОДИНГ»: эти обучения уже входят в него. Флагман - отдельной карточкой ниже</p><ul><li>КЛУБ 10 В 1 на 3 месяца: промты, уроки, созвоны</li><li>Искусство Нейровизуала: карусели и сайты в ChatGPT</li></ul><p class="razb">По отдельности: КЛУБ 10 В 1 2.970₽ + Искусство Нейровизуала 995₽ = 3.965₽<br>По отдельности на распродаже: 2.485₽</p><div class="price"><span class="new">2.290₽</span><span class="old">3.965₽</span><span class="save">выгода 1.675₽</span></div><a class="btn buy" href="https://t.me/reelstg_bot?start=c1745348268818-ds" target="_blank" rel="noopener">Забрать всё за 2.290₽</a></section><div class="grid flag-grid"><article class="card flagship"><span class="badge">-28%</span><span class="kind">флагман</span><h3>Искусство Продвижения 8.0 ВАЙБКОДИНГ</h3><p>Вся моя система: нейросеть делает контент, сайты и воронки за вас</p><ul><li>230 скиллов системы, которые работают одной кнопкой</li><li>Контент-завод: рилсы, карусели и посты на месяцы вперёд</li><li>Автоворонки и автооплаты минипродуктов</li></ul><div class="price"><span class="new">55.555₽</span><span class="old">77.000₽</span></div><p class="note">Вход после любого миника: кодовое слово «Я ИЗ МИНИКА ХОЧУ ВО ФЛАГМАН» ждёт внутри. Взяли миник на распродаже - цена флагмана по распродаже тоже ваша</p><a class="btn buy" href="#produkty" target="_blank" rel="noopener">Сначала выбрать миник</a></article></div></div>
+
+<section class="why"><div class="wrap"><h2>Почему сейчас</h2><div class="grid"><div class="it"><span class="num">1</span><b>Таймер честный</b><span>Дошёл до нуля - страница сама вернула обычные цены</span></div><div class="it"><span class="num">2</span><b>Хватит бесплатного ChatGPT</b><span>Искусство Нейровизуала работает без платных нейросетей и сервисов</span></div><div class="it"><span class="num">3</span><b>Ступень во флагман</b><span>Любой миник открывает вход в «Искусство Продвижения 8.0 ВАЙБКОДИНГ»</span></div></div></div></section>
+<section class="faq"><div class="wrap"><h2>Вопросы</h2><details><summary>Почему так дёшево?</summary><p>Это распродажа к Чёрной пятнице: три дня цены ниже, потом возвращаются к обычным</p></details><details><summary>Нужен платный ChatGPT?</summary><p>Для Искусства Нейровизуала нет, всё работает в бесплатной версии. В клубе есть уроки и по платным нейросетям, и по бесплатным</p></details><details><summary>Флагман входит в пакет «Забрать всё»?</summary><p>Нет. Клуб и миники уже есть внутри флагмана, поэтому он идёт отдельно со своей ценой распродажи. Вход в него после любого миника</p></details><details><summary>Сколько живёт доступ?</summary><p>Клуб - 3 месяца по этой цене. Искусство Нейровизуала - 3 месяца и групповой созвон в течение месяца</p></details></div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Цены сгорят по таймеру</h2>
+  <p class="lead">29 ноября в 23:59 страница вернёт обычные цены</p>
+  <div class="timer" data-t><div><b data-d>00</b><small>дней</small></div><div><b data-h>00</b><small>часов</small></div><div><b data-m>00</b><small>минут</small></div><div><b data-s>00</b><small>секунд</small></div></div>
+  <div><a class="btn buy" href="#produkty">Выбрать обучение</a></div>
+  <p class="ended-note" style="color:var(--yellow)">Распродажа закончилась</p>
+</div></section>
+
+
+
+<script>
+(function(){
+  var start=new Date("1970-01-01T00:00:00Z").getTime(), end=new Date("2026-11-29T23:59:59+03:00").getTime();
+  var body=document.body, mini=document.querySelector('[data-mini]'), lbl=document.querySelector('[data-lbl]'), tlbl=document.querySelector('[data-tlbl]');
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var now=Date.now(), target, soon=false;
+    if(now<start){soon=true;target=start}else{target=end}
+    body.classList.toggle('soon',soon);
+    var left=Math.max(0,target-now);
+    if(!soon&&left===0){body.classList.add('ended');}
+    var d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),s=Math.floor(left%6e4/1e3);
+    document.querySelectorAll('[data-t]').forEach(function(t){
+      t.querySelector('[data-d]').textContent=pad(d);t.querySelector('[data-h]').textContent=pad(h);
+      t.querySelector('[data-m]').textContent=pad(m);t.querySelector('[data-s]').textContent=pad(s);
+    });
+    if(mini)mini.textContent=(d?d+' д ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+    if(lbl)lbl.textContent=soon?'· старт через':(left===0?'· закончилась':'· до конца цен');
+    if(tlbl)tlbl.textContent=soon?'Распродажа стартует через':(left===0?'Цены сгорели':'Цены сгорят через');
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+<!-- низ сайта распродажи как на сайте флагмана 77vibecoding-new (14.11.2026): молочный блок (помощь с оплатой, кабинет, приписка про Инсту) + тёмный подвал с документами. Свой подвал сайта скрипт убирает -->
+<style>
+.pv-niz,.pv-niz *{box-sizing:border-box;margin:0;padding:0}
+.pv-niz{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.pv-niz .pv-w{max-width:1100px;margin:0 auto;padding:0 16px}
+.pv-niz .pv-milk{background:#FFFAF4;color:#222;padding:44px 0 34px}
+.pv-niz .pv-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:0 auto;max-width:820px;text-align:center;font-weight:600;font-size:16px;line-height:1.5;background:#FFFDF8;border:1px dashed #E3A200;border-radius:14px;padding:18px 22px}
+.pv-niz .pv-tg{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;background:#222;color:#FFBA1F;border-radius:100px;padding:8px 16px}
+.pv-niz .pv-tg svg{width:18px;height:18px}
+.pv-niz .pv-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:22px auto 0;text-align:center;font-weight:600;font-size:16px}
+.pv-niz .pv-cab a{display:inline-flex;align-items:center;gap:.5em;background:#FFBA1F;color:#222;font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.02em;font-size:15px;padding:.8em 1.4em;border-radius:12px;border:2px solid #222;box-shadow:3px 3px 0 #222;transition:transform .2s,box-shadow .2s}
+.pv-niz .pv-cab a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #222}
+.pv-niz .pv-note{margin:24px auto 0;max-width:820px;text-align:center;font-size:12px;color:#6B605B;line-height:1.5}
+.pv-niz .pv-ft{background:#161412;color:#B9ADA3;font-size:13px;line-height:1.55;text-align:center;padding:20px 0 18px}
+.pv-niz .pv-docs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:10px}
+.pv-niz .pv-docs a{color:#FFFAF4;text-decoration:none;border-bottom:1px solid rgba(255,186,31,.6)}
+.pv-niz .pv-docs a:hover{color:#FFBA1F}
+.pv-niz .pv-ft p{margin-top:4px}
+</style>
+<div class="pv-niz">
+  <div class="pv-milk"><div class="pv-w">
+    <div class="pv-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pv-tg" href="https://t.me/irakarana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@irakarana</a>
+    </div>
+    <div class="pv-cab"><span>Уже оплатили и ищете уроки?</span><a href="https://irinakarana.com/members/login" target="_blank" rel="noopener">Вход в личный кабинет <span aria-hidden="true">&#8594;</span></a></div>
+    <p class="pv-note">*Инста принадлежит компании Meta, признанной экстремистской организацией на территории РФ</p>
+  </div></div>
+  <footer class="pv-ft"><div class="pv-w">
+    <nav class="pv-docs" aria-label="Документы"><a href="https://docs.google.com/document/d/113PDeLkRG1ZWg8RghPNpuetNvhexBx2Q/edit?usp=sharing&amp;ouid=104822887776004076935&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Публичная оферта</a><a href="https://docs.google.com/document/d/1AB7wqZACz7TCxYP4_nowGlyLZbvhHFAf/edit?usp=sharing&amp;ouid=104822887776004076935&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a><a href="https://docs.google.com/document/d/1RVw2_ASgxWa142RnD4-f-0Oucw2UNEpk/edit?usp=sharing&amp;ouid=104822887776004076935&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Согласие на обработку персональных данных</a><a href="https://docs.google.com/document/d/1NcOG5Oe-j4Qy1hc6weUUOOssHdS8gUni/edit?usp=sharing&amp;ouid=104822887776004076935&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a><a href="https://docs.google.com/document/d/1qmWgSKE4AgoLlknXbdz6Af2QOs_8pVNV/edit?usp=sharing&amp;ouid=104822887776004076935&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Согласие на размещение отзывов</a><a href="https://irinakarana.com/irinakarana_otzivi" target="_blank" rel="noopener">Отзывы клиентов</a></nav>
+    <p>&#169; ИП Шпагина Ирина Сергеевна · ИНН 503818650664 · ОГРН 321508100169329 · e-mail irinakarana.pr@gmail.com</p>
+    <p>2021-<span class="pv-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+<script>document.querySelectorAll('.pv-year').forEach(function(y){y.textContent=String(new Date().getFullYear())})</script>
+<style>.cookie{--card:#FFFAF4;--ink:#222222;--line:#EADFD0;--acc:#FFBA1F;--ins:#D63A21}/* Фишка «Окно согласия на cookie» · скилл sayt-stili. Обязательна на каждом сайте (152-ФЗ: cookie - персональные данные).
+   Карточка справа внизу, на телефоне полоса во всю ширину снизу. Цвета только через переменные сборщика */
+.cookie{position:fixed;right:30px;bottom:30px;z-index:100001;max-width:340px;font-family:var(--fb,'Manrope',system-ui,sans-serif)}
+.cookie[hidden]{display:none!important}
+.cookie .ck-in{position:relative;background:var(--card);color:var(--ink);border-radius:16px;padding:20px 26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.28);border:1px solid var(--line);text-align:center;animation:ck-up .5s cubic-bezier(.2,.7,.2,1) both}
+.cookie .ck-t{font-weight:600;font-size:14px;line-height:1.5;margin:0 0 14px}
+.cookie .ck-t a{color:var(--ins);text-decoration:none;border-bottom:1px solid currentColor}
+.cookie .ck-ok{display:inline-block;font:800 13px/1 var(--fb,'Manrope',system-ui,sans-serif);text-transform:uppercase;letter-spacing:.03em;background:var(--acc);color:var(--ink);border:0;border-radius:30px;padding:12px 20px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cookie .ck-ok:hover{transform:translateY(-1px);box-shadow:0 6px 18px -6px var(--acc)}
+.cookie .ck-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:transparent;cursor:pointer;color:var(--ink);opacity:.55;font-size:18px;line-height:1}
+.cookie .ck-x:hover{opacity:1}
+@keyframes ck-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (max-width:960px){
+  .cookie{left:0;right:0;bottom:0;max-width:100%}
+  .cookie .ck-in{border-radius:16px 16px 0 0;padding:16px 14px 18px}
+  .cookie .ck-x{display:none}
+}
+/* в витрине (?blok=cookie) окно стоит на месте, а не прилипает к углу */
+.cookie.ck-static{position:static;max-width:380px;margin:40px auto}
+@media (prefers-reduced-motion:reduce){.cookie .ck-in{animation:none}}
+</style>
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="https://docs.google.com/document/d/1AB7wqZACz7TCxYP4_nowGlyLZbvhHFAf/edit?usp=sharing&amp;ouid=104822887776004076935&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+<script>/* Фишка «Окно согласия на cookie»: показываем, пока человек не нажал «Хорошо» или крестик, ответ помним в браузере */
+(function(){
+  var el=document.querySelector('.cookie');if(!el)return;
+  var key='cookie-ok-'+location.hostname, q=location.search+location.hash, m=/[?&#]blok=([\w-]+)/.exec(q);
+  if(m){ if(m[1]==='cookie'){el.classList.add('ck-static');el.hidden=false} else el.hidden=true; return }
+  var ok=null;try{ok=localStorage.getItem(key)}catch(e){}
+  if(ok)return;
+  setTimeout(function(){el.hidden=false},1200);
+  el.addEventListener('click',function(e){
+    if(e.target.closest('.ck-ok,.ck-x')){el.hidden=true;try{localStorage.setItem(key,String(Date.now()))}catch(er){}}
+  });
+})();
+</script></body>
+</html>
