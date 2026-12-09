@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клуб «Таро без страха» · образец стиля «Клуб по подписке»</title>
+<meta name="theme-color" content="#17142A">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<!--STYLE-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12M12 8c-1.6-3.6-5.8-4.2-5.8-1.6C6.2 8 9 8 12 8zM12 8c1.6-3.6 5.8-4.2 5.8-1.6C17.8 8 15 8 12 8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.4-3.2 7.9-7.5 9-4.3-1.1-7.5-4.6-7.5-9V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.2c2.4-.2 4.4 1.3 5 4.3"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="3.5" width="11" height="16" rx="2" transform="rotate(10 12 12)"/><rect x="4" y="5" width="11" height="16" rx="2"/></symbol>
+</svg>
+
+<!-- ===== ВЕРХНЯЯ ПОЛОСА С ДЕДЛАЙНОМ ===== -->
+<div class="topbar" id="topbar">
+  <div class="w">
+    <p>Бонусы первой волны действуют до 20 декабря, 23:59 МСК</p>
+    <span class="tmr" data-konec="2026-12-20T23:59:00+03:00">00 дн 00:00:00</span>
+    <a class="btn mal" href="#tarify">Вступить</a>
+  </div>
+</div>
+
+<main>
+<!-- ===== ПЕРВЫЙ ЭКРАН С КЛУБНОЙ КАРТОЙ ===== -->
+<section class="hero" id="hero">
+  <span class="pyatno a"></span><span class="pyatno b"></span>
+  <div class="w hero-g">
+    <div class="rv">
+      <div class="logo"><span class="logo-z"><svg class="i"><use href="#i-moon"/></svg></span><span>Таро без страха<small>клуб по подписке Анны Образцовой · образец</small></span></div>
+      <div class="fakty">
+        <div class="fakt"><span>Старт</span><b>14 декабря</b></div>
+        <div class="fakt"><span>Первая волна</span><b>990 ₽ в месяц</b><s>2 490 ₽</s></div>
+      </div>
+      <h1 class="h1">Клуб, где таро становится <span class="volna">твоим делом</span></h1>
+      <p class="lead">Каждый месяц новая программа, разборы раскладов в прямом эфире и девушки рядом, которые идут тем же путём. От первой карты до первых платных консультаций</p>
+      <a class="btn" href="#tarify">Вступить в клуб <svg class="i"><use href="#i-arrow"/></svg></a>
+      <ul class="dovody">
+        <li><svg class="i"><use href="#i-home"/></svg>Из дома, в своём темпе</li>
+        <li><svg class="i"><use href="#i-phone"/></svg>Уроки с телефона по 15 минут</li>
+        <li><svg class="i"><use href="#i-cards"/></svg>Без опыта и колоды за 5 000 ₽</li>
+        <li><svg class="i"><use href="#i-lock"/></svg>Цена закрепляется за тобой</li>
+      </ul>
+    </div>
+    <div class="karta-sc rv">
+      <svg class="kolco" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="kolco-p" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text><textPath href="#kolco-p">клуб таро без страха · участницы с 2024 · клуб таро без страха · участницы с 2024 · </textPath></text></svg>
+      <div class="kk-ten"></div>
+      <div class="kk plyvet" aria-label="Клубная карта участницы">
+        <div class="kk-ver"><div class="kk-logo"><i>☾</i>Таро без страха</div><div class="kk-tip">клубная<br>карта</div></div>
+        <div class="chip"></div>
+        <div class="kk-niz">
+          <div><div class="kk-imya" data-imena="Твоё имя|Марина|Ольга|Светлана"></div><div class="kk-pod">участница с 14.12.2026</div></div>
+          <div class="kk-nom" data-nom="148">№ 0148</div>
+        </div>
+      </div>
+      <div class="znachok a"><svg class="i"><use href="#i-video"/></svg><div>2 эфира в месяц<span>разборы раскладов</span></div></div>
+      <div class="znachok b"><svg class="i"><use href="#i-users"/></svg><div>148 участниц<span>образец</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ИТОГИ: БОЛЬШОЙ СЧЁТЧИК И ТАБЛИЦА РЕЗУЛЬТАТОВ ===== -->
+<section class="sec" id="itogi">
+  <div class="w c">
+    <div class="rv">
+      <span class="yarl">результаты участниц</span>
+      <span class="bolshoe" data-count="1240000" data-suffix=" ₽">1 240 000+ ₽</span>
+      <h2 class="h2">Заработали участницы на раскладах за осень</h2>
+      <p class="lead">Считаем только то, что прислали со скринами оплат. Имена и суммы на этой странице условные, это образец</p>
+    </div>
+    <div class="tabl rv">
+      <div class="tabl-h"><div><b>Таблица результатов</b><span>сентябрь - ноябрь · образец</span></div><span class="itogo" data-count="1240000" data-suffix=" ₽">1 240 000 ₽</span></div>
+      <ol>
+        <li><span class="m">1</span><span class="ava">М</span><span class="kto"><b>Марина К.</b><span>34 расклада</span></span><span class="sum">214 000 ₽</span></li>
+        <li><span class="m">2</span><span class="ava">О</span><span class="kto"><b>Ольга С.</b><span>28 раскладов</span></span><span class="sum">176 500 ₽</span></li>
+        <li><span class="m">3</span><span class="ava">С</span><span class="kto"><b>Светлана Д.</b><span>21 расклад</span></span><span class="sum">142 000 ₽</span></li>
+        <li><span class="m">4</span><span class="ava">Е</span><span class="kto"><b>Елена В.</b><span>18 раскладов</span></span><span class="sum">118 300 ₽</span></li>
+        <li><span class="m">5</span><span class="ava">А</span><span class="kto"><b>Алина Р.</b><span>15 раскладов</span></span><span class="sum">96 000 ₽</span></li>
+        <li><span class="m">6</span><span class="ava">Н</span><span class="kto"><b>Наталья П.</b><span>12 раскладов</span></span><span class="sum">84 500 ₽</span></li>
+        <li><span class="m">7</span><span class="ava">Ю</span><span class="kto"><b>Юлия М.</b><span>11 раскладов</span></span><span class="sum">71 000 ₽</span></li>
+        <li><span class="m">8</span><span class="ava">Д</span><span class="kto"><b>Дарья Л.</b><span>9 раскладов</span></span><span class="sum">58 200 ₽</span></li>
+        <li><span class="m">9</span><span class="ava">И</span><span class="kto"><b>Ирина Т.</b><span>7 раскладов</span></span><span class="sum">43 000 ₽</span></li>
+        <li><span class="m">10</span><span class="ava">В</span><span class="kto"><b>Вера Н.</b><span>6 раскладов</span></span><span class="sum">36 000 ₽</span></li>
+      </ol>
+      <p class="tabl-pr">И ещё 23 участницы с подтверждёнными оплатами</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ИСТОРИИ СО СКРИНАМИ ===== -->
+<section class="sec svet2" id="istorii">
+  <div class="w">
+    <div class="c rv">
+      <h2 class="h2">Работает, <span class="volna">с какой бы точки</span> ты ни начинала</h2>
+      <p class="lead">Свои консультации, разборы по переписке, расклады на заказ. Нажми на скрин, чтобы открыть целиком</p>
+    </div>
+    <div class="istorii">
+      <article class="ist rv">
+        <div class="ist-h"><span class="ava">М</span><div><b>Марина К.</b><span>бухгалтер, образец</span></div><span class="sum">214 000 ₽<small>со скринами</small></span></div>
+        <div class="puzyr"><p class="plat">Поступление 4 500 ₽ · расклад на отношения</p><p class="plat">Поступление 4 500 ₽ · расклад на год</p><p>Спасибо, всё сбылось один в один, записываю маму</p></div>
+        <p class="ist-p">Начала с раскладов подругам, через два месяца очередь на неделю вперёд</p>
+      </article>
+      <article class="ist rv">
+        <div class="ist-h"><span class="ava">О</span><div><b>Ольга С.</b><span>в декрете, образец</span></div><span class="sum">176 500 ₽<small>со скринами</small></span></div>
+        <div class="puzyr"><p class="ya">Можно расклад на работу? Сколько стоит?</p><p>3 500 ₽, отвечу голосом сегодня вечером</p><p class="plat">Поступление 3 500 ₽</p></div>
+        <p class="ist-p">Разборы голосовыми, пока ребёнок спит. 28 раскладов за осень</p>
+      </article>
+      <article class="ist rv">
+        <div class="ist-h"><span class="ava">С</span><div><b>Светлана Д.</b><span>без блога, образец</span></div><span class="sum">142 000 ₽<small>со скринами</small></span></div>
+        <div class="puzyr"><p>Таро-разбор недели в канал по воскресеньям</p><p class="plat">Новых заявок: 9 · оплачено 6</p></div>
+        <p class="ist-p">Канал на 400 человек и один пост в неделю. Клиенты приходят оттуда</p>
+      </article>
+    </div>
+    <p class="ogovorka">Результаты участниц зависят от их действий. У каждой свой результат</p>
+    <div class="knopka"><p>Могла бы забить скринами всю страницу. Суть ты уже поняла</p><a class="btn" href="#tarify">Вступить в клуб <svg class="i"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== ЧТО ВНУТРИ КЛУБА: 6 КАРТОЧЕК С ЖИВЫМИ КАРТИНКАМИ ===== -->
+<section class="sec" id="vnutri">
+  <div class="w">
+    <div class="c sec-h rv"><span class="yarl">что внутри</span><h2 class="h2">Вот что ты получаешь <span class="volna">в клубе</span></h2></div>
+    <div class="vnutri">
+      <article class="vn rv" id="vn-programma">
+        <div class="vz"><div class="okno">
+          <div class="okno-t"><i></i><i></i><i></i></div>
+          <div class="okno-r">Старшие арканы<b>100%</b></div><div class="polosa"><i style="--w:100%"></i></div>
+          <div class="okno-r">Расклады на отношения<b>72%</b></div><div class="polosa"><i style="--w:72%"></i></div>
+          <div class="okno-r">Первые клиенты<b>40%</b></div><div class="polosa"><i style="--w:40%"></i></div>
+          <div class="okno-n">Старт 14 декабря<span>6 модулей · 24 урока</span></div>
+        </div></div>
+        <div><span class="vn-n"><b>01</b> / программа</span><h3 class="h3">Таро с нуля до первых платных раскладов</h3><span class="cennost-m">Ценность: 24 000 ₽</span>
+          <p>Первая программа клуба идёт 4 недели. Каждую неделю открываются новые модули, а пройденные остаются с тобой, пока подписка активна</p>
+          <ul class="galki"><li>Первый расклад на себя в первый же вечер</li><li>Путь по шагам до первой оплаты</li><li>Шпаргалки по всем 78 картам</li></ul></div>
+      </article>
+      <article class="vn rev rv" id="vn-instrumenty">
+        <div class="vz"><div class="vejer"><span class="sch">12</span><div>Шаблон ответа клиенту</div><div>Шпаргалка по арканам</div><div>Прайс на 3 расклада</div><div>Пост-приглашение</div></div></div>
+        <div><span class="vn-n"><b>02</b> / инструменты</span><h3 class="h3">Готовые шпаргалки и шаблоны</h3><span class="cennost-m">12 инструментов к первой программе</span>
+          <p>Берёшь готовое и сразу делаешь: схемы раскладов, тексты для клиенток, прайс</p>
+          <ul class="galki"><li>Схемы 10 раскладов с подсказками</li><li>Тексты первого сообщения клиентке</li><li>К новым программам выходят новые шаблоны</li></ul></div>
+      </article>
+      <article class="vn rv" id="vn-kurator">
+        <div class="vz"><div class="chat">
+          <div class="chat-h"><span>Помощница клуба</span><em>отвечает сразу</em></div>
+          <div class="sms vopr">Выпала Башня в позиции будущего, клиентка испугалась. Как сказать мягко?<time>23:40</time></div>
+          <div class="pechataet"><i></i><i></i><i></i></div>
+          <div class="sms otv"><b>Помощница</b>Башня тут про перемены, а не беду. Начни с того, что уйдёт лишнее, и покажи соседнюю карту, она даёт опору<time>23:40</time></div>
+        </div></div>
+        <div><span class="vn-n"><b>03</b> / помощница 24/7</span><h3 class="h3">Ответ ночью, когда застряла</h3><span class="cennost-m">Знает все уроки клуба</span>
+          <p>Помощница обучена на материалах клуба. Застряла на раскладе - спрашиваешь и идёшь дальше</p>
+          <ul class="galki"><li>Отвечает в любое время</li><li>Подскажет значение карты в позиции</li><li>Поможет с текстом для клиентки</li></ul></div>
+      </article>
+      <article class="vn rev rv" id="vn-avtor">
+        <div class="vz"><div class="chat">
+          <div class="chat-h"><span>Чат клуба</span><em>сегодня</em></div>
+          <div class="sms otv srazu"><b>Анна <i>автор</i></b>Не бойтесь называть цену в первом же сообщении. Кто готов, тот платит, кто торгуется, тот и после разбора будет торговаться<time>19:05</time></div>
+        </div></div>
+        <div><span class="vn-n"><b>04</b> / чат с автором</span><h3 class="h3">Отвечаю в чате сама</h3><span class="cennost-m">Личные ответы Анны</span>
+          <p>Задаёшь вопрос по своему раскладу или клиентке и получаешь мой ответ</p>
+          <ul class="galki"><li>Разбор сложных раскладов</li><li>Вопросы по цене и клиентам</li><li>Рядом девушки на том же пути</li></ul></div>
+      </article>
+      <article class="vn rv" id="vn-efiry">
+        <div class="vz"><div class="daty">
+          <div class="data"><b>17</b><span>декабря · 19:00</span><em>Первый эфир клуба</em></div>
+          <div class="data"><b>27</b><span>декабря · 12:00</span><em>Разборы раскладов</em></div>
+          <p class="daty-p">Дальше 2 эфира каждый месяц</p>
+        </div></div>
+        <div><span class="vn-n"><b>05</b> / эфиры</span><h3 class="h3">Живые эфиры с разборами</h3><span class="cennost-m">Ценность: 12 000 ₽</span>
+          <p>Два раза в месяц разбираю ваши расклады в прямом эфире. Запись остаётся в клубе</p>
+          <ul class="galki"><li>Разборы ваших настоящих раскладов</li><li>Ответы на вопросы в прямом эфире</li><li>Запись можно смотреть в своё время</li></ul></div>
+      </article>
+      <article class="vn rev rv" id="vn-soobshchestvo">
+        <div class="vz"><div class="lenta">
+          <div class="lenta-h">Стена побед<span>так пишут участницы</span></div>
+          <div class="lenta-okno"><ul>
+            <li><span class="ava">М</span><div><b>Марина</b>Первая оплата 2 000 ₽ за расклад на год!</div></li>
+            <li><span class="ava">О</span><div><b>Ольга</b>Клиентка записала ко мне сестру</div></li>
+            <li><span class="ava">С</span><div><b>Светлана</b>6 заявок с одного поста в канале</div></li>
+            <li><span class="ava">Е</span><div><b>Елена</b>Подняла цену до 3 500 ₽, никто не ушёл</div></li>
+          </ul></div>
+        </div></div>
+        <div><span class="vn-n"><b>06</b> / сообщество</span><h3 class="h3">Сообщество, где доходят до результата</h3><span class="cennost-m">Ты идёшь не одна</span>
+          <p>Стена побед, тройки по уровню и практика раскладов друг на друге</p>
+          <ul class="galki"><li>Тройки по 3 участницы твоего уровня</li><li>Практика раскладов друг на друге</li><li>Ветка заказов от клиенток</li></ul></div>
+      </article>
+    </div>
+    <div class="knopka"><a class="btn" href="#tarify">Вступить в клуб <svg class="i"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== ПЕРВАЯ ПРОГРАММА: ЦИФРЫ, ИТОГ, НЕДЕЛИ, МОДУЛИ (тёмный лист) ===== -->
+<section class="sec dk list" id="programma">
+  <div class="w">
+    <div class="c rv"><span class="yarl">первая программа клуба</span><h2 class="h2">Таро с нуля <span class="volna">до первых оплат</span></h2><p class="lead">4 недели: от первой карты до платных раскладов. Старт 14 декабря</p></div>
+    <ul class="cifry rv">
+      <li><b data-count="6">6</b>модулей</li>
+      <li><b data-count="24">24</b>урока по 15 минут</li>
+      <li><b data-count="78">78</b>шпаргалок по картам</li>
+      <li><b data-count="10">10</b>схем раскладов</li>
+      <li><b data-count="2">2</b>эфира в месяц</li>
+    </ul>
+    <div class="itog-b rv">
+      <span class="yarl">результат программы</span>
+      <h3 class="h3">Первые клиентки и свои расклады за деньги</h3>
+      <ul>
+        <li><b>2 000-5 000 ₽</b>расклад по переписке</li>
+        <li><b>3 500-7 000 ₽</b>консультация голосом</li>
+        <li><b>9 000 ₽ в месяц</b>сопровождение клиентки</li>
+      </ul>
+      <p class="ogovorka">Цены рынка, образец. Результат зависит от твоих действий</p>
+    </div>
+    <div class="nedeli rv">
+      <div class="nedeli-h"><b>Карта программы</b><span>модули открываются по неделям</span></div>
+      <ol>
+        <li class="seychas"><em>неделя 1</em><b>14-20 декабря</b>Модуль 1. Первый расклад<br>Модуль 2. Старшие арканы</li>
+        <li><em>неделя 2</em><b>21-27 декабря</b>Модуль 3. Младшие арканы</li>
+        <li><em>неделя 3</em><b>28 дек - 3 янв</b>Модуль 4. Расклады на отношения и деньги</li>
+        <li><em>неделя 4</em><b>4-10 января</b>Модуль 5. Цена и первые клиентки<br>Модуль 6. Сопровождение</li>
+      </ol>
+    </div>
+    <div class="mod-h rv"><div><b>Программа по модулям</b><span>6 модулей · 24 урока</span></div><button class="btn kontur mal" id="mod-vse" type="button" aria-expanded="false">Раскрыть все 6 модулей</button></div>
+    <div class="moduli">
+      <details class="mod rv" open>
+        <summary><span class="mod-n">1</span><span class="mod-k">модуль 1<span>14 декабря</span></span><span class="mod-t">Первый расклад на себя за один вечер</span><span class="mod-r"><b>на руках</b>Свой расклад на три карты и понимание, как их читать вместе</span><svg class="i"><use href="#i-chev"/></svg></summary>
+        <div class="uroki">
+          <div class="urok"><em>1.1</em><b>Какую колоду взять и не переплатить</b><span>Хватит колоды за 800 ₽</span></div>
+          <div class="urok"><em>1.2</em><b>Расклад «прошлое, настоящее, будущее»</b><span>Делаешь прямо во время урока</span></div>
+          <div class="urok"><em>1.3</em><b>Как читать карты вместе, а не по одной</b><span>Три правила связки</span></div>
+        </div>
+      </details>
+      <details class="mod rv">
+        <summary><span class="mod-n">2</span><span class="mod-k">модуль 2<span>16 декабря</span></span><span class="mod-t">Старшие арканы без зубрёжки</span><span class="mod-r"><b>на руках</b>22 карты через истории, шпаргалка в телефоне</span><svg class="i"><use href="#i-chev"/></svg></summary>
+        <div class="uroki"><div class="urok"><em>2.1</em><b>Путь Шута: 22 карты одной историей</b><span>Запоминаются за вечер</span></div><div class="urok"><em>2.2</em><b>Перевёрнутые карты</b><span>Когда читать, когда нет</span></div></div>
+      </details>
+      <details class="mod rv">
+        <summary><span class="mod-n">3</span><span class="mod-k">модуль 3<span>21 декабря</span></span><span class="mod-t">Младшие арканы по мастям</span><span class="mod-r"><b>на руках</b>56 карт по четырём стихиям и шпаргалка</span><svg class="i"><use href="#i-chev"/></svg></summary>
+        <div class="uroki"><div class="urok"><em>3.1</em><b>Четыре масти и четыре стихии</b><span>Логика вместо заучивания</span></div><div class="urok"><em>3.2</em><b>Придворные карты</b><span>Люди в раскладе</span></div></div>
+      </details>
+      <details class="mod rv">
+        <summary><span class="mod-n">4</span><span class="mod-k">модуль 4<span>28 декабря</span></span><span class="mod-t">Расклады на отношения и деньги</span><span class="mod-r"><b>на руках</b>Пять раскладов, которые чаще всего заказывают</span><svg class="i"><use href="#i-chev"/></svg></summary>
+        <div class="uroki"><div class="urok"><em>4.1</em><b>Расклад на пару</b><span>Чувства, мысли, перспектива</span></div><div class="urok"><em>4.2</em><b>Расклад на работу и деньги</b><span>Без пугающих формулировок</span></div></div>
+      </details>
+      <details class="mod rv">
+        <summary><span class="mod-n">5</span><span class="mod-k">модуль 5<span>4 января</span></span><span class="mod-t">Цена и первые клиентки без блога</span><span class="mod-r"><b>на руках</b>Прайс на 3 расклада и первые заявки</span><svg class="i"><use href="#i-chev"/></svg></summary>
+        <div class="uroki"><div class="urok"><em>5.1</em><b>Сколько брать за расклад</b><span>Цены рынка и твой старт</span></div><div class="urok"><em>5.2</em><b>Где взять первых клиенток</b><span>Знакомые, чаты, один пост</span></div></div>
+      </details>
+      <details class="mod rv">
+        <summary><span class="mod-n">6</span><span class="mod-k">модуль 6<span>8 января</span></span><span class="mod-t">Сопровождение и доход каждый месяц</span><span class="mod-r"><b>на руках</b>Пакет сопровождения клиентки на месяц</span><svg class="i"><use href="#i-chev"/></svg></summary>
+        <div class="uroki"><div class="urok"><em>6.1</em><b>Как предложить сопровождение</b><span>Одно сообщение после расклада</span></div><div class="urok"><em>6.2</em><b>Этика и границы</b><span>Что не обещать клиентке</span></div></div>
+      </details>
+    </div>
+    <div class="knopka"><a class="btn" href="#tarify">Вступить в клуб <svg class="i"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== СЕЗОН: НАПРАВЛЕНИЯ ПО МЕСЯЦАМ ===== -->
+<section class="sec" id="sezon">
+  <div class="w">
+    <div class="c rv"><span class="yarl">план клуба</span><h2 class="h2">Три направления <span class="volna">на три месяца</span></h2><p class="lead">Сначала читаешь карты, потом берёшь клиенток, потом собираешь свой продукт. Пройденное остаётся с тобой, пока подписка активна</p></div>
+    <div class="sezon rv">
+      <div class="sezon-l"><i></i></div>
+      <div class="mesyacy">
+        <div class="mes-wrap"><span class="mes-n">1</span><div class="mes-t">Декабрь</div><div class="mes"><div class="mes-itog"><em>итог · основа</em><b>Читаешь любой расклад и берёшь первые оплаты</b></div><dl><dt>14 декабря</dt><dd>Старт программы и чата</dd><dt>17 декабря, 19:00</dt><dd>Первый эфир клуба</dd></dl></div></div>
+        <div class="mes-wrap"><span class="mes-n">2</span><div class="mes-t">Январь</div><div class="mes"><div class="mes-itog"><em>итог · клиентки</em><b>Поток заявок без блога и рекламы</b></div><dl><dt>Челлендж</dt><dd>30 раскладов за 30 дней</dd><dt>15 января</dt><dd>Программа «Клиентки из одного поста»</dd></dl></div></div>
+        <div class="mes-wrap"><span class="mes-n">3</span><div class="mes-t">Февраль</div><div class="mes"><div class="mes-itog"><em>итог · свой продукт</em><b>Свой мини-курс или гайд по таро</b></div><dl><dt>9 февраля</dt><dd>Старт программы</dd><dt>Что соберёшь</dt><dd>Гайд, марафон или своё сопровождение</dd></dl></div></div>
+      </div>
+      <p class="mes-pr c">Даты и программы условные, это образец</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПЕРВЫЙ ВЕЧЕР: ТЕЛЕФОН С ПРИМЕРКОЙ ПУТИ ===== -->
+<section class="sec svet2" id="vecher">
+  <div class="w vech">
+    <div class="rv">
+      <span class="yarl">первый вечер</span>
+      <h2 class="h2">Первый результат <span class="volna">в первый же вечер</span></h2>
+      <p class="lead">Подписки бросают, когда уроков много, а что делать сегодня, непонятно. В клубе ты видишь один следующий шаг</p>
+      <ol class="shagi"><li>Сразу после оплаты бот открывает доступ</li><li>Отвечаешь на 3 вопроса: с чего стартуешь и какая цель</li><li>В тот же вечер делаешь первый расклад под свою цель</li></ol>
+      <p class="starty-h">Выбери свою точку старта: посмотри план на первый вечер</p>
+      <div class="starty">
+        <button class="start" type="button" data-start="0" aria-pressed="true"><b>с нуля</b><span>Первый расклад на себя</span></button>
+        <button class="start" type="button" data-start="1" aria-pressed="false"><b>гадаю для себя</b><span>Первый расклад подруге за деньги</span></button>
+        <button class="start" type="button" data-start="2" aria-pressed="false"><b>есть клиенты</b><span>Прайс и пакет сопровождения</span></button>
+        <button class="start" type="button" data-start="3" aria-pressed="false"><b>есть блог</b><span>Пост, который приносит заявки</span></button>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="tel"><div class="tel-e" id="tel-e">
+        <div class="tel-v"><b>Таро без страха</b><span>первый вечер · 45 мин</span></div>
+        <div class="tel-k">
+          <div class="row"><span class="tel-tag" id="tel-tag"></span><span class="tel-cnt" id="tel-cnt"></span></div>
+          <h4 id="tel-h"></h4>
+          <div class="polosa"><i id="tel-bar" style="width:0"></i></div>
+        </div>
+        <button class="tshag" type="button" aria-pressed="false"><i></i><span><b></b><em></em></span></button>
+        <button class="tshag" type="button" aria-pressed="false"><i></i><span><b></b><em></em></span></button>
+        <button class="tshag" type="button" aria-pressed="false"><i></i><span><b></b><em></em></span></button>
+        <div class="tel-res" id="tel-res"><b>в руках к 21:00</b><span id="tel-out"></span></div>
+        <p class="tel-hint" id="tel-hint" data-gotovo="Так выглядит твой первый вечер в клубе">Нажми на шаги, чтобы примерить путь</p>
+      </div></div>
+    </div>
+  </div>
+  <script>
+  window.VECHER=[
+    {tag:'Старт: с нуля',h:'Первый расклад на себя за 45 минут',out:'Свой первый расклад на три карты и понимание, как его читать',steps:[['Смотришь урок про колоду','10 мин · с телефона'],['Делаешь расклад по схеме из клуба','15 мин · шпаргалка рядом'],['Записываешь толкование и сверяешь с помощницей','20 мин · без ошибок']]},
+    {tag:'Старт: гадаю для себя',h:'Первый расклад подруге за деньги',out:'Готовое сообщение подруге с ценой и первый оплаченный расклад',steps:[['Берёшь шаблон первого сообщения','10 мин · из шаблонов'],['Делаешь расклад на отношения по схеме','20 мин · с подсказками'],['Отправляешь толкование голосом','15 мин · по плану']]},
+    {tag:'Старт: есть клиенты',h:'Прайс и пакет сопровождения за вечер',out:'Прайс на 3 расклада и пакет сопровождения, который можно предложить завтра',steps:[['Считаешь цену по таблице клуба','10 мин · по рынку'],['Собираешь пакет на месяц','20 мин · по шаблону'],['Пишешь предложение постоянной клиентке','15 мин · одно сообщение']]},
+    {tag:'Старт: есть блог',h:'Пост, который приносит заявки на расклад',out:'Готовый пост-приглашение и первые заявки в личку',steps:[['Выбираешь тему из списка клуба','10 мин · 10 тем'],['Пишешь пост по шаблону','20 мин · с призывом'],['Публикуешь и отвечаешь на заявки','15 мин · по скрипту']]}
+  ];
+  </script>
+</section>
+
+<!-- ===== БОНУСЫ ДО ДЕДЛАЙНА (тёмный лист) ===== -->
+<section class="sec dk list" id="bonusy">
+  <div class="w">
+    <div class="c sec-h rv"><span class="yarl">бонусы первой волны</span><h2 class="h2">Плюс 3 бонуса, если вступаешь <span class="volna">до 20 декабря</span></h2><p class="lead">При входе до 20 декабря 23:59 МСК забираешь все три бонуса. После они сгорают</p></div>
+    <div class="bonusy">
+      <article class="bon rv">
+        <div class="bon-v"><span class="bon-ikon"><svg class="i"><use href="#i-video"/></svg></span><span class="plashka">Записи · 3 вечера</span></div>
+        <div><span class="bon-n">бонус 01</span><h3 class="h3">Записи практикума «Три карты»</h3><p>Полный архив трёх вечеров практикума со схемами и шпаргалками. После 20 декабря записи отдельно не продаются</p><ul class="galki"><li>Все 3 эфира целиком</li><li>Схемы и шпаргалки со всех дней</li></ul></div>
+      </article>
+      <article class="bon rev rv">
+        <div class="bon-v"><div class="orbita"><div class="orbita-k">
+          <span class="ava" style="--a:0deg"><span>М</span></span><span class="ava" style="--a:51deg"><span>О</span></span><span class="ava" style="--a:103deg"><span>С</span></span><span class="ava" style="--a:154deg"><span>Е</span></span><span class="ava" style="--a:206deg"><span>А</span></span><span class="ava" style="--a:257deg"><span>Н</span></span><span class="ava" style="--a:309deg"><span>Ю</span></span>
+        </div><div class="orbita-c"><b>21.12</b><span>первая тройка</span></div></div></div>
+        <div><span class="bon-n">бонус 02</span><h3 class="h3">Место в первой тройке</h3><p>Тройка - мини-группа из трёх участниц твоего уровня, где практикуют расклады друг на друге. Первые тройки собираем 21 декабря</p><ul class="galki"><li>Практика до Нового года</li><li>Рядом девушки с той же целью</li></ul></div>
+      </article>
+      <article class="bon rv">
+        <div class="bon-v"><span class="bon-ikon"><svg class="i"><use href="#i-cards"/></svg></span><span class="plashka">Колода · печать дома</span></div>
+        <div><span class="bon-n">бонус 03</span><h3 class="h3">Учебная колода с подсказками</h3><p>78 карт с ключевыми словами прямо на карте. Печатаешь дома и учишься раскладывать с подсказкой</p><ul class="galki"><li>Файл для печати на А4</li><li>Ключевые слова на каждой карте</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЧЕК: ВСЁ, ЧТО ВХОДИТ, И ЦЕНА ===== -->
+<section class="sec" id="cennost">
+  <div class="w">
+    <div class="c sec-h rv"><h2 class="h2">Всё, что ты получаешь <span class="volna">в клубе</span></h2></div>
+    <div class="chek rv">
+      <div class="chek-h"><div class="kk-logo"><i>☾</i>Таро без страха</div><span>чек участницы · первая волна</span></div>
+      <ul>
+        <li>Программа «Таро с нуля»<span class="tchk"></span><span class="cn staraya">24 000 ₽</span></li>
+        <li>Программы января и февраля<span class="tchk"></span><span class="cn staraya">от 18 000 ₽</span></li>
+        <li>Эфиры с разборами<span class="tchk"></span><span class="cn staraya">12 000 ₽</span></li>
+        <li>Шпаргалки и шаблоны<span class="tchk"></span><span class="cn">входит</span></li>
+        <li>Помощница 24/7<span class="tchk"></span><span class="cn">входит</span></li>
+        <li>Чат с автором<span class="tchk"></span><span class="cn">входит</span></li>
+        <li>Тройки и стена побед<span class="tchk"></span><span class="cn">входит</span></li>
+      </ul>
+      <div class="chek-itog">
+        <p>Итого: <s>от 54 000 ₽</s></p>
+        <span class="t-cena" data-count="990" data-suffix=" ₽">990 ₽</span>
+        <small>в месяц для первой волны</small>
+        <div class="zamok"><svg class="i"><use href="#i-lock"/></svg><div><b>Цена закрепляется за тобой</b>Пока подписка активна, платишь по цене первой волны. Для новых участниц вход вырастет до 2 490 ₽ в месяц</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ТАРИФЫ: КЛУБНЫЕ КАРТЫ УРОВНЕЙ ===== -->
+<section class="sec svet2" id="tarify">
+  <div class="w">
+    <div class="c rv"><h2 class="h2">Выбери свою <span class="volna">клубную карту</span></h2><p class="lead">Во всех сроках полный доступ ко всему клубу. Чем длиннее срок, тем ниже цена месяца и больше бонусов</p></div>
+    <div class="tarify">
+      <article class="t u1 rv">
+        <div class="t-k"><b>1 месяц</b><span>старт</span><span class="chip"></span></div>
+        <div class="t-b"><div class="t-cena2">990 ₽</div><div class="t-pod">990 ₽ в месяц · 33 ₽ в день</div>
+          <ul class="galki"><li>Полный доступ к клубу</li><li>Продление отменяешь в один клик</li></ul>
+          <a class="btn kontur" href="#">Вступить на месяц</a></div>
+      </article>
+      <article class="t u2 rv">
+        <div class="t-k"><b>3 месяца</b><span>сезон</span><span class="chip"></span></div>
+        <div class="t-b"><div class="t-cena2">2 670 ₽</div><div class="t-pod">890 ₽ в месяц · 30 ₽ в день</div><span class="t-vyg">Выгода 300 ₽</span>
+          <ul class="galki"><li>Все три направления сезона</li><li>Учебная колода сразу</li></ul>
+          <a class="btn kontur" href="#">Вступить на 3 месяца</a></div>
+      </article>
+      <article class="t u3 vybor rv">
+        <span class="t-lenta">оптимальный выбор</span>
+        <div class="t-k"><b>6 месяцев</b><span>практик</span><span class="chip"></span></div>
+        <div class="t-b"><div class="t-cena2">4 740 ₽</div><div class="t-pod">790 ₽ в месяц · 26 ₽ в день</div><span class="t-vyg">Выгода 1 200 ₽</span>
+          <ul class="galki"><li>Всё из трёх месяцев</li><li>Тройка на весь срок</li><li>Пауза подписки до 30 дней</li></ul>
+          <a class="btn ins" href="#">Вступить на 6 месяцев</a></div>
+      </article>
+      <article class="t u4 rv">
+        <span class="t-lenta">основательница</span>
+        <div class="t-k"><b>12 месяцев</b><span>основательница</span><span class="chip"></span></div>
+        <div class="t-b"><div class="t-cena2">7 900 ₽</div><div class="t-pod">658 ₽ в месяц · 22 ₽ в день</div><span class="t-vyg">Выгода 3 980 ₽</span>
+          <ul class="galki"><li>Всё из шести месяцев</li><li>Статус основательницы клуба</li><li>Разбор твоего расклада на эфире раз в квартал</li><li>Месяц клуба в подарок подруге</li></ul>
+          <a class="btn" href="#">Вступить на год</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ГАРАНТИЯ ===== -->
+<section class="sec" id="garantiya">
+  <div class="w">
+    <div class="gar rv">
+      <div class="pechat"><svg class="krug" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="pechat-p" d="M75,75 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0"/></defs><text><textPath href="#pechat-p">без риска · без риска · без риска · </textPath></text></svg><span class="pechat-c"><svg class="i"><use href="#i-shield"/></svg></span></div>
+      <div><h3 class="h3">Без риска для тебя</h3>
+        <p><b>Продление отменяешь сама, в один клик</b></p>
+        <p>Уходишь раньше срока - возвращаем деньги за неиспользованные месяцы. Порядок возврата записан в <a href="#">оферте</a></p>
+        <p>Цена первой волны остаётся за тобой, пока подписка активна, даже когда для новых участниц она вырастет</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЗАЧЕМ Я ЭТО ДЕЛАЮ ===== -->
+<section class="sec svet2" id="zachem">
+  <div class="w zach">
+    <div class="zach-f rv"><span class="monogr">А</span><div class="podp"><b>Анна Образцова</b>таролог, автор клуба · образец</div></div>
+    <div class="rv">
+      <h2 class="h2">Зачем я это <span class="volna">делаю</span></h2>
+      <p class="glav">Моя цель: чтобы 1 000 девушек сделали из таро спокойный дополнительный доход из дома</p>
+      <p>В одиночку это долго: книги противоречат друг другу, страшно назвать цену, непонятно, где брать клиенток. Поэтому я собрала всё в один клуб и поставила вход 990 ₽ в месяц, чтобы зайти могла почти каждая</p>
+      <ul class="cifry"><li><b data-count="640">640</b>учениц прошли мои программы</li><li><b data-count="1240000" data-suffix=" ₽">1 240 000 ₽</b>их доход с раскладов за осень</li></ul>
+      <div class="knopka" style="align-items:flex-start"><a class="btn" href="#tarify">Вступить в клуб <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ДЕДЛАЙН С ТАЙМЕРОМ (тёмный лист) ===== -->
+<section class="sec dk list" id="dedlayn">
+  <div class="w c">
+    <div class="rv">
+      <h2 class="h2">Но решать нужно <span class="volna">сейчас</span></h2>
+      <p class="lead">До 20 декабря 23:59 МСК сгорают три бонуса первой волны</p>
+      <div class="tajmer" data-konec="2026-12-20T23:59:00+03:00" data-posle="Бонусы первой волны сгорели. Цена 990 ₽ в месяц закрепляется за тобой">
+        <div><b data-t="d">00</b><span>дней</span></div><div><b data-t="h">00</b><span>часов</span></div><div><b data-t="m">00</b><span>минут</span></div><div><b data-t="s">00</b><span>секунд</span></div>
+      </div>
+    </div>
+    <ul class="tri-daty rv">
+      <li><svg class="i"><use href="#i-star"/></svg><b>20 декабря, 23:59</b>сгорают бонусы первой волны</li>
+      <li><svg class="i"><use href="#i-cal"/></svg><b>14 декабря</b>открывается программа и чат</li>
+      <li><svg class="i"><use href="#i-clock"/></svg><b>17 декабря, 19:00</b>первый эфир клуба</li>
+    </ul>
+    <div class="knopka"><a class="btn" href="#tarify">Вступить в клуб <svg class="i"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== ВОПРОСЫ ===== -->
+<section class="sec" id="faq">
+  <div class="w">
+    <div class="c rv"><h2 class="h2">Частые <span class="volna">вопросы</span></h2></div>
+    <div class="faq">
+      <details class="rv"><summary>У меня работа и дети. Когда этим заниматься?<i></i></summary><p>Уроки по 15 минут, смотришь с телефона. Эфиры в записи. Достаточно трёх вечеров в неделю</p></details>
+      <details class="rv"><summary>Я никогда не держала колоду. Разберусь?<i></i></summary><p>Первый модуль как раз про это: какую колоду взять и как сделать первый расклад в тот же вечер</p></details>
+      <details class="rv"><summary>А если застряну?<i></i></summary><p>Спрашиваешь помощницу в любое время или пишешь в чат клуба, там отвечаю я</p></details>
+      <details class="rv"><summary>У меня нет блога. Кому я буду делать расклады?<i></i></summary><p>В пятом модуле разбираем, где взять первых клиенток без блога: знакомые, тематические чаты, один пост</p></details>
+      <details class="rv"><summary>Что будет, если я выйду, а потом захочу вернуться?<i></i></summary><p>Вернуться можно, но уже по цене для новых участниц</p></details>
+    </div>
+    <div class="knopka"><a class="btn" href="#tarify">Вступить в клуб <svg class="i"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<dialog class="lb" id="lb"><img alt=""></dialog>
+
+<!-- ===== ПОДВАЛ: общие фишки cookie и podval (образец) ===== -->
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="https://t.me/primer_school" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@primer_school</a>
+    </div>
+    <div class="pd-cab"><span>Уже вступили и ищете уроки?</span><a href="#" target="_blank" rel="noopener">Вход в личный кабинет <span aria-hidden="true">&#8594;</span></a></div>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#" target="_blank" rel="noopener">Публичная оферта</a>
+      <a href="#" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на размещение отзывов</a>
+      <a href="#" target="_blank" rel="noopener">Отзывы клиентов</a>
+    </nav>
+    <p>&#169; ИП Образцова Анна Петровна (образец) · ИНН 000000000000 · ОГРНИП 000000000000000 · e-mail hello@primer.ru</p>
+    <p>2024-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+
+<!--MOTION-->
+</body>
+</html>

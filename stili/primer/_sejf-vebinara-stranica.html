@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Сейф подарков · Три вечера с кистью (образец)</title>
+<meta name="description" content="Досиди до конца эфира, впиши кодовое слово и забери подарки вечера">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D1418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<!--STYLE-->
+</head>
+<body>
+<main>
+<!-- ===== ПЕРВЫЙ ЭКРАН: название, как работает, прогресс ячейками, большой кодовый замок ===== -->
+<section class="hero" id="hero">
+  <div class="w">
+    <div class="hero-in">
+      <div>
+        <span class="metka"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/></svg></i>Акварельный интенсив · 15-17 декабря</span>
+        <h1>Сейф <span class="h2s">подарков</span></h1>
+        <p class="lid">В конце каждого эфира называю кодовое слово. Впиши его в карточку вечера, и сейф отдаст кисти, палитры и разборы этого дня</p>
+        <div class="prog">
+          <div class="prog-t">Открыто <b id="pn">0</b> из <span id="ptot">0</span></div>
+          <p class="prog-p" id="ph"></p>
+          <div class="yach" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="dial-w" aria-hidden="true">
+        <span class="dial-strelka"></span>
+        <div class="dial"><div class="dial-k"></div><div class="dial-c"></div></div>
+        <span class="dial-ogon"></span>
+      </div>
+    </div>
+    <ol class="shagi rv">
+      <li><b>Досиди до конца эфира</b><span>слово звучит только в финале</span></li>
+      <li><b>Запиши кодовое слово</b><span>у каждого вечера своё</span></li>
+      <li><b>Впиши его в карточку дня</b><span>сейф откроется, подарки твои</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== ПОДГОТОВКА БЕЗ ЗАМКА (по желанию): что сделать до первого эфира, раскрывается по нажатию =====
+  Нет подготовки - удалить блок целиком. Внутри ot-body обычный текст: абзацы, списки, ссылки -->
+<section class="blok" id="podgotovka">
+  <div class="w uzk">
+    <details class="otkr rv" open>
+      <summary>
+        <span class="ot-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 8.7-1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/></svg></span>
+        <span><h2>Подготовка за 5 минут</h2><p>Что положить на стол до первого эфира</p></span>
+        <span class="ot-st">Открыто<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      </summary>
+      <div class="ot-body rich">
+        <p>Повторять за мной можно с самым простым набором. Дорогая бумага на первом вечере не нужна</p>
+        <ol>
+          <li>Акварель на 12 цветов и круглая кисть №6</li>
+          <li>Лист плотной бумаги, две банки воды и бумажное полотенце</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== РОЗЫГРЫШ ИЛИ БОНУС ЗА ДОСИЖИВАНИЕ (по желанию): тёмная плашка, одна-две кнопки в бот =====
+  Только если розыгрыш или бонус реально есть: что разыгрывается, как участвовать - из слов ученицы.
+  Вторую кнопку и строку small можно убрать -->
+<section class="blok" id="rozygrysh">
+  <div class="w uzk">
+    <div class="podarok rv">
+      <div>
+        <span class="pk-k">Розыгрыш на каждом эфире</span>
+        <h2>Набор профессиональной акварели</h2>
+        <p>Регистрация в боте даёт билет, каждый приглашённый друг добавляет ещё один. Победителя выбираем в прямом эфире</p>
+        <small>Образец: условия, приз и бот придуманы для показа стиля</small>
+      </div>
+      <div class="pk-kn">
+        <a class="btn" href="#" target="_blank" rel="noopener">Забрать билет в боте</a>
+        <a class="btn svet" href="#" target="_blank" rel="noopener">Пригласить подругу</a>
+      </div>
+      <svg class="bant" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-5-1.5a1.5 1.5 0 0 1 0 3h-2v-1A2 2 0 0 1 15 5.5ZM9 5.5a2 2 0 0 1 2 2v1H9a1.5 1.5 0 0 1 0-3Z"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КАРТОЧКИ ДНЕЙ: их собирает sejf.json, метку не трогать ===== -->
+<section class="dni" id="dni">
+  <div class="w uzk">
+    <div class="dni-sp">
+<!--SEJF-->
+    </div>
+    <p class="nocrypto" id="nocrypto" hidden>Этот браузер не умеет открывать сейф. Открой страницу в Chrome или Safari по ссылке, которая начинается с https</p>
+  </div>
+</section>
+
+<!-- ===== ФИНАЛ: память устройства и куда писать ===== -->
+<section class="final" id="final">
+  <div class="w uzk">
+    <div class="final-k">
+      <p>Открытые дни запоминаются на этом устройстве. С другого телефона или компьютера слово нужно ввести ещё раз</p>
+      <p>Вопросы: <a href="#">@primer_school</a></p>
+    </div>
+  </div>
+</section>
+<div id="live" class="sr" aria-live="polite"></div>
+</main>
+
+<!-- ===== ОКНО СОГЛАСИЯ НА COOKIE (фишка cookie, ставится на КАЖДЫЙ сайт, это требование закона) =====
+  Сборщик сам подключит стили и поведение по class="cookie". Окно всплывает через секунду, после «Хорошо» больше не показывается.
+  Ссылка - на политику cookie или политику обработки персональных данных ученицы (скилл yurist) -->
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+<!-- ===== ПОДВАЛ С ДОКУМЕНТАМИ (фишка podval, подходит к любому стилю) =====
+  Документы - из скилла yurist (или готовые ссылки ученицы). Нет документа - ссылку убрать, но не выдумывать.
+  Нет личного кабинета - убрать блок pd-cab. Нет упоминания Инстаграма на сайте - убрать pd-note.
+  Реквизиты - ровно как в оферте ученицы. Год начала - год её первой продажи -->
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="https://t.me/primer_school" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@primer_school</a>
+    </div>
+    <div class="pd-cab"><span>Уже оплатили и ищете уроки?</span><a href="#" target="_blank" rel="noopener">Вход в личный кабинет <span aria-hidden="true">&#8594;</span></a></div>
+    <p class="pd-note">*Инстаграм принадлежит компании Meta, признанной экстремистской организацией на территории РФ</p>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#" target="_blank" rel="noopener">Публичная оферта</a>
+      <a href="#" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a>
+    </nav>
+    <p>&#169; ИП Образцова Анна Петровна (образец) · ИНН 000000000000 · ОГРНИП 000000000000000 · e-mail hello@primer.ru</p>
+    <p>2019-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+<!--MOTION-->
+</body>
+</html>
