@@ -1,0 +1,40 @@
+{
+  "_kak": "Документы клуба: оферта клуба по подписке, политика ПДн, согласия, уведомление о cookie. Скопируй этот файл в папку сайта рядом со stranica.html и palitra.json, заполни и собери: py -3 -X utf8 ~/.claude/skills/bez-voronok/kod-stranica/build.py --dokumenty dokumenty.json . Документы лягут в папку dokumenty/ рядом со страницей, ссылки в подвале и в гарантии стиля 7 уже ведут туда. Пустое поле горит в документе красным, так не выкладывать",
+
+  "_palitra": "та же палитра, что у сайта, путь от этого файла. Цвета документов сборщик возьмёт из неё сам",
+  "palitra": "palitra-lavanda.json",
+  "_adres_stranicy": "адрес сайта клуба целиком, из него берётся адрес сайта в документах",
+  "adres_stranicy": "https://primer-kluba.ru",
+  "nazad": "../klub-podpiski-primer.html",
+  "nazad_tekst": "на сайт клуба",
+
+  "_oferta_klub": "по налогу ученицы: konsultacii - УСН или самозанятость (информационно-консультационные услуги), obuchenie - патент «дополнительное образование взрослых» (тогда в rekvizity.nalog - «патентной системы налогообложения»). Почему так и что сверить - yurist, templates/oferta-klub-po-podpiske.md, раздел «Два варианта»",
+  "oferta_klub": "konsultacii",
+  "klub": {
+    "nazvanie": "Таро без страха (образец)",
+    "sfera": "таро и самопознания",
+    "ploshchadka": "закрытый канал и чат в Telegram",
+    "dney_do_spisaniya": 3,
+    "dney_na_povtor": 3
+  },
+  "oferta_obrazovatelnye": false,
+  "oferta_konsultacionnye": false,
+
+  "_rekvizity": "status: ip (ИП) или samozanyatyy (плательщик НПД, ОГРНИП не нужен). Банковские реквизиты нужны для оферты. nalog - в родительном падеже: «упрощенной системы налогообложения», «патентной системы налогообложения», «налога на профессиональный доход»",
+  "rekvizity": {
+    "status": "ip",
+    "fio": "",
+    "inn": "",
+    "ogrnip": "",
+    "email": "",
+    "raschetnyy_schet": "",
+    "bank": "",
+    "bik": "",
+    "korr_schet": "",
+    "gorod": "",
+    "nalog": "",
+    "data_dokumentov": ""
+  },
+  "_resursy": "где публикуешь отзывы участниц (для согласия на отзывы): YouTube, ВК, Telegram-канал. Сайт добавится сам",
+  "resursy": []
+}

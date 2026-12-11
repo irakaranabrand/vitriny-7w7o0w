@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастерская, образец · кабинет клуба</title>
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<!--STYLE-->
+</head>
+<body>
+<!--
+  КАТАЛОГ БЛОКОВ стиля «Кабинет клуба»: что участница видит ПОСЛЕ оплаты (и что видит гостья под замком).
+  Раскладка клуба по подписке изнутри: меню сверху (Обучение · Каталог · Общение · Маркет · Друзья), белый экран,
+  заголовки узким капсом с рукописной припиской, чёрные плашки с наклоном, акцент только сигналом.
+  Это живой макет упаковки: показать на продающей странице, согласовать с разработчиком, собрать по нему платформу.
+  Он ничего не хранит и не принимает оплату: настоящие вход, подписка и доступ делаются на платформе.
+  Тексты из атрибутов data-copy видны в коде страницы: настоящие платные материалы сюда не класть.
+  Все поля заменяются ТОЛЬКО реальными фактами из .business. Нет факта - блок удаляем целиком.
+  Приёмы и правила каждого блока - knowledge/stili/klub-kabinet.md
+  Каждый блок - <section id="..."> внутри <main>: по id витрина показывает блок отдельно (?blok=id).
+  data-nav у блока - какой пункт верхнего меню подсвечивать. Удалил блок - убери его пункт из меню
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M5 9h14M5 15h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 7h9M10 12h9M10 17h9M5 7h.5M5 12h.5M5 17h.5"/></symbol>
+  <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M12 16.5V20M8.5 20h7M8 12.5l3-3 2 2 3-3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H11l-4 3.5V15H5z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M4 12h16"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M19 11.5l-7.2 7.2a4.5 4.5 0 0 1-6.4-6.4l7.6-7.6a3 3 0 0 1 4.3 4.3l-7.4 7.4a1.5 1.5 0 0 1-2.1-2.1l6.7-6.7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5M15.5 6a3 3 0 0 1 0 6M17.5 14.3c2 .6 3.2 2.2 3.5 4.7"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01M9.5 16h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c1.4 1.3 3 2 5 2s3.6-.7 5-2v-4.5"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+</svg>
+
+<div class="kab" data-rezhim="uchastnica">
+<header class="top">
+  <a class="logo" href="#glavnaya"><b>М</b><span>Мастерская</span></a>
+  <nav aria-label="Разделы клуба"><a href="#glavnaya" data-n="glavnaya">Обучение</a><a href="#katalog" data-n="katalog">Каталог</a><a href="#obschenie" data-n="obschenie">Общение</a><a href="#market" data-n="market">Маркет</a><a href="#druzya" data-n="druzya">Друзья</a></nav>
+  <div class="me">
+    <div class="rezhim" role="group" aria-label="Как смотреть"><button type="button" data-r="uchastnica" aria-pressed="true">участница</button><button type="button" data-r="gostya" aria-pressed="false">гостья</button></div>
+    <a href="#profil" class="me-a" style="display:flex;align-items:center;gap:10px;text-decoration:none"><span class="ava">А</span><b>Аня</b></a>
+  </div>
+</header>
+
+<main>
+<!-- ===== ОБУЧЕНИЕ, ГЛАВНАЯ: полоса «позови подругу», ближайший эфир, последние записи =====
+  data-efir - дата и время эфира 2026-12-21T19:00:00+03:00, рукописное «через 3 дня» считается само -->
+<section class="blok" id="glavnaya" data-nav="glavnaya">
+  <div class="kb rv"><span>Позови подругу - вы обе получите бонус: дни клуба</span><a class="btn" href="#druzya">Позвать</a><button type="button" class="kb-x" aria-label="Скрыть"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="zag"><h2 class="h2">Ближайший эфир</h2><a class="dal" href="#treningi">Расписание →</a></div>
+  <div class="efir rv">
+    <div class="efir-d"><b>14</b><span>декабря</span><em class="ruk s" data-efir="2026-12-14T19:00:00+03:00">скоро</em></div>
+    <div class="efir-t">
+      <small>Понедельник, 19:00 МСК · эфир</small>
+      <h3>Карусель, которую сохраняют: разбираем на твоих темах</h3>
+      <p><b>Тренинг «Карусели»</b> · практика</p>
+    </div>
+    <div class="efir-k">
+      <button type="button" class="btn sk napom" aria-pressed="false"><span>Напомнить</span></button>
+      <a class="dal" href="#zapis">Страница эфира →</a>
+    </div>
+  </div>
+  <div class="zag"><h2 class="h2">Последние записи</h2><a class="dal" href="#zapis">Все видео →</a></div>
+  <!-- Обложка записи рисуется кодом: плашки, название капсом, рукописная строка, автор.
+    .lico - место под фото автора без фона: внутрь можно положить тег img с фото (путь относительный), без фото там буква -->
+  <div class="zapisi">
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">для начинающих</span><span class="chip zh">рилсы</span></span><span class="nazv">Рилс за 20 минут<i>без съёмки и монтажа</i></span><span class="avt">Вера Орлова<small>эфир 9 декабря · 19:00 мск</small></span><span class="lico">В</span><em class="dl">48:12</em></span><b>Рилс за 20 минут без съёмки: подложка, крючок, подпись</b><small>Тренинг «Рилсы» · 9 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">мой разбор</span><span class="chip zh">карусели</span></span><span class="nazv">Карусель недели<i>как я её собрала</i></span><span class="avt">Вера Орлова<small>разбор 8 декабря</small></span><span class="lico">В</span><em class="dl">17:40</em></span><b>Как я делала карусель недели: от темы до 8 слайдов</b><small>Мой разбор · 8 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip kr">связка</span></span><span class="nazv">Нейрофото со своим лицом</span><span class="lico">В</span><em class="dl">56:03</em></span><b>Связка · Нейрофото со своим лицом для обложек</b><small>Связки · 4 декабря</small></a>
+  </div>
+</section>
+
+<!-- ===== ТРЕНИНГИ И СВЯЗКИ: тренинг на месяц с навыком, короткие связки каждую неделю =====
+  Плашка тренинга: chip - идёт, chip zh - скоро. Связки - каждая отдельным эфиром, кнопка ведёт на страницу эфира -->
+<section class="blok" id="treningi" data-nav="glavnaya">
+  <div class="zag"><h2 class="h1">Тренинги</h2><span class="ruk">каждый месяц</span></div>
+  <div class="treningi">
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Декабрь</span><span class="chip">Идёт</span></div><h3>Карусели</h3><p>Карусели, которые сохраняют и пересылают: тема, первый слайд, текст на слайдах и призыв, который приводит подписчиц</p><span class="chip">Навык «карусель за вечер»</span><small>1 декабря - 29 декабря · 5 занятий</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Январь</span><span class="chip zh">Скоро</span></div><h3>Нейровидео</h3><p>Ролики без съёмки и без лица: подложки, голос, монтаж в нейросетях за один вечер</p><span class="chip">Навык «ролик без лица»</span><small>12 января - 2 февраля · 4 занятия</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Февраль</span><span class="chip zh">Скоро</span></div><h3>Воронка без автоворонок</h3><p>Кодовое слово, бот и первое касание: как подписчица доходит до покупки без сложных схем</p><span class="chip">Навык «своя воронка»</span><small>9 февраля - 2 марта · 4 занятия</small></article>
+  </div>
+  <div class="zag"><h2 class="h1">Связки</h2><span class="ruk">каждую неделю</span></div>
+  <p class="pod">Мои рабочие связки: как я сама делаю контент с нейросетями прямо сейчас</p>
+  <div class="svyazki">
+    <div class="sv rv"><div class="sv-d"><b>18</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Обложка для рилса из своего фото за 10 минут</b><p>Беру своё фото, делаю из него три обложки в одном стиле и ставлю на рилсы недели. Запись будет только в клубе</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
+    <div class="sv rv"><div class="sv-d"><b>25</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Подпись под пост, которая собирает кодовые слова</b><p>Разбираю подписи участниц вживую: где теряется слово и как сделать одну просьбу вместо трёх</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
+  </div>
+</section>
+
+<!-- ===== СТРАНИЦА ЗАПИСИ: плеер, материалы плитками, «Коротко» и «Что забрать», справа главы и текст =====
+  data-dlina - длина записи в секундах. data-t у главы - секунда, нажатие переставляет бегунок.
+  Плитка материала: data-copy - что копируется (ссылка или короткий текст), без него плитка говорит «скачается на платформе» -->
+<section class="blok" id="zapis" data-nav="glavnaya">
+  <div class="zap-v"><a class="btn line" href="#glavnaya"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Все видео</a><p class="tolko-u">Продолжаешь с <span class="s-s">27:21</span>. <button type="button" class="s-nach">Смотреть с начала</button></p></div>
+  <div class="zg">
+    <div>
+      <div class="pleer rv" data-dlina="2892">
+        <span class="obl"><span class="chips"><span class="chip">тренинг «рилсы»</span></span><span class="nazv">Рилс за 20 минут<i>без съёмки и монтажа</i></span><span class="lico">В</span></span>
+        <button type="button" class="pusk" aria-label="Смотреть"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <div class="dor"><i></i></div><span class="vremya">0:00</span>
+        <span class="zakryto"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Запись открывается участницам</span>
+      </div>
+      <h3 class="mat-h">Материалы</h3>
+      <div class="mats">
+        <button type="button" class="mt kop" data-copy=""><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg></span><span><b>Видео</b><small>Смотреть без интернета, файл</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+        <button type="button" class="mt kop" data-copy="Инструкция урока: 3 шага и промты"><span class="ik zh"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span><b>Инструкция</b><small>От темы до готового рилса: 3 шага и промты</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>Открыть</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+        <button type="button" class="mt kop" data-copy=""><span class="ik kr"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg></span><span><b>Презентация</b><small>24 слайда, PDF</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+        <button type="button" class="mt kop" data-copy=""><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><span><b>Расшифровка</b><small>Текст со временем, файл</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+      </div>
+      <div class="korotko rv">
+        <h3 class="mat-h">Коротко</h3>
+        <p>Берём свой залетевший пост, вынимаем из него фразу-крючок и собираем ролик на пять секунд с этой фразой поверх видео</p>
+        <h3 class="mat-h">Что забрать</h3>
+        <ol class="zabrat">
+          <li><span>Крючок берём из своих комментариев: там уже сказано словами твоих людей<button type="button" data-t="214">3:34</button></span></li>
+          <li><span>Текст на экране читают за 4 секунды, всё остальное уходит в подпись<button type="button" data-t="905">15:05</button></span></li>
+          <li><span>Призыв в подписи один: напиши слово в комментарии<button type="button" data-t="1730">28:50</button></span></li>
+        </ol>
+        <div class="ocenka"><span>Как эфир?</span><button type="button" class="btn">Полезно</button><button type="button" class="btn">Много воды</button><small></small></div>
+      </div>
+    </div>
+    <aside class="card bok">
+      <div class="vkl" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="glavy">Главы</button><button type="button" role="tab" aria-selected="false" data-v="tekst">Текст</button></div>
+      <ol class="glavy">
+        <li><button type="button" data-t="0"><em>0:00</em><span>Начало: что соберём за эфир</span></button></li>
+        <li><button type="button" data-t="214"><em>3:34</em><span>Где взять крючок: свои комментарии</span></button></li>
+        <li><button type="button" data-t="640"><em>10:40</em><span>Подложка на 5 секунд: где брать и как резать</span></button></li>
+        <li><button type="button" data-t="905"><em>15:05</em><span>Текст на экране: сколько слов читают</span></button></li>
+        <li><button type="button" data-t="1641"><em>27:21</em><span>Подпись под рилсом и одна просьба</span></button></li>
+        <li><button type="button" data-t="2310"><em>38:30</em><span>Ответы на вопросы участниц</span></button></li>
+      </ol>
+      <div class="tekst" hidden>
+        <p><em>0:00</em>Девочки, привет. Сегодня за сорок минут соберём рилс, на который не нужно снимать себя</p>
+        <p><em>3:34</em>Открываем свои комментарии под самым живым постом и ищем фразу, которую повторяют несколько человек</p>
+        <p><em>10:40</em>Подложка - это пять секунд спокойного видео, на которое удобно положить текст</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== КАТАЛОГ: агенты и скиллы, которые ставятся к себе. Фильтр работает по data-tip (agent / skill), поиск по тексту.
+  Карточка с классом free открыта и гостье -->
+<section class="blok" id="katalog" data-nav="katalog">
+  <div class="zag"><h2 class="h1">Каталог</h2><span class="ruk">ставится к себе</span></div>
+  <label class="poisk"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Что нужно сделать?" aria-label="Поиск по каталогу"></label>
+  <div class="filtr"><button type="button" class="pill on" data-f="">Всё</button><button type="button" class="pill" data-f="agent">Агенты</button><button type="button" class="pill" data-f="skill">Скиллы</button></div>
+  <div class="agenty">
+    <article class="ag free rv" data-tip="agent">
+      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Заголовки для рилса</h4><p>30 крючков под твою тему за минуту</p><div class="tegi"><span>твоя тема</span><span>до 7 слов</span></div>
+        <div class="list l1"><small>крючок · готов</small><b>«Почему твои карусели не сохраняют»</b></div><div class="list l2"><small>Проверки</small><i></i>до 7 слов на экране<br><i class="kr"></i>без слов-запретов</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Заголовки для рилса</h3><p>Даёт 30 заголовков для рилса под твою тему, каждый до 7 слов, сразу на экран</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Дай 30 заголовков для рилса на тему: ">Открыть</button></div></div>
+    </article>
+    <article class="ag rv" data-tip="agent">
+      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Конструктор карусели</h4><p>Свой пост превращается в 8 слайдов</p><div class="tegi"><span>8 слайдов</span><span>призыв в конце</span></div>
+        <div class="list l1"><small>слайд 1 из 8</small><b>«3 ошибки в первом слайде»</b></div><div class="list l2"><small>Проверки</small><i></i>одна мысль на слайд<br><i class="kr"></i>кодовое слово в конце</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Конструктор карусели</h3><p>Готовые тексты на 8 слайдов из одного твоего поста: обложка, польза, призыв</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Собери из моего поста карусель на 8 слайдов: ">Открыть</button></div></div>
+    </article>
+    <article class="ag rv" data-tip="skill">
+      <div class="ag-obl"><span class="metka">Скилл клуба</span><h4>Нейрофото для обложек</h4><p>20 образов со своим лицом</p><div class="tegi"><span>3 своих фото</span><span>20 образов</span></div>
+        <div class="list l1"><small>образ · готов</small><b>Ты в студии, тёплый свет</b></div><div class="list l2"><small>Проверки</small><i></i>лицо узнаётся<br><i class="kr"></i>без чужих логотипов</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Скилл</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Нейрофото для обложек</h3><p>Набор из 20 образов: обложки рилсов и аватарка в одном стиле по трём своим фото</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Сделай моё фото для обложки: ">Открыть</button></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== ОБЩЕНИЕ: как мессенджер. Слева комнаты по тому, что болит, справа лента выбранной комнаты.
+  data-k у комнаты = data-k у её ленты. Сообщения - только настоящие и с согласия, нет их - оставить комнаты без лент.
+  «Помогла» добавляет карму отвечающей -->
+<section class="blok" id="obschenie" data-nav="obschenie">
+  <div class="chat rv">
+    <div class="chat-l">
+      <b>Общение</b>
+      <div class="chat-f"><button type="button" class="on">Все</button><button type="button">Темы</button><button type="button">Личные</button><button type="button">Ветки</button></div>
+      <div class="komnaty">
+        <button type="button" class="on" data-k="1" data-o="урезали охваты или ограничили аккаунт"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>Охваты и блокировки</b><small>урезали охваты или ограничили аккаунт</small></span><em>12</em></button>
+        <button type="button" data-k="2" data-o="покажи и спроси совета"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Покажи свою работу</b><small>покажи и спроси совета</small></span><em>7</em></button>
+        <button type="button" data-k="3" data-o="чем и как платить за сервисы"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>Оплата нейросетей</b><small>чем и как платить за сервисы</small></span></button>
+        <button type="button" data-k="4" data-o="новости и правила клуба"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Объявления</b><small>новости и правила клуба</small></span></button>
+      </div>
+    </div>
+    <div class="chat-r">
+      <div class="chat-h"><b class="k-n">Охваты и блокировки</b><small class="k-o">урезали охваты или ограничили аккаунт</small><button type="button" class="btn line">Новая ветка</button></div>
+      <div class="lenta" data-k="1">
+        <div class="sms"><span class="ava">М</span><div><b>Маша<small>вчера, 21:14</small></b><p>Образец сообщения: после трёх просьб в подписи охваты просели, что убрать первым?</p></div></div>
+        <div class="sms"><span class="ava vd">В</span><div><b>Вера Орлова<small>вчера, 22:03</small></b><p>Образец ответа: оставь одну просьбу - слово в комментарии. Остальное убираем из подписи, через неделю сверим охваты</p><button type="button" class="karma" data-n="9">Помогла</button></div></div>
+      </div>
+      <div class="lenta" data-k="2" hidden><div class="sms"><span class="ava">Л</span><div><b>Лена<small>сегодня, 10:20</small></b><p>Образец сообщения: вот моя первая карусель, подскажите по обложке</p></div></div></div>
+      <div class="lenta" data-k="3" hidden></div>
+      <div class="lenta" data-k="4" hidden></div>
+      <div class="vvod"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>Сообщение</span><button type="button" class="otpr" aria-label="Отправить"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></div>
+      <div class="chat-zakr"><svg class="i" aria-hidden="true" style="width:34px;height:34px"><use href="#i-lock"/></svg>Общение открыто участницам клуба</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== МАРКЕТ: участницы продают свои услуги друг другу, клуб не посредник. Нет маркета - удалить блок и пункт меню ===== -->
+<section class="blok" id="market" data-nav="market">
+  <div class="zag"><h2 class="h1">Маркет</h2><span class="ruk">свои продают своим</span><a class="btn sk kr vpravo" href="#market"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Разместить своё</a></div>
+  <label class="poisk"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Найти во всём маркете" aria-label="Поиск по маркету"></label>
+  <div class="razdely">
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span><b>Боты и воронки</b><small>4</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><b>Сайты и страницы</b><small>2</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Тексты и посты</b><small>5</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><b>Монтаж</b><small>3</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><b>Разборы и наставничество</b><small>1</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-dots"/></svg></span><b>Другое</b><small>2</small></a>
+  </div>
+  <div class="zag"><h2 class="h2">Чаще берут</h2><span class="ruk s">на этой неделе</span></div>
+  <div class="tovary">
+    <article class="tv rv"><div class="tv-obl"><b>Бот под ключ</b><small>кодовое слово и цепочка</small></div><div class="tv-t"><small>Боты и воронки</small><b>Соберу бота на кодовое слово с цепочкой из 3 сообщений</b><p class="cena">6 000 ₽<small>разово</small></p><span class="prod"><span class="ava">О</span>Оля<small>3 сделки</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Монтаж рилсов</b><small>10 роликов в неделю</small></div><div class="tv-t"><small>Монтаж</small><b>Смонтирую 10 рилсов из твоих подложек и текстов</b><p class="cena">от 4 500 ₽<small>за 10 шт</small></p><span class="prod"><span class="ava">Д</span>Даша<small>1 сделка</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Страница записи</b><small>на конструкторе</small></div><div class="tv-t"><small>Сайты и страницы</small><b>Сделаю страницу записи на эфир с формой и окном cookie</b><p class="cena">8 000 ₽<small>под ключ</small></p><span class="prod"><span class="ava">Н</span>Наташа<small>сделок пока нет</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Разбор профиля</b><small>созвон 40 минут</small></div><div class="tv-t"><small>Разборы и наставничество</small><b>Разберу шапку, закреп и первые 9 постов профиля</b><p class="cena">2 500 ₽<small>созвон</small></p><span class="prod"><span class="ava">К</span>Катя<small>5 сделок</small></span></div></article>
+  </div>
+</section>
+
+<!-- ===== ДРУЗЬЯ: прокрутка барабана за каждую оплатившую подругу, личная ссылка, два готовых текста, счётчики =====
+  data-prizy - «название:процент|…», сумма 100. Название «30 дней» рисуется крупной цифрой и мелким словом.
+  data-t-l / data-t-g у текста - приглашение лично и в группу. Барабан - рекламная акция: правила и организатор обязательны (скилл yurist) -->
+<section class="blok" id="druzya" data-nav="druzya">
+  <div class="dr">
+    <div class="dr-l">
+      <div class="zag"><h2 class="h1">Пригласи подругу</h2><span class="ruk">крути барабан</span></div>
+      <p>За каждую подругу, которая оплатит клуб по твоей ссылке, ты получаешь прокрутку барабана: от 14 дней до года в клубе. Подруга тоже получает прокрутку с теми же шансами</p>
+      <div class="card prokr rv"><b class="pr-n">1</b><span><b><span class="pr-sl">прокруток</span> на счету</b><small>Клуб открыт до 2 января 2027</small></span></div>
+      <p class="lbl">Твоя ссылка</p>
+      <div class="ssylka"><code>masterskaya.ru/p/ANYA42</code><button type="button" class="btn ch kop" data-copy="https://masterskaya.ru/p/ANYA42">Скопировать</button></div>
+      <div class="card priglas">
+        <div class="vkl" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="l"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Лично</button><button type="button" role="tab" aria-selected="false" data-v="g"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>В группу</button></div>
+        <p class="pr-tekst" data-t-l="Привет! Зову тебя в Мастерскую. Там карусели, рилсы и нейрофото без воды: эфиры каждую неделю и девочки, которые делают это прямо сейчас. Думаю, тебе зайдёт.
+
+Вступай по моей ссылке: после оплаты крутишь барабан и забираешь от 14 дней до года в клубе.
+https://masterskaya.ru/p/ANYA42" data-t-g="Девочки, кто хочет делать контент с нейросетями спокойно и без воды - я занимаюсь в Мастерской. По моей ссылке после оплаты крутите барабан и забираете от 14 дней до года в клубе.
+https://masterskaya.ru/p/ANYA42"></p>
+        <button type="button" class="btn ch kop pr-kop">Скопировать</button>
+      </div>
+      <label class="galka"><input type="checkbox">Показывать моё имя на странице приглашения</label>
+      <ul class="schet rv"><li><b data-do="23">0</b>переходы</li><li><b data-do="6">0</b>регистрации</li><li><b data-do="2">0</b>заказы</li><li><b data-do="1">0</b>оплачено</li><li><b data-do="30">0</b>бонусных дней</li></ul>
+    </div>
+    <div class="baraban rv" data-prizy="14 дней:40|30 дней:30|3 месяца:15|30 дней:8|6 месяцев:5|Год в клубе:2">
+      <div class="koleso"><i class="strelka"></i><div class="obod"><div class="krug"></div></div><div class="tochki"></div><span class="centr">М</span></div>
+      <p class="vypalo" aria-live="polite"><span class="pr-n2">1</span> <span class="pr-sl">прокруток</span></p>
+      <button type="button" class="btn sk krutit">Крутить</button>
+      <ul class="shansy"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПРОФИЛЬ: что видят другие (номер участницы, «в клубе с», три цифры) и что видишь только ты (подписка, цена, вход).
+  Цена держится, пока подписка продлевается: обещать только то, что выполнишь -->
+<section class="blok" id="profil" data-nav="">
+  <h2 class="h1" style="margin-bottom:28px">Профиль</h2>
+  <div class="pr">
+    <div class="pr-l">
+      <div class="card pr-k rv">
+        <div class="v"><span class="chip">Видят другие</span><button type="button" class="btn line">Изменить</button></div>
+        <div class="kto"><span class="ava">А</span><span><b>Аня</b><small>участница № 42, в клубе с 2 декабря</small></span></div>
+        <button type="button" class="btn foto">Поставить фото</button>
+        <ul class="cifry"><li><b data-do="312">0</b>минут уроков и эфиров</li><li><b data-do="1">0</b>пригласила подруг</li><li><b data-do="9">0</b>карма</li></ul>
+      </div>
+      <div class="card uv rv">
+        <h3 class="h2">Уведомления</h3>
+        <div class="soft"><span><small>Telegram</small><b>@anya_karuseli</b></span><button type="button" class="btn">Подтвердить</button></div>
+        <div class="soft"><span><b>Ответы мне в общении</b><small>кто-то ответил на твоё сообщение или упомянул тебя</small></span><button type="button" class="flag" role="checkbox" aria-checked="true" aria-label="Ответы мне"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+        <div class="soft"><span><b>Эфиры</b><small>за час до начала и когда выходит запись</small></span><button type="button" class="flag" role="checkbox" aria-checked="true" aria-label="Эфиры"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+        <div class="soft"><span><b>Новое в каталоге</b><small>вышел инструмент или обновление</small></span><button type="button" class="flag" role="checkbox" aria-checked="false" aria-label="Новое в каталоге"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+      </div>
+    </div>
+    <div class="card pr-r rv">
+      <span class="chip">Видишь только ты</span>
+      <div class="soft tolko-u"><span><small>Подписка</small><b>оплачена до 2 января 2027</b><span>2 900 ₽ в месяц</span></span></div>
+      <div class="soft"><span><small>Твоя цена</small><b>держится, пока продлеваешь</b><span>для новых участниц позже <s>3 900 ₽</s></span></span></div>
+      <div class="soft"><span><small>Почта для входа</small><b>anya@почта.ru</b><span>вход по коду из письма, пароля нет</span></span></div>
+      <div class="soft tolko-u"><span><small>Способ оплаты</small><b>карта •• 4417</b><span>автопродление можно выключить</span></span><button type="button" class="btn">Изменить</button></div>
+      <div class="soft tolko-g vstupit"><span><small>Ты смотришь как гостья</small><b>2 900 ₽ в месяц</b><span>всё, что выше под замком, откроется сразу после оплаты</span></span><a class="btn sk kr" href="#profil">Вступить</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="tost" role="status" aria-live="polite"></div>
+</div>
+
+<!-- ===== ОКНО СОГЛАСИЯ НА COOKIE (фишка cookie, ставится на КАЖДЫЙ сайт, это требование закона) =====
+  Сборщик сам подключит стили и поведение по class="cookie". Окно всплывает через секунду, после «Хорошо» больше не показывается.
+  Ссылка - на политику cookie или политику обработки персональных данных ученицы (скилл yurist).
+  Нет отдельного документа про cookie - ставить ссылку на политику обработки персональных данных -->
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+<!-- ===== ПОДВАЛ С ДОКУМЕНТАМИ (фишка podval, подходит к любому стилю) =====
+  Обязательный низ любого продающего сайта. Сборщик сам подключит стили и год, если на странице есть class="podval".
+  Документы - из скилла yurist (или готовые ссылки ученицы). Нет документа - ссылку убрать, но не выдумывать.
+  Нет личного кабинета - убрать блок pd-cab. Нет упоминания Инстаграма на сайте - убрать pd-note.
+  Реквизиты - ровно как в оферте ученицы: ИП/самозанятость, ФИО, ИНН, ОГРН(ИП), почта. Год начала - год её первой продажи -->
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="https://t.me/masterskaya_help" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@masterskaya_help</a>
+    </div>
+    <div class="pd-cab"><span>Уже вступили и ищете уроки?</span><a href="#glavnaya" target="_blank" rel="noopener">Вход в личный кабинет <span aria-hidden="true">&#8594;</span></a></div>
+    <p class="pd-note">*Инстаграм принадлежит компании Meta, признанной экстремистской организацией на территории РФ</p>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#" target="_blank" rel="noopener">Публичная оферта</a>
+      <a href="#" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на размещение отзывов</a>
+      <a href="#" target="_blank" rel="noopener">Отзывы клиентов</a>
+    </nav>
+    <p>&#169; Образец: ИП Орлова Вера · ИНН 000000000000 · ОГРНИП 000000000000000 · e-mail hello@masterskaya.ru</p>
+    <p>2024-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+
+<!--MOTION-->
+</body>
+</html>
