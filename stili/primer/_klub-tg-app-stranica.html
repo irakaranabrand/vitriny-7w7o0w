@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Мастерская, образец · клуб в приложении</title>
+<meta name="theme-color" content="#12201B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<!--STYLE-->
+</head>
+<body>
+<!--
+  КАТАЛОГ БЛОКОВ стиля «Клуб в Telegram-приложении» (klub-tg-app): кабинет участницы, который открывается внутри
+  Telegram как мини-приложение и тем же файлом в браузере. ВСЁ В ОДНОМ МЕСТЕ: задание дня, программы, уроки, календарь,
+  малые группы, профиль. Урок открывается листом ВНУТРИ приложения, наружу ведут только канал и чат (правило «одна дверь»).
+  Вкладки: Сегодня · Программы · Календарь · Круги · Профиль. Переключаются без перезагрузки (адрес #segodnya, #programmy...).
+  Урок: адрес #urok-2 (номер = data-urok у <article class="ur">). Уроков несколько - размножь article целиком.
+  На телефоне снизу плавающая панель вкладок, от 900 px слева колонка меню.
+  Это живой макет: он не принимает оплату, не хранит людей и ничего не запоминает. Работающее приложение делается отдельно.
+  Все поля заменяются ТОЛЬКО реальными фактами из .business. Нет факта - блок удаляем целиком.
+  Каждая вкладка и урок - <section id="..."> : по id витрина показывает блок отдельно (?blok=id).
+  Имена, буквы, ники, почта и карта участниц размечены data-pd (демо-режим, фишка 58). Свой блок с именем - ставь метку сама.
+  Приёмы и правила каждого блока - knowledge/stili/klub-tg-app.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="t-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+  <symbol id="t-book" viewBox="0 0 24 24"><path d="M4.5 5.5c2.6-1.2 5.1-1.2 7.5.4 2.4-1.6 4.9-1.6 7.5-.4v13c-2.6-1.2-5.1-1.2-7.5.4-2.4-1.6-4.9-1.6-7.5-.4z"/><path d="M12 5.9v13"/></symbol>
+  <symbol id="t-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/><path d="M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01"/></symbol>
+  <symbol id="t-krug" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="1.9"/><circle cx="18.6" cy="9.4" r="1.9"/><circle cx="16.2" cy="17.4" r="1.9"/><circle cx="7.8" cy="17.4" r="1.9"/><circle cx="5.4" cy="9.4" r="1.9"/></symbol>
+  <symbol id="t-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.8-3.9 3.6-5.8 7.2-5.8s6.4 1.9 7.2 5.8"/></symbol>
+  <symbol id="t-play" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.6 12z"/></symbol>
+  <symbol id="t-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="t-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+  <symbol id="t-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 8.5V6.5a2.5 2.5 0 0 0-2.5-2.5H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></symbol>
+  <symbol id="t-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="t-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="t-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="t-ticket" viewBox="0 0 24 24"><path d="M3.8 6.5h16.4V10a2 2 0 0 0 0 4v3.5H3.8V14a2 2 0 0 0 0-4z"/><path d="M14.5 7v10" stroke-dasharray="1.6 2.2"/></symbol>
+  <symbol id="t-bell" viewBox="0 0 24 24"><path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.5 2h-14z"/><path d="M10 20.5h4"/></symbol>
+  <symbol id="t-bell-off" viewBox="0 0 24 24"><path d="M6.5 16v-5a5.5 5.5 0 0 1 9.4-3.9M17.5 11v5l1.5 2H8"/><path d="M10 20.5h4M4 4l16 16"/></symbol>
+  <symbol id="t-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5l4.5 4.5v12.5H7z"/><path d="M13.5 3.5V8H18M9.5 12.5h5M9.5 16h5"/></symbol>
+  <symbol id="t-img" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17.5l4.5-4.5 3 3 2.5-2.5 4 4"/></symbol>
+  <symbol id="t-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></symbol>
+  <symbol id="t-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4.5V5.5L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="t-app" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="3"/><path d="M10.5 18h3"/></symbol>
+  <symbol id="t-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+  <symbol id="t-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="t-cam" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.3"/></symbol>
+  <symbol id="t-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+</svg>
+
+<div class="app" data-bilety="3">
+
+<!-- ===== ЛЕВАЯ КОЛОНКА (компьютер, от 900 px): вкладки, наши места, участница внизу ===== -->
+<aside class="rail" aria-label="Меню клуба">
+  <a class="logo" href="#segodnya"><b>М</b><span>Мастерская</span><em>веб</em></a>
+  <nav class="rail-nav">
+    <a href="#segodnya" data-tab="segodnya"><svg class="i"><use href="#t-sun"/></svg>Сегодня</a>
+    <a href="#programmy" data-tab="programmy"><svg class="i"><use href="#t-book"/></svg>Программы</a>
+    <a href="#kalendar" data-tab="kalendar"><svg class="i"><use href="#t-cal"/></svg>Календарь</a>
+    <a href="#krugi" data-tab="krugi"><svg class="i"><use href="#t-krug"/></svg>Круги</a>
+    <a href="#profil" data-tab="profil"><svg class="i"><use href="#t-user"/></svg>Профиль</a>
+  </nav>
+  <p class="rail-zag">Наружу только два места</p>
+  <a class="rail-mesto" href="https://t.me/primer_kanal_kluba" target="_blank" rel="noopener"><svg class="i"><use href="#t-mega"/></svg><span>Канал<small>расписание и эфиры</small></span></a>
+  <a class="rail-mesto" href="https://t.me/primer_chat_kluba" target="_blank" rel="noopener"><svg class="i"><use href="#t-chat"/></svg><span>Чат<small>вопросы и работы</small></span></a>
+  <a class="rail-me" href="#profil"><span class="ava" data-pd="bukva">А</span><span><b data-pd="imya">Аня</b><small>2 900 ₽ в месяц · цена закреплена</small></span></a>
+</aside>
+
+<main class="ekran">
+<header class="shapka">
+  <a class="logo" href="#segodnya"><b>М</b><span>Мастерская</span></a>
+  <a class="bil" href="#profil" aria-label="Мои билеты"><svg class="i"><use href="#t-ticket"/></svg><b class="bil-n">0</b></a>
+  <a class="ava" href="#profil"><span data-pd="bukva">А</span></a>
+</header>
+
+<!-- ===== ВКЛАДКА «СЕГОДНЯ»: приветствие, отсчёт до эфира, цель на 30 дней, задание на вечер, план недели,
+  открыто сейчас, стена побед, где что лежит.
+  data-efir - дата и время ближайшего эфира в виде 2026-12-14T19:00:00+03:00, цифры отсчёта бегут сами.
+  Строки плана: data-min - минуты на шаг. Отмеченный план целиком = +1 билет (один раз) -->
+<section class="tab" id="segodnya" data-tab="segodnya">
+  <div class="privet rv">
+    <p class="segodnya-data">сегодня</p>
+    <h1>Привет, <b data-pd="imya">Аня</b></h1>
+    <p class="pod">Идёт декабрь, программа «Небо и облака», урок 2 из 5</p>
+  </div>
+
+  <div class="kol2">
+  <div class="kol">
+    <article class="zadanie rv" aria-label="Задание на вечер">
+      <span class="yar">задание на вечер</span>
+      <div class="zd-verh"><span class="zd-min"><svg class="i"><use href="#t-clock"/></svg>25 мин</span><span class="zd-bil">+1 билет</span></div>
+      <h2>Полоса неба на открытке: по-мокрому, без карандаша</h2>
+      <p>К концу вечера у тебя готова открытка А6 с небом, которое не растеклось</p>
+      <div class="zd-niz">
+        <a class="knopka svet" href="#urok-2">Открыть задание<svg class="i"><use href="#t-arrow"/></svg></a>
+        <div class="zd-krug" style="--n:2;--iz:5" aria-label="Урок 2 из 5"><b>2</b><small>из 5</small></div>
+      </div>
+    </article>
+
+    <article class="karta plan rv" id="plan-nedeli">
+      <span class="yar">план недели</span>
+      <div class="zag"><h2>План до эфира 14 декабря</h2><span class="ruka">час в неделю, не больше</span></div>
+      <p class="pl-itog"><b class="pl-sdelano">0</b> из <span class="pl-vsego">0</span> · осталось <span class="pl-ost">0</span> мин</p>
+      <div class="pl-polosa"><i></i></div>
+      <ul class="pl-spisok">
+        <li class="pl" data-min="3"><button type="button" class="gal" role="checkbox" aria-checked="true" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span><b>Включи звук в канале и выключи в чате</b><small>Так эфир не пропустишь и в сообщениях не утонешь</small></span><em>3 мин</em></li>
+        <li class="pl" data-min="12"><button type="button" class="gal" role="checkbox" aria-checked="true" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span><b>Посмотри урок 2 до главы «Первый слой»</b><small>Можно кусками: каждая глава открывается отдельно</small></span><em>12 мин</em></li>
+        <li class="pl" data-min="25"><button type="button" class="gal" role="checkbox" aria-checked="false" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span><b>Напиши полосу неба на открытке</b><small>Задание на вечер: один лист А6, без карандаша</small><a class="pl-ssyl" href="#urok-2">Открыть урок<svg class="i"><use href="#t-arrow"/></svg></a></span><em>25 мин</em></li>
+        <li class="pl" data-min="3"><button type="button" class="gal" role="checkbox" aria-checked="false" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span><b>Сдай фото в стену побед</b><small>Даже если вышло неровно. За это +1 билет</small></span><em>3 мин</em></li>
+        <li class="pl" data-min="2"><button type="button" class="gal" role="checkbox" aria-checked="false" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span><b>Заполни анкету в круги</b><small>Три вопроса, волна стартует 21 декабря</small></span><em>2 мин</em></li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="kol">
+    <article class="karta otschet-k rv" data-efir="2026-12-14T19:00:00+03:00">
+      <span class="yar">эфир 14.12</span>
+      <p class="ot-tema"><b>Небо за 15 минут: разбираем на твоих фото</b><small>понедельник, 19:00 по Москве</small></p>
+      <div class="otschet" aria-label="До эфира">
+        <span class="ot"><b data-ch="d">00</b><small>дн</small></span><i>:</i>
+        <span class="ot"><b data-ch="h">00</b><small>ч</small></span><i>:</i>
+        <span class="ot"><b data-ch="m">00</b><small>мин</small></span><i>:</i>
+        <span class="ot"><b data-ch="s">00</b><small>сек</small></span>
+      </div>
+      <button type="button" class="knopka kontur napom" aria-pressed="false"><svg class="i"><use href="#t-bell"/></svg><span>Напомнить за час</span></button>
+    </article>
+
+    <article class="karta cel rv">
+      <span class="yar">моя цель на 30 дней</span>
+      <p class="cel-t">Написать четыре пейзажа и повесить один на кухне</p>
+      <div class="cel-ned" data-ned="2"><i></i><i></i><i></i><i></i><span>неделя 2 из 4</span></div>
+    </article>
+
+    <article class="karta otkryto rv">
+      <span class="yar">открыто сейчас</span>
+      <a class="ok-str" href="#urok-2"><span class="tip">урок</span><span><b>Урок 2 · Небо по-мокрому</b><small>18 минут видео, 3 шага и промпт</small></span><svg class="i"><use href="#t-arrow"/></svg></a>
+      <a class="ok-str" href="#programmy"><span class="tip t2">запись</span><span><b>Эфир 9 декабря · Небо за 20 минут</b><small>48 минут, 4 главы</small></span><svg class="i"><use href="#t-arrow"/></svg></a>
+      <a class="ok-str" href="#programmy"><span class="tip t3">файл</span><span><b>Палитра декабря</b><small>5 сочетаний для неба и облаков, PDF</small></span><svg class="i"><use href="#t-arrow"/></svg></a>
+      <a class="ok-str" href="#krugi"><span class="tip t4">круги</span><span><b>Анкета в круги волны 2</b><small>заполнить до 19 декабря</small></span><svg class="i"><use href="#t-arrow"/></svg></a>
+    </article>
+  </div>
+  </div>
+
+  <div class="zag rv"><h2>Стена побед</h2><span class="ruka">за каждую работу +1 билет</span></div>
+  <div class="steny rv" role="list">
+    <figure class="pb" role="listitem"><div class="pb-ris r1"></div><figcaption><span class="ava" data-pd="bukva">О</span><span><b data-pd="imya">Оля</b><small>первое небо без полос</small></span></figcaption></figure>
+    <figure class="pb" role="listitem"><div class="pb-ris r2"></div><figcaption><span class="ava" data-pd="bukva">Д</span><span><b data-pd="imya">Даша</b><small>облака салфеткой с первого раза</small></span></figcaption></figure>
+    <figure class="pb" role="listitem"><div class="pb-ris r3"></div><figcaption><span class="ava" data-pd="bukva">Н</span><span><b data-pd="imya">Наташа</b><small>открытка подруге на день рождения</small></span></figcaption></figure>
+    <figure class="pb" role="listitem"><div class="pb-ris r4"></div><figcaption><span class="ava" data-pd="bukva">К</span><span><b data-pd="imya">Катя</b><small>закат в три цвета, без грязи</small></span></figcaption></figure>
+  </div>
+
+  <div class="zag rv"><h2>Где что лежит</h2><span class="ruka">три места, и всё</span></div>
+  <div class="mesta rv">
+    <div class="mesto m1"><span class="m-ik"><svg class="i"><use href="#t-app"/></svg></span><b>Приложение</b><span class="m-tut">ты здесь</span><p>Уроки, задания, календарь, круги и твой профиль. Вся учёба здесь</p><span class="zvuk"><svg class="i"><use href="#t-bell-off"/></svg>уведомления не нужны</span></div>
+    <a class="mesto m2" href="https://t.me/primer_kanal_kluba" target="_blank" rel="noopener"><span class="m-ik"><svg class="i"><use href="#t-mega"/></svg></span><b>Канал «Мастерская»</b><p>Расписание, напоминания об эфирах и итоги недели. Три поста в неделю</p><span class="zvuk on"><svg class="i"><use href="#t-bell"/></svg>звук включи</span></a>
+    <a class="mesto m3" href="https://t.me/primer_chat_kluba" target="_blank" rel="noopener"><span class="m-ik"><svg class="i"><use href="#t-chat"/></svg></span><b>Чат «Мастерская»</b><p>Вопросы, советы по материалам и работы на разбор. Пишут много</p><span class="zvuk"><svg class="i"><use href="#t-bell-off"/></svg>звук выключи, заходи сама</span></a>
+  </div>
+</section>
+
+<!-- ===== ВКЛАДКА «ПРОГРАММЫ»: сезоны по месяцам (открыто / скоро с датой), у открытого сезона чипы уроков с датами
+  и список уроков; материалы плитками; записи эфиров с главами.
+  Строка урока с data-urok="N" открывает лист урока #urok-N. Нет такого листа - покажется текст из data-net -->
+<section class="tab" id="programmy" data-tab="programmy">
+  <div class="privet rv"><h1>Программы</h1><p class="pod">Каждый месяц новая программа на 4-5 уроков. Уроки открываются по вторникам в 10:00</p></div>
+
+  <article class="sezon otkryt rv">
+    <span class="yar">идёт сейчас</span>
+    <div class="sz-verh"><span class="sz-mes">декабрь</span><span class="sz-sost">5 уроков · 1-29 декабря</span></div>
+    <h2>Небо и облака</h2>
+    <p>Небо и облака, которые не растекаются: бумага, вода, три слоя и последний мазок</p>
+    <div class="chipy">
+      <span class="chip proyden">1.12 · урок 1</span>
+      <span class="chip seychas">8.12 · урок 2</span>
+      <span class="chip">15.12 · урок 3</span>
+      <span class="chip">22.12 · урок 4</span>
+      <span class="chip">29.12 · урок 5</span>
+    </div>
+    <ol class="uroki">
+      <li><button type="button" class="ur-str proyden" data-urok="1" data-net="Урок 1 пройден 3 декабря, твоя работа уже в стене побед"><span class="ur-n"><svg class="i"><use href="#t-check"/></svg></span><span><b>Бумага и вода: как смочить лист</b><small>пройден · 14 минут</small></span></button></li>
+      <li><button type="button" class="ur-str seychas" data-urok="2"><span class="ur-n">2</span><span><b>Небо по-мокрому за 20 минут</b><small>открыт · 18 минут</small></span><svg class="i"><use href="#t-arrow"/></svg></button></li>
+      <li><button type="button" class="ur-str zakryt" data-urok="3" data-net="Урок откроется 15 декабря"><span class="ur-n"><svg class="i"><use href="#t-lock"/></svg></span><span><b>Облака: как оставить белое</b><small>откроется 15 декабря</small></span></button></li>
+      <li><button type="button" class="ur-str zakryt" data-urok="4" data-net="Урок откроется 22 декабря"><span class="ur-n"><svg class="i"><use href="#t-lock"/></svg></span><span><b>Закатное небо в три цвета</b><small>откроется 22 декабря</small></span></button></li>
+      <li><button type="button" class="ur-str zakryt" data-urok="5" data-net="Урок откроется 29 декабря"><span class="ur-n"><svg class="i"><use href="#t-lock"/></svg></span><span><b>Небо в пейзаже: финальная работа</b><small>откроется 29 декабря</small></span></button></li>
+    </ol>
+  </article>
+
+  <div class="sezony-dal">
+    <article class="sezon skoro rv">
+      <span class="yar">скоро · 12 января</span>
+      <div class="sz-verh"><span class="sz-mes">январь</span><span class="sz-sost">4 урока</span></div>
+      <h3>Цветы и листья</h3>
+      <p>Цветы и листья в один подход: форма пятном, потом детали, без грязи в цвете</p>
+      <button type="button" class="knopka kontur napom" aria-pressed="false"><svg class="i"><use href="#t-bell"/></svg><span>Напомнить о старте</span></button>
+    </article>
+    <article class="sezon skoro rv">
+      <span class="yar">скоро · 9 февраля</span>
+      <div class="sz-verh"><span class="sz-mes">февраль</span><span class="sz-sost">4 урока</span></div>
+      <h3>Портрет</h3>
+      <p>Лицо по фото: пропорции, тёплые и холодные тона, глаза без страха</p>
+      <button type="button" class="knopka kontur napom" aria-pressed="false"><svg class="i"><use href="#t-bell"/></svg><span>Напомнить о старте</span></button>
+    </article>
+  </div>
+
+  <div class="zag rv"><h2>Материалы</h2><span class="ruka">открываются здесь же</span></div>
+  <div class="plitki rv">
+    <button type="button" class="plitka fajl"><svg class="i"><use href="#t-file"/></svg><b>Палитра декабря</b><small>PDF · 5 сочетаний</small></button>
+    <button type="button" class="plitka fajl"><svg class="i"><use href="#t-img"/></svg><b>Схема смачивания листа</b><small>картинка</small></button>
+    <button type="button" class="plitka fajl"><svg class="i"><use href="#t-file"/></svg><b>Список материалов</b><small>PDF · до 3 000 ₽</small></button>
+    <button type="button" class="plitka fajl"><svg class="i"><use href="#t-img"/></svg><b>Эскизы облаков</b><small>6 картинок</small></button>
+  </div>
+
+  <div class="zag rv"><h2>Записи эфиров</h2><span class="ruka">с главами, смотри кусками</span></div>
+  <article class="karta zapis rv">
+    <div class="zp-verh"><span class="zp-ob"><svg class="i"><use href="#t-play"/></svg></span><span><b>Небо за 20 минут без карандаша</b><small>эфир 9 декабря · 48 минут</small></span></div>
+    <div class="glavy-chipy">
+      <button type="button" class="glc" data-t="0">0:00 · Что напишем</button>
+      <button type="button" class="glc" data-t="3:34">3:34 · Бумага и вода</button>
+      <button type="button" class="glc" data-t="15:05">15:05 · Облака</button>
+      <button type="button" class="glc" data-t="27:21">27:21 · Последний мазок</button>
+    </div>
+  </article>
+  <article class="karta zapis rv">
+    <div class="zp-verh"><span class="zp-ob z2"><svg class="i"><use href="#t-play"/></svg></span><span><b>Связка: портрет по фото за один вечер</b><small>эфир 4 декабря · 56 минут</small></span></div>
+    <div class="glavy-chipy">
+      <button type="button" class="glc" data-t="0">0:00 · С чего начать</button>
+      <button type="button" class="glc" data-t="12:40">12:40 · Пропорции лица</button>
+      <button type="button" class="glc" data-t="31:15">31:15 · Тон кожи в два слоя</button>
+    </div>
+  </article>
+</section>
+
+<!-- ===== ВКЛАДКА «КАЛЕНДАРЬ»: месяц сеткой с точками событий, фильтр по категориям, события по датам, «В календарь».
+  data-mesyac у .kal - месяц сетки в виде 2026-12. У события: data-start (2026-12-14T19:00:00+03:00), data-dlit (минуты),
+  data-kat: efir (эфир), otkrytie (открытие урока или модуля), krug (круги), dedlayn (дедлайн).
+  «В календарь» скачивает файл события .ics - он открывается в календаре телефона -->
+<section class="tab" id="kalendar" data-tab="kalendar">
+  <div class="privet rv"><h1>Календарь</h1><p class="pod">Эфиры, открытия уроков, встречи кругов и дедлайны декабря</p></div>
+  <div class="kal rv" data-mesyac="2026-12">
+    <div class="kal-verh"><b class="kal-mes">месяц</b><span class="kal-leg"><i class="k-efir"></i>эфир<i class="k-otkrytie"></i>открытие<i class="k-krug"></i>круги<i class="k-dedlayn"></i>дедлайн</span></div>
+    <div class="kal-dni" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+    <div class="kal-setka"></div>
+  </div>
+  <div class="filtr rv" role="group" aria-label="Что показать">
+    <button type="button" class="pill on" data-f="">Всё</button><button type="button" class="pill" data-f="efir">Эфиры</button><button type="button" class="pill" data-f="otkrytie">Открытия</button><button type="button" class="pill" data-f="krug">Круги</button><button type="button" class="pill" data-f="dedlayn">Дедлайны</button>
+  </div>
+  <div class="sobytiya">
+    <article class="sob rv" data-kat="efir" data-start="2026-12-14T19:00:00+03:00" data-dlit="60"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">эфир</span><h3>Эфир: небо за 15 минут, разбор ваших фото</h3><p>19:00 по Москве · возьми фото работы урока 2</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+    <article class="sob rv" data-kat="otkrytie" data-start="2026-12-15T10:00:00+03:00" data-dlit="30"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">открытие</span><h3>Открывается урок 3 «Облака: как оставить белое»</h3><p>10:00 по Москве · урок появится во вкладке «Программы»</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+    <article class="sob rv" data-kat="efir" data-start="2026-12-17T19:00:00+03:00" data-dlit="60"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">эфир</span><h3>Связка: рамка и паспарту за 10 минут</h3><p>19:00 по Москве · запись будет только в приложении</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+    <article class="sob rv" data-kat="krug" data-start="2026-12-18T20:00:00+03:00" data-dlit="45"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">круги</span><h3>Знакомство ведущих кругов</h3><p>20:00 по Москве · только для тех, кто подал заявку</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+    <article class="sob rv" data-kat="dedlayn" data-start="2026-12-20T23:00:00+03:00" data-dlit="59"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">дедлайн</span><h3>Сдать работу недели в стену побед</h3><p>до 23:59 по Москве · за работу +1 билет</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+    <article class="sob rv" data-kat="krug" data-start="2026-12-21T20:00:00+03:00" data-dlit="60"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">круги</span><h3>Первая встреча кругов, волна 2</h3><p>20:00 по Москве · ссылку пришлёт бот клуба</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+    <article class="sob rv" data-kat="otkrytie" data-start="2026-12-22T10:00:00+03:00" data-dlit="30"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">открытие</span><h3>Открывается урок 4 «Закатное небо в три цвета»</h3><p>10:00 по Москве · понадобятся охра и розовый</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+    <article class="sob rv" data-kat="dedlayn" data-start="2026-12-27T23:00:00+03:00" data-dlit="59"><div class="sob-d"><b></b><small></small></div><div class="sob-t"><span class="kat">дедлайн</span><h3>Последний день работ на номинации декабря</h3><p>до 23:59 по Москве · итоги 30 декабря</p></div><button type="button" class="knopka kontur v-kal"><svg class="i"><use href="#t-plus"/></svg>В календарь</button></article>
+  </div>
+</section>
+
+<!-- ===== ВКЛАДКА «КРУГИ»: малая группа 8-10 человек, дата старта волны, анкета подбора (3 вопроса),
+  стать ведущей круга, правила круга. data-start у .krugi-hero - дата старта волны (2026-12-21T19:00:00+03:00) -->
+<section class="tab" id="krugi" data-tab="krugi">
+  <div class="privet rv"><h1>Круги</h1><p class="pod">Маленькая группа, в которой заметят, если ты пропала</p></div>
+  <article class="karta krugi-hero rv" data-start="2026-12-21T20:00:00+03:00">
+    <span class="yar">волна 2 · старт 21.12</span>
+    <div class="kh-v">
+      <div class="kh-krug" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>ты</b></div>
+      <div>
+        <p class="kh-chislo">8-10</p>
+        <p class="kh-t">участниц твоего уровня. Раз в неделю 60 минут: показываете работы и ставите цель на неделю</p>
+        <p class="kh-do">до старта <b class="kh-dney">…</b></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="karta anketa rv" id="anketa">
+    <span class="yar">анкета подбора · 1 минута</span>
+    <h2>Соберём круг твоего уровня</h2>
+    <fieldset class="vopros"><legend>1. Как давно рисуешь акварелью?</legend><div class="var"><button type="button" class="pill">только начинаю</button><button type="button" class="pill">до года</button><button type="button" class="pill">больше года</button></div></fieldset>
+    <fieldset class="vopros"><legend>2. Когда удобно встречаться?</legend><div class="var"><button type="button" class="pill">будни утром</button><button type="button" class="pill">будни вечером</button><button type="button" class="pill">выходные</button></div></fieldset>
+    <fieldset class="vopros"><legend>3. Твой часовой пояс</legend><div class="var"><button type="button" class="pill">Москва и рядом</button><button type="button" class="pill">Урал и Сибирь</button><button type="button" class="pill">Дальний Восток</button><button type="button" class="pill">другая страна</button></div></fieldset>
+    <button type="button" class="knopka temn an-otpr" disabled>Отправить анкету</button>
+    <p class="an-itog" hidden><svg class="i"><use href="#t-check"/></svg><span>Анкета принята. Круги соберём 20 декабря, ссылку на твой круг пришлёт бот клуба. До этого иди по плану на вкладке «Сегодня»</span></p>
+  </article>
+
+  <div class="kol2 ravn">
+    <article class="karta vedushchaya rv">
+      <span class="yar">ведущая круга</span>
+      <h3>Участница, которая держит ритм круга</h3>
+      <ul class="spisok-t"><li>Открывает встречу раз в неделю и следит за временем: по 5 минут на каждую</li><li>Напоминает о встрече в чате круга за час</li><li>Отметку «ведущая» в профиле и общий чат ведущих с Верой</li></ul>
+      <button type="button" class="knopka kontur ved-btn"><span>Хочу вести круг · до 18.12</span></button>
+    </article>
+    <article class="karta pravila rv">
+      <span class="yar">правила круга</span>
+      <ol class="pr-sp">
+        <li>Приходим с работой или вопросом, даже если работа не нравится</li>
+        <li>Камера по желанию, голос обязателен</li>
+        <li>Говорим про работу, а не про человека: что получилось и что попробовать</li>
+        <li>Продавать внутри круга нельзя</li>
+        <li>Пропала на две встречи подряд - ведущая напишет в чате круга, не в личку</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<!-- ===== ВКЛАДКА «ПРОФИЛЬ»: участница, подписка и закреплённая цена, пауза, билеты и их история, лестница стажа,
+  номинации месяца, отмена с причинами, поддержка и правило «мы не пишем первыми в личку».
+  data-stazh у .lestnica - сколько месяцев участница в клубе (числом). Ступени data-mes: 1, 2, 3, 6, 12.
+  Причина отмены data-otvet - что предложить (пауза, другой формат). Ответ на причину необязателен, отмена в один шаг -->
+<section class="tab" id="profil" data-tab="profil">
+  <article class="karta kto rv">
+    <span class="ava bol" data-pd="bukva">А</span>
+    <div><h1><b data-pd="imya">Аня</b></h1><p><span data-pd="nik">@anya_akvarel</span> · участница №42 · в клубе с 2 декабря</p></div>
+  </article>
+
+  <div class="kol2">
+  <div class="kol">
+    <article class="karta podpiska rv">
+      <span class="yar">подписка активна</span>
+      <p class="pd-cena"><b>2 900 ₽</b> в месяц</p>
+      <p class="pod">Цена закреплена за тобой, пока подписка активна. Для новых участниц позже <s>3 900 ₽</s></p>
+      <div class="pd-str"><span>Следующее списание</span><b>2 января</b></div>
+      <div class="pd-str"><span>Оплата</span><b data-pd="karta">карта •• 4417</b></div>
+      <div class="pd-str"><span>Почта для чеков</span><b data-pd="pochta">anya@почта.ru</b></div>
+      <div class="pauza">
+        <button type="button" class="knopka kontur pz-otkr"><svg class="i"><use href="#t-pause"/></svg>Поставить на паузу</button>
+        <div class="pz-var" hidden><span>Пауза до 4 недель раз в полгода: записи остаются открытыми, цена сохраняется</span><button type="button" class="pill" data-ned="2">2 недели</button><button type="button" class="pill" data-ned="4">4 недели</button></div>
+      </div>
+    </article>
+
+    <article class="karta bilety rv">
+      <span class="yar">билеты</span>
+      <div class="bl-verh"><b class="bil-n bl-chislo">0</b><p>Каждый билет - шанс в розыгрыше 30 декабря: набор кистей, месяц клуба или разбор работы с Верой</p></div>
+      <ul class="bl-ist">
+        <li><em>+1</em><span>Работа урока 1 в стене побед</span><small>3 дек</small></li>
+        <li><em>+1</em><span>План первой недели целиком</span><small>6 дек</small></li>
+        <li><em>+1</em><span>Помогла в чате с выбором бумаги</span><small>10 дек</small></li>
+      </ul>
+      <p class="bl-kak">ещё два билета: сдать урок 2 и закрыть план недели</p>
+    </article>
+  </div>
+
+  <div class="kol">
+    <article class="karta lestnica rv" id="stazh" data-stazh="1">
+      <span class="yar">лестница стажа</span>
+      <ol class="ls">
+        <li data-mes="1"><span class="ls-t">1</span><span><b>1 месяц</b><small>Программа месяца, записи эфиров, чат и круги</small></span></li>
+        <li data-mes="2"><span class="ls-t">2</span><span><b>2 месяца</b><small>Разбор одной твоей работы от Веры в записи</small></span></li>
+        <li data-mes="3"><span class="ls-t">3</span><span><b>3 месяца</b><small>Архив всех прошлых программ клуба</small></span></li>
+        <li data-mes="6"><span class="ls-t">6</span><span><b>6 месяцев</b><small>Живой разбор 1:1 на 15 минут</small></span></li>
+        <li data-mes="12"><span class="ls-t">12</span><span><b>Год</b><small>Закрытый эфир года и именная открытка от клуба</small></span></li>
+      </ol>
+    </article>
+
+    <article class="karta nominacii rv">
+      <span class="yar">номинации месяца · итоги 30.12</span>
+      <div class="nm"><span class="nm-k">новички</span><b>Первое небо без полос</b><small>Лучшая работа той, кто в клубе меньше месяца</small></div>
+      <div class="nm"><span class="nm-k">все</span><b>Работа месяца</b><small>Выбирают участницы голосованием в канале</small></div>
+      <div class="nm"><span class="nm-k">все</span><b>Четыре недели подряд</b><small>Розыгрыш среди всех, кто закрыл план каждой недели</small></div>
+      <div class="nm"><span class="nm-k">чат</span><b>Добрая кисть</b><small>Та, чьи ответы в чате чаще всего отмечали «помогло»</small></div>
+    </article>
+  </div>
+  </div>
+
+  <div class="kol2 ravn">
+    <article class="karta podderzhka rv">
+      <span class="yar">поддержка</span>
+      <a class="knopka temn" href="https://t.me/masterskaya_help" target="_blank" rel="noopener"><svg class="i"><use href="#t-chat"/></svg>Написать в поддержку</a>
+      <p class="pod">Отвечаем каждый день с 10:00 до 20:00 по Москве, обычно в течение часа</p>
+      <p class="ne-pishem"><b>Мы не пишем первыми в личку.</b> Если кто-то пишет «от Мастерской» и просит оплату, код или ссылку, это мошенники. Перешли сообщение в поддержку</p>
+    </article>
+    <article class="karta otmena rv">
+      <span class="yar">уйти из клуба</span>
+      <button type="button" class="otm-otkr">Отменить подписку<svg class="i"><use href="#t-down"/></svg></button>
+      <div class="otm" hidden>
+        <p class="pod">Подскажи, почему уходишь. Ответ необязателен, отмена в один шаг</p>
+        <div class="otm-var">
+          <button type="button" class="pill" data-otvet="Поставь паузу на 4 недели: записи останутся, цена 2 900 ₽ сохранится">Нет времени</button>
+          <button type="button" class="pill" data-otvet="Напиши в поддержку: подберём паузу или оплату частями, цена 2 900 ₽ останется за тобой">Дорого</button>
+          <button type="button" class="pill" data-otvet="Напиши, чего не хватило: программы на весну собираем по опросу участниц">Не нашла нужного</button>
+          <button type="button" class="pill" data-otvet="Спасибо, что была с нами. Напиши в поддержку, если захочешь вернуться: цена для тебя сохранится 30 дней">Другое</button>
+        </div>
+        <p class="otm-otvet" hidden></p>
+        <button type="button" class="knopka kontur otm-da">Отменить подписку</button>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<!-- ===== НИЖНЯЯ ПАНЕЛЬ ВКЛАДОК (телефон, как у мини-приложения Telegram): тёмная таблетка, светлый кружок едет к открытой ===== -->
+<nav class="dok" aria-label="Вкладки клуба">
+  <span class="dok-i" aria-hidden="true"></span>
+  <a href="#segodnya" data-tab="segodnya"><svg class="i"><use href="#t-sun"/></svg><span>Сегодня</span></a>
+  <a href="#programmy" data-tab="programmy"><svg class="i"><use href="#t-book"/></svg><span>Программы</span></a>
+  <a href="#kalendar" data-tab="kalendar"><svg class="i"><use href="#t-cal"/></svg><span>Календарь</span></a>
+  <a href="#krugi" data-tab="krugi"><svg class="i"><use href="#t-krug"/></svg><span>Круги</span></a>
+  <a href="#profil" data-tab="profil"><svg class="i"><use href="#t-user"/></svg><span>Профиль</span></a>
+</nav>
+
+<!-- ===== УРОК ВНУТРИ ПРИЛОЖЕНИЯ: лист поверх вкладки. Суть за 10 секунд → видео с главами → 3 шага → промпт с «Скопировать»
+  → «Проверь себя» 3 галочки → «Сдать результат» (фото в стену побед, +1 билет) → «Следующий урок».
+  Длинная теория - под одной раскрывашкой «Подробнее». Файлы урока плитками внутри, наружу ссылок нет.
+  data-urok - номер (адрес #urok-N), data-iz - сколько уроков в программе, data-dlina - длина видео в секундах.
+  data-sled - номер следующего урока; нет такого листа - покажется data-sled-net.
+  Промпт из data-copy виден в коде страницы: платный промпт сюда не класть, только учебный -->
+<section class="list" id="urok" aria-label="Урок" hidden>
+  <div class="list-fon" data-zakryt></div>
+  <div class="list-in" role="dialog" aria-modal="true" aria-labelledby="ur-zag-1">
+  <article class="ur" data-urok="2" data-iz="5" data-sled="3" data-sled-net="Урок 3 «Облака: как оставить белое» откроется 15 декабря в 10:00">
+    <header class="ur-sh">
+      <button type="button" class="ur-nazad" data-zakryt><svg class="i"><use href="#t-back"/></svg><span>Назад</span></button>
+      <div class="ur-progress"><small>урок <b>2</b> из 5</small><span class="ur-seg"></span></div>
+      <button type="button" class="ur-x" data-zakryt aria-label="Закрыть урок"><svg class="i"><use href="#t-x"/></svg></button>
+    </header>
+    <div class="ur-telo">
+      <p class="ur-prog">Небо и облака · 8.12</p>
+      <h2 id="ur-zag-1">Небо по-мокрому за 20 минут</h2>
+
+      <div class="sut"><span class="yar">суть за 10 секунд</span><p>Мочим лист, кладём небо за 4 секунды и больше его не трогаем. Всё остальное в этом уроке - про ожидание</p></div>
+
+      <div class="pleer" data-dlina="1120">
+        <div class="pl-ekran">
+          <span class="pl-nazv">Небо по-мокрому за 20 минут</span>
+          <button type="button" class="pl-pusk" aria-label="Смотреть"><svg class="i ip"><use href="#t-play"/></svg><svg class="i ipz"><use href="#t-pause"/></svg></button>
+          <span class="pl-vr"><b class="pl-tek">0:00</b> / 18:40</span>
+        </div>
+        <div class="pl-dor"><i></i></div>
+        <ol class="pl-glavy">
+          <li><button type="button" data-t="0"><span>0:00</span>Что напишем за урок</button></li>
+          <li><button type="button" data-t="130"><span>2:10</span>Как смочить лист кистью</button></li>
+          <li><button type="button" data-t="405"><span>6:45</span>Первый слой за 4 секунды</button></li>
+          <li><button type="button" data-t="690"><span>11:30</span>Облака сухой салфеткой</button></li>
+          <li><button type="button" data-t="920"><span>15:20</span>Когда остановиться</button></li>
+        </ol>
+      </div>
+
+      <h3 class="ur-h">3 шага</h3>
+      <ol class="shagi">
+        <li><b>Смочи лист чистой водой</b><span>Кистью №8, а не губкой. Жди ровного матового блеска без луж, около 2 минут</span></li>
+        <li><b>Положи небо одной полосой</b><span>Ультрамарин сверху, ведёшь вниз и разбавляешь водой. Один проход за 4 секунды, обратно не возвращайся</span></li>
+        <li><b>Сними облака и отложи лист</b><span>Пока бумага блестит, промокни облака сухой салфеткой. Дальше 20 минут не трогай</span></li>
+      </ol>
+
+      <div class="prompt">
+        <span class="yar">промпт урока</span>
+        <p class="pr-t">Посмотри на фото моего неба акварелью. Ответь двумя строками: где слишком много воды и где слишком мало. Без общих советов. Бумага: [ПЛОТНОСТЬ БУМАГИ], краска: [ЦВЕТ НЕБА]</p>
+        <button type="button" class="knopka temn pr-kop"><svg class="i ik"><use href="#t-copy"/></svg><svg class="i ig"><use href="#t-check"/></svg><span>Скопировать</span></button>
+      </div>
+
+      <h3 class="ur-h">Проверь себя</h3>
+      <ul class="proverka">
+        <li><button type="button" class="gal" role="checkbox" aria-checked="false" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span>Небо без полос от кисти</span></li>
+        <li><button type="button" class="gal" role="checkbox" aria-checked="false" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span>У облаков мягкий край, без жёстких кругов</span></li>
+        <li><button type="button" class="gal" role="checkbox" aria-checked="false" aria-label="Отметить"><svg class="i"><use href="#t-check"/></svg></button><span>Лист высох ровно, без разводов-«цветков»</span></li>
+      </ul>
+
+      <div class="sdat">
+        <span class="yar">сдать результат · +1 билет</span>
+        <p>Сфотографируй открытку при дневном свете. Фото попадёт в стену побед, а тебе +1 билет</p>
+        <label class="sd-foto"><input type="file" accept="image/*" hidden><span class="sd-prev"><svg class="i"><use href="#t-cam"/></svg></span><span class="sd-t">Выбрать фото работы</span></label>
+        <button type="button" class="knopka svet sd-otpr" disabled><span>Сдать в стену побед</span></button>
+      </div>
+
+      <details class="podrobnee">
+        <summary>Подробнее: почему всё решает бумага<svg class="i"><use href="#t-down"/></svg></summary>
+        <div><p>Акварель живёт, пока лист влажный. На мокрой бумаге пигмент растекается мягко, и граница неба получается без шва. Когда блеск уходит, бумага впитывает неровно, и любое касание оставит развод</p><p>Поэтому в этом уроке нет «поправлю потом». Всё решают первые 30 секунд: сколько воды на листе и сколько краски на кисти. Небо вышло полосами - не исправляй этот лист, возьми новый и положи слой быстрее</p></div>
+      </details>
+
+      <h3 class="ur-h">Файлы урока</h3>
+      <div class="plitki ur-fajly">
+        <button type="button" class="plitka fajl"><svg class="i"><use href="#t-file"/></svg><b>Палитра урока</b><small>PDF · 1 стр</small></button>
+        <button type="button" class="plitka fajl"><svg class="i"><use href="#t-img"/></svg><b>Схема смачивания</b><small>картинка</small></button>
+        <button type="button" class="plitka fajl"><svg class="i"><use href="#t-file"/></svg><b>Чек-лист материалов</b><small>PDF · 1 стр</small></button>
+      </div>
+
+      <button type="button" class="sled"><span><small>следующий урок</small><b>Облака: как оставить белое</b></span><svg class="i"><use href="#t-arrow"/></svg></button>
+    </div>
+  </article>
+  </div>
+</section>
+
+<div class="tost" role="status" aria-live="polite"></div>
+</div>
+
+<!-- ===== ОКНО СОГЛАСИЯ НА COOKIE (фишка cookie, ставится на КАЖДЫЙ сайт, это требование закона) =====
+  Сборщик сам подключит стили и поведение по class="cookie". Окно всплывает через секунду, после «Хорошо» больше не показывается.
+  Ссылка - на политику cookie или политику обработки персональных данных ученицы (скилл yurist) -->
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+<!-- ===== ПОДВАЛ С ДОКУМЕНТАМИ (фишка podval) =====
+  Документы - из скилла yurist (или готовые ссылки ученицы). Нет документа - ссылку убрать, но не выдумывать.
+  Реквизиты - ровно как в оферте ученицы. Год начала - год её первой продажи, текущий год ставится сам -->
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="https://t.me/masterskaya_help" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@masterskaya_help</a>
+    </div>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#" target="_blank" rel="noopener">Публичная оферта</a>
+      <a href="#" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a>
+    </nav>
+    <p>&#169; Образец: ИП Орлова Вера · ИНН 000000000000 · ОГРНИП 000000000000000 · e-mail hello@masterskaya.ru</p>
+    <p>2024-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+
+<!--MOTION-->
+</body>
+</html>

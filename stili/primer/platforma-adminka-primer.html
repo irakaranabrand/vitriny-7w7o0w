@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастерская, образец · админка платформы</title>
+<meta name="theme-color" content="#0E1424">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Стиль «Админка платформы» · кухня владелицы: деньги, люди, сообщения, источники, дожим, поддержка.
+   Светлый рабочий стол, меню отдельной белой карточкой, крупные цифры Unbounded, неоплаченное штриховкой.
+   Цвета только через переменные sobrat.py: акцент = деньги и «живое», вставки = «внимание, не оплачено» */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14.5px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px}
+.muted{color:var(--muted)}
+.num,.tbl td.r,.big,.od{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== каркас: меню карточкой слева, рабочая область справа ===== */
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);gap:22px;padding:14px 22px 14px 14px;min-height:100vh}
+.side{position:sticky;top:14px;height:calc(100vh - 28px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 12px 14px;overflow:auto}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;padding:2px 8px 16px}
+.logo b{width:40px;height:40px;border-radius:13px;background:var(--dark);color:var(--on-dark);display:grid;place-items:center;font:700 18px Unbounded,sans-serif;position:relative}
+.logo b::after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--acc);border:2.5px solid var(--card)}
+.logo strong{display:block;font:600 15px/1.2 Unbounded,sans-serif;letter-spacing:-.01em}
+.logo small{color:var(--muted);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.ng{margin:14px 10px 5px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav a{display:flex;align-items:center;gap:11px;height:40px;padding:0 10px;border-radius:12px;text-decoration:none;font-weight:650;color:var(--ink2);transition:background .2s,color .2s}
+.nav a:hover{background:var(--bg2)}
+.nav a svg{color:var(--muted);transition:color .2s}
+.nav a.on{background:var(--dark);color:var(--on-dark)}
+.nav a.on svg{color:var(--acc-l)}
+.nav a span{flex:1;white-space:nowrap}
+.nav em{font-style:normal;font-size:11.5px;font-weight:800;min-width:22px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;background:var(--ins);color:#fff}
+.nav em:empty{display:none}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgb(var(--acc-rgb)/.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(var(--acc-rgb)/.55)}70%{box-shadow:0 0 0 9px rgb(var(--acc-rgb)/0)}100%{box-shadow:0 0 0 0 rgb(var(--acc-rgb)/0)}}
+.side-f{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.owner{display:flex;align-items:center;gap:10px;padding:4px 6px}
+.owner b{display:block;font-size:13.5px;line-height:1.2}
+.owner small{color:var(--muted);font-size:12px}
+.to-site{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:600}
+.to-site:hover{background:var(--bg2);color:var(--ink)}
+
+.work{min-width:0;padding-bottom:60px}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:68px;margin:0 -6px;padding:0 6px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar-sp{flex:1}
+.find{display:flex;align-items:center;gap:9px;width:min(360px,100%);height:42px;padding:0 14px;border-radius:21px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.find input{border:0;outline:0;background:none;width:100%;color:var(--ink)}
+.find:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgb(var(--acc-rgb)/.14)}
+.demo-sw{display:flex;align-items:center;gap:9px;height:42px;padding:0 8px 0 14px;border-radius:21px;border:1px solid var(--line);background:var(--card);font-weight:750}
+.demo-sw .ic-on{display:none}
+.sw{position:relative;width:38px;height:22px;border-radius:11px;background:var(--line);transition:background .25s;display:block}
+.sw i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.demo-on .demo-sw{border-color:var(--ins);color:var(--ins)}
+.demo-on .demo-sw .ic-on{display:block}.demo-on .demo-sw .ic-off{display:none}
+.demo-on .demo-sw .sw{background:var(--ins)}
+.demo-on .demo-sw .sw i{transform:translateX(16px)}
+.demo-strip{display:none;margin:0 0 16px;padding:11px 16px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--ink);background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--ins) 11%,var(--card)) 0 10px,var(--card) 10px 20px);border:1px dashed var(--ins)}
+.demo-strip b{color:var(--ins);font:700 12px Unbounded,sans-serif;letter-spacing:.12em;margin-right:8px}
+.demo-on .demo-strip{display:block}
+.demo-stamp{position:fixed;left:34px;bottom:140px;z-index:60;display:none;flex-direction:column;align-items:center;padding:8px 16px 7px;border:2.5px solid var(--ins);border-radius:12px;color:var(--ins);background:color-mix(in srgb,var(--card) 88%,transparent);transform:rotate(-7deg);pointer-events:none;animation:stamp .45s cubic-bezier(.3,1.6,.5,1)}
+.demo-stamp b{font:700 22px/1 Unbounded,sans-serif;letter-spacing:.16em}
+.demo-stamp small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.demo-on .demo-stamp{display:flex}
+@keyframes stamp{0%{transform:rotate(-7deg) scale(1.8);opacity:0}100%{transform:rotate(-7deg) scale(1);opacity:1}}
+
+/* подменённое в демо: серый ярлык, чтобы было видно, что это не настоящее */
+.demo-on .pii{background:var(--bg2);border-radius:6px;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:var(--ink2)}
+.demo-on .on-dark .pii{background:rgb(255 255 255/.1);color:var(--on-dark)}
+
+/* ===== экраны ===== */
+.scr{display:none;animation:scrIn .35s ease}
+.scr.on{display:block}
+@keyframes scrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:4px 0 18px}
+.sh h1{margin:0;font:600 30px/1.1 Unbounded,sans-serif;letter-spacing:-.025em}
+.sh p{margin:6px 0 0;color:var(--muted)}
+.sh .sp{flex:1}
+.demo-tag{display:none;margin-left:14px;vertical-align:8px;font:700 11px Unbounded,sans-serif;letter-spacing:.14em;color:var(--ins);border:1.5px solid var(--ins);border-radius:7px;padding:3px 7px 2px;transform:rotate(-4deg)}
+.demo-on .demo-tag{display:inline-block}
+
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.mt{margin-top:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0}
+.c.p0{padding:0;overflow:hidden}
+.lbl{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.lbl::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc)}
+.lbl .sp{flex:1}
+.lbl a,.lbl button{letter-spacing:0;text-transform:none;font-size:13px;font-weight:700;color:var(--acc-ink);text-decoration:none;background:none;border:0;padding:0}
+.big{font:600 32px/1.05 Unbounded,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.big small{font-size:.55em;font-weight:500;color:var(--muted);margin-left:3px}
+.delta{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:800;background:var(--acc-50);color:var(--acc-ink);margin-left:8px;vertical-align:6px}
+.delta.dn{background:color-mix(in srgb,var(--ins) 12%,var(--card));color:var(--ins)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:750;font-size:13.5px;text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--ink2)}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.btn.dark:hover{background:var(--dark2)}
+.btn.sm{height:32px;padding:0 11px;border-radius:10px;font-size:12.5px}
+.btn.ghost{border-color:transparent;background:none;color:var(--acc-ink)}
+.btn.ghost:hover{background:var(--acc-50)}
+.btn.warn{color:var(--ins)}
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:13px;background:var(--bg2)}
+.seg button{border:0;background:none;height:32px;padding:0 13px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:750;background:var(--bg2);color:var(--ink2);white-space:nowrap}
+.chip.acc{background:var(--acc-50);color:var(--acc-ink)}
+.chip.ins{background:color-mix(in srgb,var(--ins) 12%,var(--card));color:var(--ins)}
+.chip.dark{background:var(--dark);color:var(--on-dark)}
+.chip.line{background:none;border:1px solid var(--line)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:750;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--acc-ink)}.st.wait{color:var(--ins)}.st.off{color:var(--muted)}
+
+/* подпись «создали, не оплатили» штриховкой: главный сигнал денег, которые лежат рядом */
+.hatch{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--ins) 13%,var(--card)) 0 7px,color-mix(in srgb,var(--ins) 4%,var(--card)) 7px 14px)}
+.ne{margin:14px -20px -18px;padding:11px 20px 12px;border-top:1px dashed color-mix(in srgb,var(--ins) 45%,var(--card));border-radius:0 0 19px 19px}
+.ne small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ins)}
+.ne b{font:600 17px Unbounded,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.ne span{font-size:12.5px;color:var(--muted);margin-left:6px}
+
+/* полоски */
+.bar-t{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.bar-t i{display:block;height:100%;border-radius:4px;background:var(--acc);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar-t i.ins{background:var(--ins)}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:3px}
+.stack i{display:block;height:100%;transition:flex-grow .8s ease}
+.leg{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.leg div{display:flex;align-items:center;gap:9px;font-size:13.5px}
+.leg div i{width:10px;height:10px;border-radius:3px;flex:none}
+.leg div span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg div b{font-variant-numeric:tabular-nums}
+
+/* приоритеты дня */
+.prio{display:flex;flex-direction:column;gap:2px}
+.prio a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 -12px;border-radius:12px;text-decoration:none}
+.prio a:hover{background:var(--bg2)}
+.prio i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 12px Unbounded,sans-serif;background:var(--acc-50);color:var(--acc-ink)}
+.prio a.w i{background:color-mix(in srgb,var(--ins) 13%,var(--card));color:var(--ins)}
+.prio b{display:block;font-weight:750}
+.prio span{color:var(--muted);font-size:13px}
+
+/* регистрации: столбики */
+.spark{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:12px}
+.spark i{flex:1;border-radius:4px 4px 2px 2px;background:var(--acc-l);min-height:4px;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.spark i:last-child{background:var(--acc)}
+@keyframes grow{from{transform:scaleY(0)}}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mini div small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.mini div b{font:600 20px Unbounded,sans-serif;letter-spacing:-.02em}
+
+/* потоки с местами */
+.potok{display:grid;grid-template-columns:minmax(0,1fr) 140px 120px;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.potok:first-of-type{border-top:0}
+.potok h4{margin:0;font-size:14.5px;font-weight:750}
+.potok small{color:var(--muted);font-size:12.5px}
+.potok .r{text-align:right}
+.potok .r b{font:600 15px Unbounded,sans-serif;letter-spacing:-.02em}
+.mesta small{display:flex;justify-content:space-between;margin-bottom:5px}
+
+/* лента оплат и событий */
+.feed{display:flex;flex-direction:column}
+.ev{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev p{margin:0;font-size:13.5px;line-height:1.35}
+.ev p small{display:block;color:var(--muted);font-size:12px}
+.ev .s{font:600 14px Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ev.new{animation:evIn .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes evIn{from{opacity:0;transform:translateY(-14px) scale(.98);background:var(--acc-50)}to{opacity:1;transform:none}}
+
+/* аватарки */
+.ava{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font:700 13px Unbounded,sans-serif;color:#fff;flex:none;letter-spacing:-.02em}
+.ava.lg{width:58px;height:58px;border-radius:18px;font-size:19px}
+.ava.sm{width:28px;height:28px;border-radius:9px;font-size:11px}
+.demo-on .ava.pii{background:var(--bg2)!important;color:var(--muted);padding:0;font-size:10px}
+.demo-on .ava.lg.pii{font-size:14px}
+
+/* ===== ПУЛЬС ===== */
+.live{display:inline-flex;align-items:center;gap:8px;font:700 12px Unbounded,sans-serif;letter-spacing:.12em;color:var(--acc-ink)}
+.live .live-dot{width:9px;height:9px}
+.clock{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--muted)}
+.cnt{position:relative;overflow:hidden}
+.cnt .big{font-size:clamp(30px,3.6vw,50px)}
+.cnt small.t{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.cnt small.t b{color:var(--acc-ink)}
+.cnt.flash::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--acc);animation:fl 1s ease forwards}
+@keyframes fl{to{opacity:0}}
+.od{display:inline-flex;align-items:flex-end}
+.od .d{display:inline-block;height:1.05em;overflow:hidden;line-height:1.05}
+.od .d i{display:block;font-style:normal;transition:transform .9s cubic-bezier(.2,.9,.25,1.05)}
+.od .d i span{display:block;height:1.05em}
+.od .g{display:inline-block;width:.26em}
+.ring{--p:100;width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--bg2) 0);display:grid;place-items:center;flex:none}
+.ring b{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:600 21px Unbounded,sans-serif}
+.auto{display:flex;gap:20px;align-items:center}
+.auto ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.auto li b{font-variant-numeric:tabular-nums;margin-left:6px}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kv b{font:600 24px Unbounded,sans-serif;letter-spacing:-.02em}
+.sound[aria-pressed="true"]{border-color:var(--acc);color:var(--acc-ink)}
+.ev .tp{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--muted)}
+.ev .tp.pay{background:var(--acc);color:var(--dark)}
+.ev .tp.ord{background:color-mix(in srgb,var(--ins) 14%,var(--card));color:var(--ins)}
+
+/* ===== таблицы ===== */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl tr:first-child td{border-top:0}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap}
+.tbl td b.sum{font:600 14px Unbounded,sans-serif;letter-spacing:-.02em}
+.tbl tbody tr{transition:background .2s}
+.tbl tbody tr:hover{background:color-mix(in srgb,var(--bg2) 60%,transparent)}
+.tbl th button{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;display:inline-flex;gap:4px;align-items:center}
+.tbl th button[data-dir]::after{content:"↓";color:var(--acc-ink)}
+.tbl th button[data-dir="up"]::after{content:"↑"}
+.tbl tr.hl td{animation:hl 2.2s ease}
+@keyframes hl{0%,30%{background:var(--acc-50)}100%{background:none}}
+.tbl .acts{display:flex;gap:6px;justify-content:flex-end}
+
+/* ===== продукты ===== */
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.prod{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:15px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.prod:hover{transform:translateY(-2px)}
+.prod[aria-pressed="true"]{border-color:var(--dark);box-shadow:0 0 0 1px var(--dark)}
+.prod b{font-weight:800;font-size:14.5px;line-height:1.3}
+.prod .big{font-size:20px}
+.prod small{color:var(--muted);font-size:12.5px}
+.pinfo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.pinfo small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pinfo b{font-weight:750}
+.pop{position:relative}
+.pop-m{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 40px -12px rgb(0 0 0/.25);display:none}
+.pop-m.on{display:block;animation:scrIn .2s ease}
+.pop-m button{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;background:none;padding:9px 12px;border-radius:10px;text-align:left}
+.pop-m button:hover{background:var(--bg2)}
+.pop-m button small{color:var(--muted);font-size:12px}
+
+/* ===== люди ===== */
+.ppl{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.ppl-l{position:sticky;top:80px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.flt button{border:1px solid var(--line);background:var(--card);height:30px;padding:0 11px;border-radius:15px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.flt button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.plist{display:flex;flex-direction:column;max-height:calc(100vh - 290px);overflow:auto;margin:0 -8px;padding:0 8px}
+.pr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:14px}
+.pr:hover{background:var(--bg2)}
+.pr[aria-pressed="true"]{background:var(--acc-50)}
+.pr b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .r{text-align:right}
+.pr .r b{font:600 13px Unbounded,sans-serif;letter-spacing:-.02em}
+.card-h{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.card-h h2{margin:0;font:600 22px/1.15 Unbounded,sans-serif;letter-spacing:-.02em}
+.card-h .who{flex:1;min-width:200px}
+.contacts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:13px;color:var(--muted)}
+.contacts span{display:inline-flex;gap:6px;align-items:center}
+.contacts svg{width:15px;height:15px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 13px;text-align:left}
+.quick button:hover{border-color:var(--acc)}
+.quick button b{font-size:13px}
+.quick button small{font-size:11.5px;color:var(--muted)}
+.src{display:flex;gap:14px;align-items:center;margin-top:16px;padding:13px 16px;border-radius:16px;background:var(--dark);color:var(--on-dark)}
+.src svg{color:var(--acc-l);width:22px;height:22px}
+.src small{display:block;color:var(--on-dark-mute);font-size:12px}
+.src .mono{color:var(--acc-l)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 4px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:750;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button em{font-style:normal;color:var(--muted);font-weight:600;margin-left:4px}
+.tl{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.tl li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 0}
+.tl li i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--muted);z-index:1}
+.tl li.pay i{background:var(--acc);border-color:var(--acc);color:var(--dark)}
+.tl li.wait i{background:color-mix(in srgb,var(--ins) 12%,var(--card));border-color:var(--ins);color:var(--ins)}
+.tl li b{display:block;font-size:14px}
+.tl li small{color:var(--muted);font-size:12.5px}
+.tl li time{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.note{padding:12px 14px;border-radius:14px;background:var(--bg2);margin-top:10px;font-size:13.5px}
+.note small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+.add-note{display:flex;gap:8px;margin-top:12px}
+.add-note input{flex:1;height:40px;border:1px solid var(--line);border-radius:12px;padding:0 13px;background:var(--card);outline:0}
+.add-note input:focus{border-color:var(--acc)}
+
+/* ===== сообщения ===== */
+.msg{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.folders{display:flex;flex-direction:column;gap:2px}
+.folders button{display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:9px 12px;border-radius:11px;font-weight:700;color:var(--ink2);text-align:left}
+.folders button:hover{background:var(--bg2)}
+.folders button[aria-pressed="true"]{background:var(--dark);color:var(--on-dark)}
+.folders button em{font-style:normal;font-size:12px;opacity:.6}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:0}
+.ed-l{padding:18px 20px;border-right:1px solid var(--line);min-width:0}
+.ed-r{padding:18px 16px;background:color-mix(in srgb,var(--bg2) 55%,var(--card))}
+.ed-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ed-h h3{margin:0;font:600 17px Unbounded,sans-serif;letter-spacing:-.01em;flex:1;min-width:180px}
+.ed textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:500 13px/1.6 'JetBrains Mono',monospace;background:var(--card);outline:0}
+.ed textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgb(var(--acc-rgb)/.12)}
+.vars{display:flex;flex-direction:column;gap:4px}
+.vars button{display:flex;flex-direction:column;align-items:flex-start;border:0;background:none;padding:6px 8px;border-radius:9px;text-align:left}
+.vars button:hover{background:var(--card)}
+.vars button code{font:600 12.5px 'JetBrains Mono',monospace;color:var(--acc-ink)}
+.vars button small{font-size:11.5px;color:var(--muted)}
+.prev{margin-top:16px;padding:18px;border-radius:18px;background:var(--bg2)}
+.prev-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bub{max-width:420px;padding:11px 14px 8px;border-radius:16px 16px 16px 5px;background:var(--card);box-shadow:0 1px 2px rgb(0 0 0/.08);font-size:14px;white-space:pre-wrap;word-break:break-word}
+.bub.tg{background:var(--dark);color:var(--on-dark)}
+.bub.max{border-radius:18px;background:var(--acc-50);color:var(--ink)}
+.bub time{display:block;text-align:right;font-size:11px;opacity:.55;margin-top:3px}
+.mail{max-width:520px;background:var(--card);border-radius:12px;border:1px solid var(--line);overflow:hidden;font-size:14px}
+.mail b{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mail p{margin:0;padding:12px 16px 16px;white-space:pre-wrap}
+.ch-pills{display:flex;gap:4px}
+.ch-pills span{height:22px;padding:0 7px;border-radius:6px;font:600 10.5px 'JetBrains Mono',monospace;display:inline-grid;place-items:center;background:var(--bg2);color:var(--ink2)}
+.sw-r{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.sw-r[aria-pressed="true"]{color:var(--acc-ink)}
+.sw-r[aria-pressed="true"] .sw{background:var(--acc)}
+.sw-r[aria-pressed="true"] .sw i{transform:translateX(16px)}
+/* цепочка */
+.chain{list-style:none;margin:0;padding:0;position:relative}
+.chain>li{position:relative;padding-left:118px;margin-bottom:14px}
+.chain>li::before{content:"";position:absolute;left:52px;top:-14px;bottom:-14px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.chain>li:first-child::before{top:22px}.chain>li:last-child::before{bottom:auto;height:36px}
+.zad{position:absolute;left:0;top:8px;width:106px;height:30px;border-radius:15px;background:var(--dark);color:var(--on-dark);font-size:12px;font-weight:800;display:grid;place-items:center;z-index:1}
+.step{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:13px;align-items:center}
+.step:hover{border-color:var(--ink2)}
+.step .tp{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--acc-50);color:var(--acc-ink)}
+.step p{margin:0;font-size:13.5px}
+.step p small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.step .r{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+.step .r b{display:block;font:600 15px Unbounded,sans-serif;color:var(--ink)}
+.step-ed{border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;margin-top:-14px;padding:24px 16px 16px;background:color-mix(in srgb,var(--bg2) 50%,var(--card))}
+.step-ed[hidden]{display:none}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.opt button{height:30px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700}
+.opt button[aria-pressed="true"]{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.fl small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.knop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.knop b{height:32px;padding:0 13px;border-radius:9px;background:var(--dark);color:var(--on-dark);display:inline-grid;place-items:center;font-size:12.5px}
+
+/* ===== источники: воронка ===== */
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+.fs{position:relative;display:flex;flex-direction:column;gap:8px}
+.fs .col{height:150px;display:flex;align-items:flex-end}
+.fs .col i{display:block;width:100%;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,var(--acc),var(--acc-d));transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.fs:nth-child(2) .col i{animation-delay:.08s;opacity:.88}.fs:nth-child(3) .col i{animation-delay:.16s;opacity:.78}.fs:nth-child(4) .col i{animation-delay:.24s;opacity:.68}
+.fs:last-child .col i{background:var(--dark);animation-delay:.32s}
+.fs small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fs b{font:600 21px Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fs .cv{position:absolute;right:-12px;top:52px;z-index:2;height:24px;padding:0 7px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:11.5px;font-weight:800;display:grid;place-items:center;transform:translateX(50%)}
+.best td:first-child b::after{content:"лучший";margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:7px;background:var(--acc);color:var(--dark);vertical-align:2px}
+.mf{display:flex;gap:2px;height:6px;width:110px;margin-top:6px}
+.mf i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.mf i:nth-child(2){opacity:.75}.mf i:nth-child(3){opacity:.55}.mf i:nth-child(4){background:var(--dark)}
+.newlink{display:none;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--dark);color:var(--on-dark);gap:12px;align-items:center;flex-wrap:wrap}
+.newlink.on{display:flex;animation:scrIn .3s ease}
+.newlink input{flex:1;min-width:200px;height:38px;border-radius:10px;border:1px solid var(--dark-line);background:var(--dark2);padding:0 12px;outline:0;color:var(--on-dark)}
+.newlink code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc-l);word-break:break-all}
+
+/* ===== дожим: схема с бегущими точками ===== */
+.flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 2px 10px}
+.node{flex:none;width:148px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:5px;position:relative}
+.node small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.node b{font-size:13px;line-height:1.3}
+.node .n{margin-top:auto;font:600 19px Unbounded,sans-serif;letter-spacing:-.02em}
+.node .n em{font:600 11.5px Manrope,sans-serif;font-style:normal;color:var(--muted);margin-left:4px}
+.node.zakaz{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.node.zakaz small{color:var(--on-dark-mute)}
+.node.proverka{width:110px;border-style:dashed;border-color:var(--ins)}
+.node.proverka small{color:var(--ins)}
+.node.proverka .yes{font-size:12px;color:var(--acc-ink);font-weight:800}
+.node.nmsg{background:var(--acc-50);border-color:color-mix(in srgb,var(--acc) 40%,var(--card))}
+.node.nmsg .n{color:var(--acc-ink)}
+.lnk{flex:none;width:34px;position:relative;align-self:center;height:2px;background:var(--line)}
+.lnk::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--ins);animation:run 2.4s linear infinite}
+.lnk:nth-child(4n)::after{animation-delay:.6s}.lnk:nth-child(4n+2)::after{animation-delay:1.3s}
+@keyframes run{0%{left:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:30px;opacity:0}}
+.exit{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.exit span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;font-size:13px;font-weight:700}
+.exit .y{background:var(--acc-50);color:var(--acc-ink)}
+.exit .n{background:var(--bg2);color:var(--muted)}
+.scen{display:flex;flex-direction:column}
+.scen>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.scen>div:first-child{border-top:0}
+.scen b{display:block;font-size:14px}
+.scen small{color:var(--muted);font-size:12.5px}
+
+/* ===== поддержка ===== */
+.sup{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;gap:0;min-height:620px}
+.sup-l{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.sup-l .flt{padding:14px 14px 0;margin-bottom:8px}
+.dlg{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:11px 14px;border-top:1px solid var(--line)}
+.dlg:hover{background:var(--bg2)}
+.dlg[aria-pressed="true"]{background:var(--acc-50)}
+.dlg b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:11.5px;color:var(--muted)}
+.dlg .r em{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:var(--ins);color:#fff;font-weight:800;display:grid;place-items:center;font-size:11px}
+.sup-c{display:flex;flex-direction:column;min-width:0}
+.sup-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sup-h b{flex:1}
+.chat{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--bg2) 45%,var(--card))}
+.cm{max-width:78%;padding:10px 13px 7px;border-radius:16px 16px 16px 5px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.cm time{display:block;font-size:11px;color:var(--muted);text-align:right}
+.cm.my{align-self:flex-end;border-radius:16px 16px 5px 16px;background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.cm.my time{color:var(--on-dark-mute)}
+.ai{border:1.5px solid var(--acc);border-radius:18px;background:var(--card);padding:14px 16px;position:relative;margin-top:4px}
+.ai-h{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:8px}
+.ai-h svg{width:16px;height:16px}
+.ai p{margin:0;font-size:14px;white-space:pre-wrap;min-height:1.5em}
+.ai p.typing::after{content:"▍";color:var(--acc);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ai-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.why{display:none;flex-wrap:wrap;gap:6px;margin-top:10px}
+.why.on{display:flex}
+.why button{height:28px;padding:0 10px;border-radius:9px;border:1px dashed var(--ins);background:none;font-size:12px;font-weight:700;color:var(--ins)}
+.reply{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.reply textarea{flex:1;min-height:44px;max-height:160px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:11px 13px;outline:0;background:var(--card)}
+.reply textarea:focus{border-color:var(--acc)}
+.sup-r{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sup-r .who{display:flex;gap:11px;align-items:center}
+.sup-r .who b{display:block;font-size:14px}
+.sup-r .who small{color:var(--muted);font-size:12px;word-break:break-all}
+.kvl{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.kvl div{display:flex;justify-content:space-between;gap:10px}
+.kvl span{color:var(--muted)}
+.kvl b{text-align:right;word-break:break-word}
+.q{padding:12px 14px;border-top:1px solid var(--line);font-size:13.5px}
+.q small{display:block;color:var(--muted);font-size:12px}
+
+/* всплывающее «готово» */
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--dark);color:var(--on-dark);padding:12px 18px;border-radius:14px;font-weight:650;font-size:14px;max-width:min(520px,calc(100vw - 32px));box-shadow:0 14px 34px -10px rgb(0 0 0/.4);transition:transform .35s cubic-bezier(.2,1.2,.4,1),opacity .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== планшет и телефон ===== */
+@media (max-width:1280px){
+  .sup{grid-template-columns:270px minmax(0,1fr)}
+  .sup-r{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g21,.g3{grid-template-columns:minmax(0,1fr)}
+  .ppl{grid-template-columns:minmax(0,1fr)}
+  .ppl-l{position:static}
+  .plist{max-height:340px}
+  .ed{grid-template-columns:minmax(0,1fr)}
+  .ed-l{border-right:0}
+  .ed-r{border-top:1px solid var(--line)}
+  .vars{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr);padding:0 12px 12px;gap:0}
+  .side{position:sticky;top:0;z-index:40;height:auto;flex-direction:row;align-items:center;gap:6px;margin:0 -12px;padding:8px 12px;border-radius:0;border-width:0 0 1px;overflow:visible}
+  .logo{padding:0;flex:none}
+  .logo span,.ng,.side-f{display:none}
+  .logo b{width:36px;height:36px;font-size:15px}
+  .nav{flex-direction:row;overflow-x:auto;gap:4px;scrollbar-width:none;flex:1;min-width:0}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{height:36px;flex:none;padding:0 12px;font-size:13.5px}
+  .nav a svg{display:none}
+  .bar{position:static;height:auto;padding:12px 0 8px;margin:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .find{width:auto;flex:1}
+  .bar-sp{display:none}
+  .demo-sw span{display:none}
+  .sh h1{font-size:24px}
+  .msg{grid-template-columns:minmax(0,1fr)}
+  .folders{flex-direction:row;overflow-x:auto}
+  .folders button{flex:none;gap:8px}
+  .sup{grid-template-columns:minmax(0,1fr)}
+  .sup-l{border-right:0;border-bottom:1px solid var(--line);max-height:330px;overflow:auto}
+  .pinfo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{flex-direction:column;align-items:stretch;overflow:visible}
+  .node,.node.proverka{width:auto}
+  .lnk{width:2px;height:22px;align-self:center}
+  .lnk::after{left:-3px;top:0;animation-name:runv}
+  @keyframes runv{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:18px;opacity:0}}
+  .potok{grid-template-columns:minmax(0,1fr) 110px}
+  .potok .r{grid-column:2;grid-row:1}
+  .potok .mesta{grid-column:1/-1}
+  .demo-stamp{right:12px;bottom:12px}
+  .demo-stamp b{font-size:17px}
+}
+@media (max-width:560px){
+  .g4,.g2,.prods{grid-template-columns:minmax(0,1fr)}
+  .mini{grid-template-columns:repeat(2,1fr);row-gap:12px}
+  .big{font-size:28px}
+  .c{padding:16px}
+  .ne{margin:14px -16px -16px;padding:11px 16px 12px}
+  .funnel{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .fs b{font-size:13px}
+  .fs small{font-size:9px;letter-spacing:.02em}
+  .fs .col{height:110px}
+  .fs .cv{top:34px;font-size:10px;padding:0 5px;right:-4px}
+  .chain>li{padding-left:0;padding-top:40px}
+  .chain>li::before{display:none}
+  .zad{top:0}
+  .step{grid-template-columns:36px minmax(0,1fr)}
+  .step .r{grid-column:2;text-align:left}
+  .cm{max-width:92%}
+  .pinfo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== дополнения: Пульс с широкой выручкой, шаги дожима колонками, подменённое в тёмном ===== */
+.pg{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr)}
+.pg [data-c="vyr"] .big{font-size:clamp(26px,2.6vw,44px)}
+.bub.tg .pii,.src .pii,.cm.my .pii{background:rgb(255 255 255/.12);color:inherit}
+.nw{white-space:nowrap}
+.fs small.rp{font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted)}
+.flow{align-items:center}
+.stage{flex:1 1 0;min-width:210px;border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.stg{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 2px 2px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:12px;background:var(--bg2);font-size:13px;font-weight:650}
+.srow span{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.srow svg{width:16px;height:16px;color:var(--muted)}
+.srow b{font:600 16px Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.srow b em,.srow>em{font:700 11px Manrope,sans-serif;font-style:normal;color:var(--muted);margin-left:4px}
+.srow.chk{background:none;border:1.5px dashed var(--ins);padding:6px 11px}
+.srow.chk svg,.srow.chk>em{color:var(--ins)}
+.srow.snd{background:var(--acc-50)}
+.srow.snd svg,.srow.snd b{color:var(--acc-ink)}
+.srow.snd i.mono{display:block;width:100%;font-style:normal;font-size:11px;color:var(--muted);padding-left:24px}
+@media (max-width:1100px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.flow{align-items:stretch}.stage{min-width:0;flex:none}.demo-stamp{left:auto;right:12px;bottom:12px}}
+@media (max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}}
+/* витрина (?blok=id): меню спрятано, раздел на всю ширину, список людей не тянется за высотой окошка */
+html.blok-mode .app{display:block;padding:0;min-height:0}
+html.blok-mode .work{padding:0}
+html.blok-mode .scr{padding:16px}
+html.blok-mode .plist{max-height:560px}
+html.blok-mode .ppl-l{position:static}
+
+/* ===== Пульс-табло: тёмная плашка с северным сиянием из цветов палитры, цифры со свечением разгоняются от нуля ===== */
+.tablo{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;background:var(--dark);color:var(--on-dark);padding:20px 24px 22px;border:1px solid var(--dark-line)}
+.tablo::before{content:"";position:absolute;inset:-25%;z-index:-1;background:
+  radial-gradient(32% 42% at 26% 30%,rgb(var(--acc-rgb)/.42),transparent 70%),
+  radial-gradient(30% 40% at 74% 28%,color-mix(in srgb,var(--ins) 40%,transparent),transparent 70%),
+  radial-gradient(34% 44% at 30% 76%,color-mix(in srgb,color-mix(in srgb,var(--acc) 50%,var(--ins)) 34%,transparent),transparent 72%),
+  radial-gradient(36% 44% at 76% 74%,color-mix(in srgb,var(--acc-l) 30%,transparent),transparent 72%);
+  filter:blur(26px);animation:aur 16s ease-in-out infinite alternate}
+.tablo::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 0,transparent 45%,rgb(0 0 0/.35))}
+@keyframes aur{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(2%,-3%) rotate(4deg)}100%{transform:translate(-3%,2%) rotate(-3deg)}}
+.tb-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tb-h .sp{flex:1}
+.tablo .live{color:var(--acc-l)}
+.tablo .clock{color:var(--on-dark-mute)}
+.tablo .btn{background:rgb(255 255 255/.06);border-color:var(--dark-line);color:var(--on-dark)}
+.tablo .sound[aria-pressed="true"]{border-color:var(--acc-l);color:var(--acc-l)}
+.seg.dk{background:rgb(255 255 255/.07)}
+.seg.dk button{color:var(--on-dark-mute)}
+.seg.dk button[aria-pressed="true"]{background:rgb(255 255 255/.15);color:var(--on-dark);box-shadow:none}
+.tb-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 30px;padding:30px 4px 24px;text-align:center}
+.tb-n small{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-mute)}
+.tb-n b{display:inline-block;margin:10px 0 8px;font:500 clamp(40px,5.6vw,84px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;
+  background:linear-gradient(100deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px color-mix(in srgb,var(--c) 55%,transparent))}
+.tb-n span{display:block;font-size:12.5px;color:var(--on-dark-mute)}
+.tb-n span i{font-style:normal;font-weight:800;color:var(--c)}
+.tb-n[data-c="reg"]{--c:color-mix(in srgb,var(--acc) 62%,#fff)}
+.tb-n[data-c="zak"]{--c:color-mix(in srgb,var(--ins) 58%,#fff)}
+.tb-n[data-c="opl"]{--c:color-mix(in srgb,color-mix(in srgb,var(--acc) 50%,var(--ins)) 70%,#fff)}
+.tb-n[data-c="vyr"]{--c:color-mix(in srgb,var(--acc-l) 72%,#fff)}
+.tb-n[data-c="vyr"] b{font-size:clamp(32px,4.4vw,68px)}
+.tb-n.flash b{animation:glow 1.1s ease}
+@keyframes glow{30%{filter:drop-shadow(0 0 42px var(--c)) brightness(1.3)}}
+.tb-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tb-s div{border:1px solid var(--dark-line);background:rgb(255 255 255/.045);border-radius:16px;padding:12px 16px}
+.tb-s small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-mute)}
+.tb-s b{font:500 24px Unbounded,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablo.in .tb-g,.tablo.in .tb-s{animation:blurin 1.2s cubic-bezier(.2,.8,.2,1) both}
+.tablo.in .tb-s{animation-delay:.25s}
+@keyframes blurin{from{opacity:0;filter:blur(16px);transform:scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
+/* блоки под табло */
+.pbs{display:flex;flex-direction:column;gap:11px}
+.pb span{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:5px}
+.pb span b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.vov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vov .kv span{font-size:12px}
+.vov .v1 b{color:var(--acc-ink)}.vov .v2 b{color:var(--ins)}
+.dl{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:10px;font-size:11.5px;font-weight:800;background:var(--acc-50);color:var(--acc-ink);margin-left:8px;vertical-align:3px}
+.dl.dn{background:color-mix(in srgb,var(--ins) 12%,var(--card));color:var(--ins)}
+.soc-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.soc-t>div,.sc{border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:0}
+.soc-t small,.sc small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.soc-t b{font:600 26px Unbounded,sans-serif;letter-spacing:-.02em}
+.soc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.sc p{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-weight:750;font-size:13px}
+.sc p i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.sc.tg p i{background:var(--acc-l)}.sc.yt p i{background:var(--ins)}.sc.vk p i{background:var(--dark)}
+.sc>div{margin-top:8px}
+.sc b{font:600 17px Unbounded,sans-serif;letter-spacing:-.02em}
+.trs{display:flex;flex-direction:column;gap:14px}
+.tr p{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}
+.tr p small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:1}
+.tr p b{font:600 15px Unbounded,sans-serif;color:var(--ink)}
+.tr p span{font-size:12px}
+.tr svg{width:100%;height:56px;display:block;overflow:visible}
+.tr .ln{fill:none;stroke:currentColor;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s .2s cubic-bezier(.3,.7,.2,1) forwards}
+.tr circle{fill:currentColor;stroke:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tr[data-tr="vyr"]{color:var(--acc)}.tr[data-tr="reg"]{color:var(--ins)}.tr[data-tr="urok"]{color:color-mix(in srgb,var(--acc) 50%,var(--ins))}
+.heat{display:grid;grid-template-columns:28px repeat(24,minmax(0,1fr));gap:3px;font-size:10.5px;color:var(--muted)}
+.heat .hd{font-weight:700;align-self:center}
+.heat .hh{font-weight:700}
+.heat i{aspect-ratio:1.5;border-radius:4px;background:color-mix(in srgb,var(--acc) var(--a),var(--bg2));min-height:9px}
+.spark.r30{height:120px;gap:3px}
+.r30-d{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+/* план месяца на Панели */
+.plan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.plan .lbl{margin-bottom:6px}
+.plan .big{font-size:26px}
+.plan-b small{display:block;margin-top:9px;color:var(--muted);font-size:13px}
+.plan-b small b{color:var(--ink)}
+.bar-t.lg{height:14px;border-radius:7px;position:relative;overflow:visible;margin-top:16px}
+.bar-t.lg i{border-radius:7px}
+.bar-t.lg s{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ins);border-radius:1px;text-decoration:none}
+.bar-t.lg s::after{content:"прогноз";position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:var(--ins);white-space:nowrap}
+/* заказы */
+.zp{height:5px;border-radius:3px;background:var(--bg2);margin:5px 0 2px auto;overflow:hidden;width:110px}
+.zp i{display:block;height:100%;background:var(--dark)}
+.c.hatch{border-color:color-mix(in srgb,var(--ins) 30%,var(--line))}
+.c.hatch a{color:var(--ins);font-weight:700;text-decoration:none}
+/* эфиры */
+.efs{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.efl{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;text-align:left;border:0;background:none;padding:12px;border-radius:14px;transition:background .2s}
+.efl:hover{background:var(--bg2)}
+.efl[aria-pressed="true"]{background:var(--bg2);box-shadow:inset 3px 0 0 var(--acc)}
+.efl b{font-weight:750;line-height:1.3}
+.efl small{color:var(--muted);font-size:12.5px}
+.efl-n{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink2);font-weight:650}
+.efl-n span{display:inline-flex;align-items:center;gap:4px}
+.efl-n svg{width:13px;height:13px;color:var(--acc-ink)}
+.ef-h h2{margin:0 0 4px;font:600 20px/1.25 Unbounded,sans-serif;letter-spacing:-.02em}
+.ef-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.ef-s div{background:var(--bg2);border-radius:14px;padding:10px 14px;min-width:0}
+.ef-s small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ef-s b{font:600 20px Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ef-s b small{display:inline;font:700 12px Manrope,sans-serif;letter-spacing:0;text-transform:none}
+.napl{display:flex;flex-direction:column}
+.napl>div{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.napl>div:first-child{border-top:0}
+.napl .tp{width:36px;height:36px;border-radius:11px;background:var(--bg2);display:grid;place-items:center}
+.napl b{display:block}.napl small{color:var(--muted);font-size:12.5px}
+.oc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;margin-top:12px}
+.oc-n{display:flex;gap:22px}
+.oc-n small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.oc-n b{font:600 34px/1.1 Unbounded,sans-serif;letter-spacing:-.03em}
+.oc-n span{display:block;font-size:12px}
+.rasp{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;height:130px;align-items:end}
+.rasp div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px}
+.rasp span{font-weight:800;color:var(--ink2)}
+.rasp i{width:100%;border-radius:6px 6px 3px 3px;background:var(--bg2);transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.rasp i.pr{background:var(--acc)}.rasp i.dt{background:color-mix(in srgb,var(--ins) 55%,var(--card))}
+.rasp small{color:var(--muted);font-weight:700}
+.kom{display:flex;flex-direction:column;gap:10px}
+.kom>div{display:flex;gap:10px;align-items:flex-start}
+.kom p{margin:0;font-size:13.5px;background:var(--bg2);border-radius:4px 14px 14px 14px;padding:9px 13px;min-width:0}
+/* рассылки */
+.seglist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.seglist button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;font-size:13px}
+.fl .seglist small{letter-spacing:0;text-transform:none;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.seglist button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.fl .seglist button[aria-pressed="true"] small{color:var(--on-dark-mute)}
+.rs-tx{width:100%;min-height:120px;margin-top:6px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);resize:vertical;line-height:1.5}
+.rs-tx:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgb(var(--acc-rgb)/.12)}
+.rs-go{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+/* Telegram-канал в Источниках */
+.tgk{display:flex;align-items:stretch;gap:8px}
+.tgk>div{flex:1;min-width:0;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tgk small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tgk b{display:block;font:600 22px Unbounded,sans-serif;letter-spacing:-.02em}
+.tgk span.muted{font-size:12px}
+.tgk-a{align-self:center;flex:none;font-size:12px;font-weight:800;color:var(--acc-ink);background:var(--acc-50);border-radius:10px;padding:2px 8px}
+@media (max-width:1100px){
+  .soc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .efs,.plan,.oc{grid-template-columns:minmax(0,1fr)}
+  .plan{gap:6px}
+}
+@media (max-width:560px){
+  .tablo{padding:16px 14px 16px;border-radius:20px}
+  .tb-g{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 0 18px}
+  .tb-s{gap:6px}.tb-s div{padding:9px 10px}.tb-s b{font-size:15px}.tb-s small{font-size:9px;letter-spacing:.06em}
+  .soc-t,.seglist{grid-template-columns:minmax(0,1fr)}
+  .ef-s{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heat{gap:2px;grid-template-columns:22px repeat(24,minmax(0,1fr))}
+  .heat .hh{font-size:8.5px}
+  .tgk{flex-direction:column}.tgk-a{align-self:flex-start}
+  .oc-n b{font-size:26px}
+}
+.lbl .chip{white-space:normal;height:auto;min-height:24px;padding:3px 9px;letter-spacing:0;text-transform:none;flex-shrink:1;min-width:0}
+.rasp i{flex:none;min-height:3px}
+.rasp{grid-template-rows:130px}.rasp div{height:130px}
+
+:root{--bg:#F5F8FF;--bg2:#EBEEF6;--paper:#FBFCFF;--card:#FFFFFF;--ink:#1A2030;--ink2:#343A49;--muted:#767B87;--line:#D9DCE4;--acc:#3D8BFF;--acc-l:#81B4FF;--acc-d:#3272D1;--acc-ink:#1B3F73;--acc-50:#E6F0FF;--acc-rgb:61 139 255;--spark-h:216;--ins:#E5246B;--dark:#0E1424;--dark2:#1F2433;--dark3:#0A0E19;--dark-line:#323745;--on-dark:#F5F8FF;--on-dark-mute:#A4A8B2;--on-dark-2:#D5D8E0;}
+</style>
+<script>/*sobrat-blok*/(function(){var m=/[?&#]blok=([\w-]+)/.exec(location.search+location.hash);if(!m)return;
+var id=m[1],d=document.documentElement;d.classList.add('blok-mode');
+var s=document.createElement('style');s.textContent='html.blok-mode,html.blok-mode body{overflow:hidden!important;height:auto!important;min-height:0!important;scroll-behavior:auto!important}html.blok-mode .blok-skryt{display:none!important}html.blok-mode #'+id+'{margin-top:0!important;margin-bottom:0!important}';
+document.head.appendChild(s);
+function go(){var el=document.getElementById(id);if(!el)return;
+var n=el;while(n&&n!==document.body){var p=n.parentElement;if(!p)break;
+for(var i=0;i<p.children.length;i++){var c=p.children[i];if(c!==n&&!/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(c.tagName))c.classList.add('blok-skryt')}
+if(p!==document.body){p.style.padding='0';p.style.margin='0'}n=p}
+function h(){var r=Math.ceil(el.getBoundingClientRect().height);try{parent.postMessage({blok:id,blokH:r},'*')}catch(e){}}
+h();addEventListener('load',h);setTimeout(h,600);setTimeout(h,2000);
+if(window.ResizeObserver)new ResizeObserver(h).observe(el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script>
+</head>
+<body>
+<!--
+  КАРКАС стиля «Админка платформы»: что видит ВЛАДЕЛИЦА платформы (деньги, люди, сообщения, источники, дожим, поддержка).
+  Комплект «своя платформа клуба»: стиль 7 продаёт, стиль 8 показывает кабинет участницы, этот стиль - кухню владелицы.
+
+  Как устроено:
+  - в разметке НЕТ ни одного имени, почты или телефона. Всё про людей лежит в window.ADMIN внизу страницы и рисуется
+    скриптом. Поэтому демо-режим (переключатель в шапке) подменяет данные ВЕЗДЕ: списки, карточки, переписку, заметки,
+    вопросы из чата эфира, превью сообщений и выгрузку CSV
+  - имя или телефон внутри текста сообщения пишется меткой: {f:7} имя, {p:7} имя и фамилия, {t:7} телефон,
+    {e:7} почта, {k:7} ник, {m:t1} человек из команды, {vl} владелица. Голым текстом имена в данные не писать:
+    проверка scripts/proverka_adminka.py их найдёт
+  - каждый раздел - <section id="..." class="scr">: по id витрина показывает раздел отдельно (?blok=id), ?demo=1 включает демо
+  - настоящих людей в этот файл не класть никогда: файл пересылают. Это макет. На своей платформе сервер сам отдаёт
+    уже подменённые данные, чтобы настоящих не было даже в коде страницы
+
+  Заполнить поля «впиши» в квадратных скобках ниже (название, владелица, продукты) - из .business/. Люди, суммы и источники - образец,
+  их можно оставить как есть или поменять на правдоподобные для своей ниши. Правила - knowledge/stili/platforma-adminka.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="9" rx="2"/><rect x="13" y="3.5" width="7.5" height="5.5" rx="2"/><rect x="13" y="11" width="7.5" height="9.5" rx="2"/><rect x="3.5" y="14.5" width="7.5" height="6" rx="2"/></symbol>
+  <symbol id="i-puls" viewBox="0 0 24 24"><path d="M3 12.5h4l2.2-5 4.2 10 2.4-5H21"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.5l8 4v9l-8 4-8-4v-9z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.4"/><path d="M3 19.5c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M15.5 5.3a3.3 3.3 0 0 1 0 6.4M17.8 14.2c1.9.7 3 2.4 3.2 5.3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18h6a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h6"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10.5h-8l-4.5 3.5V16h-2.5z"/><path d="M9.8 9.2a2.3 2.3 0 1 1 3 2.2c-.6.2-.8.6-.8 1.1M12 14.2h.01"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17"/><path d="M10 5.8c.6-.2 1.3-.3 2-.3 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7M6.5 7.3A16 16 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5h14M5 11h14M5 15.5h9"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10.3 9.2v5.6l4.6-2.8z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.5 4.5L3.5 11l5.5 2 2 6 3-3.6 4.5 3.1z"/><path d="M9 13l7.5-5.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5.5 4.5h13v15h-13z"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></symbol>
+  <symbol id="i-rcpt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5.5-3v9l-5.5-3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.8"/><path d="M11.8 12h8.7M17.5 12v3M20.5 12v2.2"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+<aside class="side" aria-label="Разделы админки">
+  <a class="logo" href="#panel"><b>М</b><span><strong>Мастерская</strong><small>админка</small></span></a>
+  <nav class="nav">
+    <p class="ng">Сегодня</p>
+    <a href="#panel" data-n="panel"><svg><use href="#i-panel"/></svg><span>Панель</span></a>
+    <a href="#puls" data-n="puls"><svg><use href="#i-puls"/></svg><span>Пульс</span><i class="live-dot"></i></a>
+    <p class="ng">Продажи</p>
+    <a href="#produkty" data-n="produkty"><svg><use href="#i-box"/></svg><span>Продукты и потоки</span></a>
+    <a href="#zakazy" data-n="zakazy"><svg><use href="#i-rcpt"/></svg><span>Заказы</span></a>
+    <a href="#dozhim" data-n="dozhim"><svg><use href="#i-loop"/></svg><span>Дожим</span><em data-cnt="dozhim"></em></a>
+    <p class="ng">Люди</p>
+    <a href="#lyudi" data-n="lyudi"><svg><use href="#i-users"/></svg><span>Люди</span></a>
+    <a href="#podderzhka" data-n="podderzhka"><svg><use href="#i-help"/></svg><span>Поддержка</span><em data-cnt="podderzhka"></em></a>
+    <p class="ng">Связь и рост</p>
+    <a href="#efiry" data-n="efiry"><svg><use href="#i-cam"/></svg><span>Эфиры</span></a>
+    <a href="#soobshcheniya" data-n="soobshcheniya"><svg><use href="#i-send"/></svg><span>Сообщения</span></a>
+    <a href="#istochniki" data-n="istochniki"><svg><use href="#i-route"/></svg><span>Источники</span></a>
+  </nav>
+  <div class="side-f">
+    <div class="owner" data-owner></div>
+    <a class="to-site" href="#panel"><svg><use href="#i-site"/></svg>На сайт</a>
+  </div>
+</aside>
+
+<div class="work">
+  <header class="bar">
+    <label class="find"><svg><use href="#i-search"/></svg><input type="search" placeholder="Человек, почта, заказ" aria-label="Поиск по людям" data-find></label>
+    <span class="bar-sp"></span>
+    <button type="button" class="demo-sw" aria-pressed="false" data-demo-sw title="Демо-режим: клавиша D">
+      <svg class="ic-on"><use href="#i-eyeoff"/></svg><svg class="ic-off"><use href="#i-eye"/></svg>
+      <span>Демо</span><i class="sw"><i></i></i>
+    </button>
+  </header>
+  <div class="demo-strip" role="status"><b>ДЕМО</b> Имена, почты, телефоны, ники и аватарки заменены везде, включая переписку, заметки и выгрузку. Можно показывать на эфире и в записи</div>
+
+  <main class="screens">
+
+<!-- ===== ПАНЕЛЬ: деньги сегодня / вчера / месяц / всё время, под каждой - сколько создали и не оплатили (штриховка),
+  приоритеты на сегодня, состав дохода, регистрации, активные потоки с местами, последние оплаты ===== -->
+<section id="panel" class="scr" data-title="Панель"></section>
+
+<!-- ===== ПУЛЬС: тёмное табло, цифры разгоняются от нуля и светятся, период, лента событий, звук на оплату, автоматизации,
+  продукты, вовлечённость, соцсети за сутки, тренды, активность по часам, рост регистраций за 30 дней ===== -->
+<section id="puls" class="scr" data-title="Пульс"></section>
+
+<!-- ===== ПРОДУКТЫ И ПОТОКИ: продукт, у него потоки с ценой, статусом, местами, регистрациями, оплатами, выручкой;
+  «Клонировать последний», «Закрыть набор» ===== -->
+<section id="produkty" class="scr" data-title="Продукты и потоки"></section>
+
+<!-- ===== ЗАКАЗЫ: все заказы с фильтрами (оплачено, ждут, частями, возврат, отменён), ссылка на оплату, возврат, выгрузка ===== -->
+<section id="zakazy" class="scr" data-title="Заказы"></section>
+
+<!-- ===== ЭФИРЫ: расписание, напоминания за день / 30 / 5 минут по каналам, оценки после эфира 1-10 и NPS, запись ===== -->
+<section id="efiry" class="scr" data-title="Эфиры"></section>
+
+<!-- ===== ЛЮДИ: список с фильтрами и выгрузкой, карточка: откуда пришла, хронология, доступы, заказы, заметки ===== -->
+<section id="lyudi" class="scr" data-title="Люди"></section>
+
+<!-- ===== СООБЩЕНИЯ: шаблоны с переменными и живым превью по каналам, цепочка с задержками ===== -->
+<section id="soobshcheniya" class="scr" data-title="Сообщения"></section>
+
+<!-- ===== ИСТОЧНИКИ: ссылка → заявки → регистрации → оплаты → выручка, сортировка, «₽ с перехода» ===== -->
+<section id="istochniki" class="scr" data-title="Источники"></section>
+
+<!-- ===== ДОЖИМ: схема «30 минут → 1 день → за день до старта» с проверкой оплаты, кто сейчас на каком шаге ===== -->
+<section id="dozhim" class="scr" data-title="Дожим"></section>
+
+<!-- ===== ПОДДЕРЖКА: диалоги, переписка, черновик ответа от ИИ («Отправить», «Поправить», «Не подходит»), профиль рядом ===== -->
+<section id="podderzhka" class="scr" data-title="Поддержка"></section>
+
+  </main>
+</div>
+</div>
+
+<div class="demo-stamp" aria-hidden="true"><b>ДЕМО</b><small>личные данные скрыты</small></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== ДАННЫЕ. Всё, что ниже, - образец. Ключи:
+  vladelica - имя владелицы (в демо «Ведущая»), komanda - кто ещё работает в админке
+  produkty: id, nazv, tip, cena, adres, potoki: [название, старт, статус (nabor / idet / zakryt / chernovik), мест, рег, оплат]
+  lyudi: id, nom (номер для «Участница 027»), imya, pochta, tel, tg, src (id источника), st (paid / wait / none), pokupki: [продукт, поток, сумма, дата, как (oplata / podarok / vruchnuyu)], metki, zametki
+  istochniki: id, nazv, tip, ssylka, pereh, zayav, reg, opl, vyr (за месяц)
+  shablony, cepochka, dozhim, dialogi, efir_voprosy, vovlech, socseti, trendy, zakazy_dop, efiry, rassylki, segmenty, tg_kanal - по образцу ниже -->
+<script>
+window.ADMIN = {
+  platforma: 'Мастерская',
+  sayt: 'masterskaya-primer.ru',
+  segodnya: 'Пятница, 11 декабря',
+  vladelica: 'Вера Орлова',
+  komanda: [
+    {id: 't1', imya: 'Оля Смирнова', rol: 'помощница'},
+    {id: 't2', imya: 'Дина Белова', rol: 'куратор потока'}
+  ],
+  dengi: {
+    segodnya: {sum: 18900, opl: 9, rost: 42, zhdut: 9800, zhdut_n: 4},
+    vchera:   {sum: 13300, opl: 7, rost: -8, zhdut: 14700, zhdut_n: 5},
+    mesyac:   {sum: 486200, opl: 214, rost: 17, zhdut: 61300, zhdut_n: 23},
+    vsyo:     {sum: 3912400, opl: 2106, zhdut: 402900, zhdut_n: 318},
+    nedelya:  {sum: 112400, opl: 51, zhdut: 23400, zhdut_n: 9},
+    plan_mes: 1500000
+  },
+  reg: {segodnya: 31, vchera: 44, nedelya: 287, mesyac: 612, vsyo: 9874, dni: [18, 22, 19, 35, 41, 28, 24, 30, 52, 47, 39, 33, 44, 31],
+        dni30: [14, 17, 12, 21, 26, 19, 15, 18, 22, 31, 64, 38, 24, 20, 16, 18, 22, 19, 35, 41, 28, 24, 30, 52, 47, 39, 33, 44, 31, 29]},
+  produkty: [
+    {id: 'p1', nazv: 'Клуб «Мастерская»', tip: 'Клуб по подписке', cena: 1490, adres: 'klub', vidim: 'виден всем',
+     sostav_mes: 44, sostav_seg: 31,
+     potoki: [['Декабрь 2026', '1 дек, весь месяц', 'idet', 0, 236, 212], ['Январь 2027', '1 янв', 'nabor', 0, 58, 41]]},
+    {id: 'p2', nazv: 'Тренинг «Небо и облака»', tip: 'Поток', cena: 4900, adres: 'nebo', vidim: 'виден всем',
+     sostav_mes: 38, sostav_seg: 52,
+     potoki: [['Поток #4', '15 янв, 19:00', 'nabor', 60, 118, 41], ['Поток #3', '13 ноя, 19:00', 'zakryt', 60, 164, 58], ['Поток #2', '9 окт, 19:00', 'zakryt', 50, 131, 50], ['Поток #1', '11 сен, 19:00', 'zakryt', 40, 97, 36]]},
+    {id: 'p3', nazv: 'Мини-курс «Цветы за вечер»', tip: 'Мини-курс', cena: 490, adres: 'cvety', vidim: 'по ссылке',
+     sostav_mes: 6, sostav_seg: 8,
+     potoki: [['Без потока', 'открыт всегда', 'idet', 0, 402, 188]]},
+    {id: 'p4', nazv: 'Интенсив «Портрет»', tip: 'Интенсив', cena: 2900, adres: 'portret', vidim: 'виден всем',
+     sostav_mes: 12, sostav_seg: 9,
+     potoki: [['Интенсив #2', '14 дек, 12:00', 'nabor', 40, 71, 23], ['Интенсив #1', '2 ноя, 12:00', 'zakryt', 30, 66, 30]]}
+  ],
+  istochniki: [
+    {id: 's1', nazv: 'Ссылка в шапке Instagram', tip: 'шапка', ssylka: 't.me/+Q7shapka', pereh: 3410, zayav: 1120, reg: 488, opl: 61, vyr: 148300},
+    {id: 's2', nazv: 'Закреп в Telegram-канале', tip: 'закреп', ssylka: 't.me/+K2zakrep', pereh: 1960, zayav: 812, reg: 402, opl: 57, vyr: 131900},
+    {id: 's3', nazv: 'Видео «Как не растечётся небо»', tip: 'видео', ssylka: '?utm_source=video&utm_content=nebo', pereh: 2870, zayav: 640, reg: 251, opl: 24, vyr: 58700},
+    {id: 's4', nazv: 'Эфир 4 декабря', tip: 'эфир', ssylka: '?utm_source=efir&utm_campaign=4dec', pereh: 690, zayav: 420, reg: 318, opl: 41, vyr: 98400},
+    {id: 's5', nazv: 'Статья на Дзене', tip: 'статья', ssylka: '?utm_source=dzen&utm_content=nebo', pereh: 1240, zayav: 310, reg: 122, opl: 14, vyr: 39200},
+    {id: 's6', nazv: 'Рассылка по базе', tip: 'рассылка', ssylka: '?utm_source=bot&utm_medium=rassylka', pereh: 1105, zayav: 380, reg: 160, opl: 17, vyr: 9700}
+  ],
+  lyudi: [
+    {id: 1, nom: 14, imya: 'Марина Ковалёва', pochta: 'marina.kov@example.com', tel: '+7 912 448-20-17', tg: '@marina_kov', src: 's2', st: 'paid',
+     pokupki: [['p2', 'Поток #4', 4900, '9 дек', 'oplata'], ['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata'], ['p3', '', 490, '18 ноя', 'oplata']],
+     metki: ['прогрев пройден', 'из слова'], zametki: [['t1', '10 дек', 'Просила счёт на ИП, выставила. {f:1} оплатила в тот же день']]},
+    {id: 2, nom: 27, imya: 'Анастасия Глебова', pochta: 'nastya.gleb@example.com', tel: '+7 903 117-56-02', tg: '@gleb_nastya', src: 's1', st: 'wait',
+     pokupki: [['p2', 'Поток #4', 4900, '11 дек', 'zhdet']], metki: ['дожим: шаг 2'], zametki: []},
+    {id: 3, nom: 31, imya: 'Елена Сорокина', pochta: 'lena.sorokina@example.com', tel: '+7 921 650-33-48', tg: '@sorokina_el', src: 's4', st: 'paid',
+     pokupki: [['p4', 'Интенсив #2', 2900, '6 дек', 'oplata'], ['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata']], metki: ['с эфира'], zametki: [['t2', '7 дек', 'Спрашивала про запись интенсива, ответила в поддержке']]},
+    {id: 4, nom: 42, imya: 'Ксения Дорофеева', pochta: 'ks.dorofeeva@example.com', tel: '+7 985 240-71-90', tg: '@ksu_dor', src: 's3', st: 'none', pokupki: [], metki: ['рег без заказа'], zametki: []},
+    {id: 5, nom: 48, imya: 'Ольга Панина', pochta: 'olga.panina@example.com', tel: '+7 916 302-88-14', tg: '@panina_o', src: 's2', st: 'paid',
+     pokupki: [['p2', 'Поток #3', 4900, '2 ноя', 'oplata'], ['p2', 'Поток #4', 0, '9 дек', 'podarok']], metki: ['выпускница #3'], zametki: [['vl', '9 дек', 'Дала доступ к #4 в подарок за лучший разбор потока']]},
+    {id: 6, nom: 53, imya: 'Виктория Лапина', pochta: 'vika.lapina@example.com', tel: '+7 977 518-04-66', tg: '@lapina_v', src: 's1', st: 'wait',
+     pokupki: [['p4', 'Интенсив #2', 2900, '10 дек', 'zhdet']], metki: ['дожим: шаг 3'], zametki: []},
+    {id: 7, nom: 61, imya: 'Юлия Мартынова', pochta: 'yulia.mart@example.com', tel: '+7 926 705-19-23', tg: '@yulia_mrt', src: 's5', st: 'paid',
+     pokupki: [['p3', '', 490, '28 ноя', 'oplata'], ['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata']], metki: ['из статьи'], zametki: []},
+    {id: 8, nom: 66, imya: 'Дарья Кузнецова', pochta: 'dasha.kuz@example.com', tel: '+7 915 821-45-07', tg: '@dasha_kz', src: 's4', st: 'paid',
+     pokupki: [['p2', 'Поток #4', 4900, '5 дек', 'oplata']], metki: ['с эфира'], zametki: []},
+    {id: 9, nom: 72, imya: 'Алина Фёдорова', pochta: 'alina.fed@example.com', tel: '+7 999 134-62-55', tg: '@fedorova_a', src: 's2', st: 'wait',
+     pokupki: [['p1', 'Январь 2027', 1490, '11 дек', 'zhdet']], metki: ['дожим: шаг 1'], zametki: []},
+    {id: 10, nom: 77, imya: 'Татьяна Белых', pochta: 'tanya.belyh@example.com', tel: '+7 905 460-27-38', tg: '@belyh_t', src: 's6', st: 'paid',
+     pokupki: [['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata'], ['p1', 'Ноябрь 2026', 1490, '1 ноя', 'oplata']], metki: ['продлевает'], zametki: []},
+    {id: 11, nom: 83, imya: 'Екатерина Носова', pochta: 'katya.nosova@example.com', tel: '+7 917 288-91-40', tg: '@nosova_k', src: 's3', st: 'none', pokupki: [], metki: ['рег без заказа'], zametki: []},
+    {id: 12, nom: 88, imya: 'Наталья Котова', pochta: 'nata.kotova@example.com', tel: '+7 929 377-15-62', tg: '@kotova_n', src: 's1', st: 'paid',
+     pokupki: [['p4', 'Интенсив #2', 2900, '8 дек', 'oplata']], metki: [], zametki: []},
+    {id: 13, nom: 94, imya: 'Полина Аксёнова', pochta: 'polina.aks@example.com', tel: '+7 901 643-08-29', tg: '@aksenova_p', src: 's2', st: 'wait',
+     pokupki: [['p2', 'Поток #4', 4900, '9 дек', 'zhdet']], metki: ['дожим: шаг 3', 'спросила про рассрочку'], zametki: [['t1', '10 дек', 'Хочет оплатить частями, предложила две части по 2 450 ₽']]},
+    {id: 14, nom: 102, imya: 'Анна Захарова', pochta: 'anna.zah@example.com', tel: '+7 968 902-41-76', tg: '@zaharova_i', src: 's5', st: 'none', pokupki: [], metki: [], zametki: []},
+    {id: 15, nom: 109, imya: 'Светлана Гусева', pochta: 'sveta.guseva@example.com', tel: '+7 913 556-30-84', tg: '@guseva_sv', src: 's4', st: 'paid',
+     pokupki: [['p2', 'Поток #4', 4900, '4 дек', 'oplata'], ['p4', 'Интенсив #1', 2900, '28 окт', 'oplata']], metki: ['с эфира', 'купила дважды'], zametki: []},
+    {id: 16, nom: 115, imya: 'Вера Морозова', pochta: 'vera.moroz@example.com', tel: '+7 951 237-66-19', tg: '@morozova_v', src: 's1', st: 'paid',
+     pokupki: [['p3', '', 490, '10 дек', 'oplata']], metki: ['мини-курс'], zametki: []}
+  ],
+  shablony: [
+    {id: 'napom_30', papka: 'Поток', nazv: 'Напоминание за 30 минут', kod: 'potok_efir_30min', kanaly: ['TG', 'MAX'], otpr: 412, vkl: 1,
+     tekst: {TG: '{{имя}}, через 30 минут начинаем.\n\n{{поток}}, {{дата_старта}}.\nЗаходи по ссылке: {{ссылка_эфира}}\n\nВопрос можно написать заранее, разберу в начале', MAX: '{{имя}}, через 30 минут эфир {{поток}}.\nСсылка: {{ссылка_эфира}}', Email: 'Тема: Через 30 минут начинаем\n\n{{имя}}, привет!\nЭфир {{поток}} стартует {{дата_старта}}.\nСсылка на эфир: {{ссылка_эфира}}'}},
+    {id: 'oplata_ok', papka: 'Системные', nazv: 'Оплата прошла', kod: 'sys_oplata_ok', kanaly: ['TG', 'Email'], otpr: 2106, vkl: 1,
+     tekst: {TG: '{{имя}}, оплата прошла, спасибо!\n\nДоступ к {{поток}} уже открыт: {{кабинет}}\nСтарт {{дата_старта}}, напомню за день и за 30 минут', MAX: '{{имя}}, оплата прошла. Кабинет: {{кабинет}}', Email: 'Тема: Доступ открыт\n\n{{имя}}, оплата {{цена}} прошла.\nВход в кабинет: {{кабинет}}\nСтарт {{дата_старта}}'}},
+    {id: 'dozhim_1', papka: 'Поток', nazv: 'Дожим: через 30 минут', kod: 'dozhim_30min', kanaly: ['TG', 'Email'], otpr: 318, vkl: 1,
+     tekst: {TG: '{{имя}}, вижу, заказ на {{поток}} создан, а оплата не прошла.\n\nЕсли что-то сломалось на оплате - напиши, помогу.\nСсылка всё ещё работает: {{ссылка_оплаты}}', MAX: '{{имя}}, заказ на {{поток}} ждёт оплаты: {{ссылка_оплаты}}', Email: 'Тема: Заказ ждёт оплаты\n\n{{имя}}, место на {{поток}} за тобой ещё сутки.\nОплатить: {{ссылка_оплаты}}'}},
+    {id: 'dozhim_2', papka: 'Поток', nazv: 'Дожим: через 1 день', kod: 'dozhim_1d', kanaly: ['TG'], otpr: 241, vkl: 1,
+     tekst: {TG: '{{имя}}, принесла короткий разбор участницы прошлого потока: что она сделала за первую неделю.\n\nМесто на {{поток}} ещё держу: {{ссылка_оплаты}}', MAX: '', Email: ''}},
+    {id: 'klub_prodlenie', papka: 'Клуб', nazv: 'Продление через 3 дня', kod: 'klub_prodlenie_3d', kanaly: ['TG', 'Email'], otpr: 688, vkl: 1,
+     tekst: {TG: '{{имя}}, через 3 дня продление клуба. Цена {{цена}} остаётся твоей, пока не прерываешь подписку', MAX: '', Email: 'Тема: Через 3 дня продление\n\n{{имя}}, твоя цена {{цена}} сохраняется'}},
+    {id: 'rassylka_efir', papka: 'Рассылки', nazv: 'Приглашение на открытый эфир', kod: 'rass_efir_dec', kanaly: ['TG', 'MAX', 'Email'], otpr: 1874, vkl: 0,
+     tekst: {TG: '{{имя}}, в четверг открытый эфир: разберу три работы из чата вживую.\nЗапись будет 24 часа', MAX: '{{имя}}, в четверг открытый эфир', Email: 'Тема: Открытый эфир в четверг'}}
+  ],
+  cepochka: {
+    nazv: 'После подписки на канал', kanal: 'Telegram', trigger: 'подписка на канал', proshli: 1284, kupili: 9,
+    shagi: [
+      {zad: 'сразу', tip: 'tekst', tekst: 'Привет! Обещанный гайд «30 идей для сюжетов» - по кнопке. Внутри ещё пример готовой работы', knopka: 'Забрать гайд', ssylka: '?utm_source=telegram&utm_medium=chain&utm_content=gid', dost: 1284, nazh: 902},
+      {zad: '30 мин', tip: 'krug', tekst: 'Кружок 40 секунд: кто я, что тут будет и почему не надо всё читать подряд', knopka: '', ssylka: '', dost: 1270, nazh: 0},
+      {zad: '1 день', tip: 'tekst', tekst: 'История участницы: первое небо за вечер и 212 лайков. Как она выбрала тему', knopka: 'Записаться на тренинг', ssylka: '?utm_source=telegram&utm_medium=chain&utm_content=keis', dost: 1236, nazh: 188},
+      {zad: '3 дня', tip: 'golos', tekst: 'Голосовое 1:20: самая частая ошибка в первом слайде и как её поймать за минуту', knopka: '', ssylka: '', dost: 1201, nazh: 0},
+      {zad: '7 дней', tip: 'tekst', tekst: 'Приглашение в клуб: что внутри, цена месяца и что сделаешь в первый вечер', knopka: 'Вступить в клуб', ssylka: '?utm_source=telegram&utm_medium=chain&utm_content=klub', dost: 1172, nazh: 141}
+    ]
+  },
+  dozhim: {
+    seychas: 23, summa: 61300, vernuli: 18, vernuli_proc: 11, vernuli_sum: 47400,
+    shagi: [
+      {t: 'zakaz', nazv: 'Заказ создан, оплаты нет', n: 23},
+      {t: 'zhdat', nazv: 'Ждать 30 минут', n: 6},
+      {t: 'proverka', nazv: 'Оплатила?', n: 0},
+      {t: 'msg', nazv: 'Сообщение «через 30 минут»', shablon: 'dozhim_1', n: 0, vernul: 9},
+      {t: 'zhdat', nazv: 'Ждать 1 день', n: 11},
+      {t: 'proverka', nazv: 'Оплатила?', n: 0},
+      {t: 'msg', nazv: 'Сообщение «через 1 день»', shablon: 'dozhim_2', n: 0, vernul: 6},
+      {t: 'zhdat', nazv: 'Ждать до дня перед стартом', n: 6},
+      {t: 'proverka', nazv: 'Оплатила?', n: 0},
+      {t: 'msg', nazv: 'Сообщение «завтра старт»', n: 0, vernul: 3}
+    ],
+    scenarii: [
+      ['Дожим неоплаченных: 30 минут → 1 день → день до старта', 'заказ без оплаты', 10, 1],
+      ['Прогрев до старта потока', 'оплата', 4, 0],
+      ['Апсейл в клуб после потока', 'поток закончился', 6, 0],
+      ['Возврат ушедших из клуба', 'подписка не продлена', 3, 0]
+    ]
+  },
+  dialogi: [
+    {id: 'd1', kto: 2, st: 'open', novyh: 2, vremya: '12:40', iz: 'поддержка',
+     soobshch: [['ona', '12:31', 'Здравствуйте! Заказ на поток создала, а оплата картой не проходит, пишет «отказ банка». Что делать?'], ['ona', '12:40', 'Могу перевести по номеру {t:2}, если так можно']],
+     chernovik: '{f:2}, здравствуйте! «Отказ банка» чаще всего бывает из-за лимита на покупки в интернете. Попробуйте, пожалуйста, оплату через СБП по той же ссылке, это 1 минута. Место на потоке за вами держим до завтра. Если не получится, пришлю ссылку на оплату частями'},
+    {id: 'd2', kto: 3, st: 'open', novyh: 1, vremya: '11:05', iz: 'поддержка',
+     soobshch: [['ona', '10:58', 'А запись интенсива будет? Я в субботу на работе'], ['my', '11:02', '{f:3}, запись будет в кабинете в тот же вечер'], ['ona', '11:05', 'Спасибо! А сколько она хранится?']],
+     chernovik: 'Запись интенсива остаётся в кабинете на год с даты эфира. Презентацию и расшифровку тоже можно скачать'},
+    {id: 'd3', kto: 13, st: 'open', novyh: 1, vremya: 'вчера', iz: 'поддержка',
+     soobshch: [['ona', '18:22', 'Можно оплатить тренинг частями? Сейчас не могу всю сумму']],
+     chernovik: '{f:13}, да, можно двумя частями по 2 450 ₽: первая сейчас, вторая через 14 дней. Пришлю ссылку на первую часть, доступ откроется сразу после неё'},
+    {id: 'd4', kto: 7, st: 'done', novyh: 0, vremya: 'вчера', iz: 'поддержка',
+     soobshch: [['ona', '15:10', 'Не вижу клуб в кабинете, хотя оплатила'], ['my', '15:14', '{f:7}, нашла: оплата пришла на почту {e:7}, а вход был с другой. Объединила, проверьте, пожалуйста'], ['ona', '15:20', 'Всё появилось, спасибо!']], chernovik: ''},
+    {id: 'd5', kto: 8, st: 'done', novyh: 0, vremya: '9 дек', iz: 'поддержка',
+     soobshch: [['ona', '19:41', 'Ссылка на эфир не открывается'], ['my', '19:42', 'Обновите страницу кабинета, эфир откроется за 10 минут до начала']], chernovik: ''},
+    {id: 'd6', kto: 16, st: 'open', novyh: 1, vremya: '9:12', iz: 'поддержка',
+     soobshch: [['ona', '9:12', 'Купила мини-курс, где найти шаблоны подписей? Мой ник в телеграме {k:16}, напишите туда, если удобнее']],
+     chernovik: 'Шаблоны лежат во втором уроке мини-курса, кнопка «Скачать» под видео. Если не видно кнопку, пришлите скрин, разберёмся'}
+  ],
+  efir_voprosy: [
+    [4, '19:12', 'А если мало времени, можно рисовать по 20 минут в день?', 'Ответила в эфире, 21:40'],
+    [11, '19:25', 'Можно ли рисовать без наброска карандашом?', 'Ответ в базе знаний'],
+    [15, '19:31', '{f:15} тут! Покажете ещё раз, где брать темы?', 'Ответила в эфире, 34:10'],
+    [9, '19:48', 'Какая бумага подойдёт для первой работы?', 'Ждёт ответа']
+  ],
+  /* Пульс: вовлечённость сегодня, соцсети за сутки [название, ключ, подписчики сегодня, вчера, просмотры сегодня, вчера], тренды за 14 дней */
+  vovlech: {sobytiy: 1840, urokov: 31, zadaniy: 20, voprosov: 4},
+  socseti: [
+    ['Instagram', 'ig', 23, 12, 32732, 16400],
+    ['Telegram-канал', 'tg', 41, 29, 6120, 5480],
+    ['YouTube', 'yt', 9, 14, 3210, 4150],
+    ['ВКонтакте', 'vk', 6, 6, 1840, 2210]
+  ],
+  trendy: {vyr: [9800, 12400, 8900, 15600, 21300, 14200, 11800, 16900, 34200, 27800, 19400, 15200, 13300, 18900],
+           urokov: [12, 18, 15, 22, 29, 41, 26, 19, 24, 33, 38, 27, 25, 31]},
+  /* заказы сверх покупок из карточек людей: [человек, продукт, поток, сумма, дата, статус (rassrochka / vozvrat / otmena), уже получено] */
+  zakazy_dop: [
+    [10, 'p2', 'Поток #4', 4900, '10 дек', 'rassrochka', 2450],
+    [5, 'p4', 'Интенсив #2', 2900, '9 дек', 'rassrochka', 1450],
+    [12, 'p3', '', 490, '7 дек', 'vozvrat', 0],
+    [4, 'p2', 'Поток #4', 4900, '8 дек', 'otmena', 0],
+    [11, 'p4', 'Интенсив #2', 2900, '6 дек', 'otmena', 0]
+  ],
+  /* эфиры: напоминания [когда, каналы, доставлено, включено], оценки: raspr = сколько поставили 1, 2 … 10; komm = [человек, оценка, текст] */
+  efiry: [
+    {id: 'e1', nazv: 'Открытый эфир: 3 работы из чата', prod: '', kogda: '18 дек, 19:00', st: 'skoro', zapis: 214, prishli: 0,
+     napom: [['За 1 день', 'TG · Email', 0, 1], ['За 30 минут', 'TG · MAX', 0, 1], ['За 5 минут', 'TG', 0, 1], ['Начали, заходи', 'TG · MAX', 0, 0]]},
+    {id: 'e2', nazv: 'Интенсив #2, день 1', prod: 'p4', kogda: '14 дек, 12:00', st: 'skoro', zapis: 71, prishli: 0,
+     napom: [['За 1 день', 'TG · Email', 0, 1], ['За 30 минут', 'TG · MAX', 0, 1], ['За 5 минут', 'TG', 0, 1], ['Начали, заходи', 'TG · MAX', 0, 1]]},
+    {id: 'e3', nazv: 'Эфир 4 декабря: разбор работ', prod: '', kogda: '4 дек, 19:00', st: 'proshel', zapis: 412, prishli: 318, dlit: '1:46', zapis_ok: 1, rassh: 1, prez: 1,
+     napom: [['За 1 день', 'TG · Email', 409, 1], ['За 30 минут', 'TG · MAX', 401, 1], ['За 5 минут', 'TG', 398, 1], ['Начали, заходи', 'TG · MAX', 0, 0]],
+     ocenki: {raspr: [0, 0, 1, 1, 2, 4, 9, 21, 38, 52], komm: [[3, 10, '{vl} разобрала мою работу вживую, сразу видно, где теряю цвет'], [8, 9, 'Очень плотно, без записи не успела бы'], [15, 10, 'Лучший эфир, иду на поток'], [9, 6, 'В начале пропадал звук минут на пять']]}},
+    {id: 'e4', nazv: 'Поток #3, финальный эфир', prod: 'p2', kogda: '27 ноя, 19:00', st: 'proshel', zapis: 58, prishli: 49, dlit: '2:05', zapis_ok: 1, rassh: 1, prez: 0,
+     napom: [['За 1 день', 'TG · Email', 58, 1], ['За 30 минут', 'TG · MAX', 57, 1], ['За 5 минут', 'TG', 57, 1], ['Начали, заходи', 'TG · MAX', 55, 1]],
+     ocenki: {raspr: [0, 0, 0, 0, 1, 1, 3, 7, 12, 19], komm: [[5, 10, 'За месяц сделала больше, чем за полгода сама'], [1, 9, 'Спасибо {m:t2} за разборы в чате']]}}
+  ],
+  /* рассылки по базе: [название, каналы, когда, получили, прочитали, нажали, купили]; сегменты: [ключ, кому, сколько человек] */
+  rassylki: [
+    ['Приглашение на эфир 4 декабря', 'TG · Email', '2 дек, 11:00', 1874, 1320, 412, 41],
+    ['Клуб: что будет в декабре', 'TG · MAX', '28 ноя, 18:00', 236, 221, 96, 12],
+    ['Старт продаж потока #4', 'TG', '20 ноя, 12:00', 1650, 1210, 318, 58]
+  ],
+  segmenty: [['vse', 'Все в базе', 9874], ['kupili', 'Купили хоть раз', 2106], ['bez', 'Зарегистрировались, не купили', 7768], ['klub', 'В клубе сейчас', 212], ['ushli', 'Ушли из клуба', 64], ['efir', 'Были на эфире 4 декабря', 318]],
+  /* закрытый Telegram-канал с заявками: подали заявку → приняты → привязали аккаунт на сайте → купили (за месяц) */
+  tg_kanal: {zayavki: 2140, prinyaty: 2088, privyazali: 1284, kupili: 118, vyr: 214600}
+};
+</script>
+<script>
+/* Стиль «Админка платформы» · экраны, демо-режим, табло Пульса с разгоном цифр.
+   Всё про людей рисуется отсюда из window.ADMIN, поэтому демо-режим подменяет данные везде одной функцией.
+   Демо помнится в браузере (после перезагрузки настоящие данные не мелькают), ?demo=1 включает, ?demo=0 выключает */
+(function(){
+'use strict';
+var A=window.ADMIN;if(!A)return;
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var root=document.documentElement,Q=location.search+location.hash,KEY='adminka-demo',DEMO=false;
+try{DEMO=localStorage.getItem(KEY)==='1'}catch(e){}
+if(/[?&#]demo=1/.test(Q))DEMO=true;
+if(/[?&#]demo=0/.test(Q))DEMO=false;
+var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- мелочи ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function f(n){return Math.round(n).toLocaleString('ru-RU')}
+function rub(n){return f(n)+' ₽'}
+function money(n){return n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' млн ₽':rub(n)}
+function sl(n,a,b,c){n=Math.abs(n)%100;var k=n%10;if(n>10&&n<20)return c;if(k>1&&k<5)return b;if(k===1)return a;return c}
+function pct(a,b){return b?Math.round(a/b*1000)/10:0}
+function pc(x){return String(x).replace('.',',')+'%'}
+var MES=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function pd(s){var m=/(\d+)\s+(\S{3})/.exec(s||'');return m?new Date(2026,MES.indexOf(m[2]),+m[1]):new Date(2026,11,11)}
+function fd(d){return d.getDate()+' '+MES[d.getMonth()]}
+function minus(s,n){var d=pd(s);d.setDate(d.getDate()-n);return fd(d)}
+function hhmm(d){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function ic(id){return '<svg><use href="#i-'+id+'"/></svg>'}
+var toastEl=$('.toast'),tt;
+function say(t){if(!toastEl)return;toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2600)}
+function copy(t,ok){function fine(){say(ok||'Скопировано')}
+  function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');fine()}catch(e){say('Выдели и скопируй вручную')}a.remove()}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(fine,old);else old()}
+
+/* ---------- люди и демо-подмена: одно место на весь экран ---------- */
+var PB={},PR={},SR={},TM={};
+A.lyudi.forEach(function(p){PB[p.id]=p;p.dost=p.dost||{}});
+A.produkty.forEach(function(p){PR[p.id]=p});
+A.istochniki.forEach(function(s){SR[s.id]=s});
+A.komanda.forEach(function(t,i){t.i=i+1;TM[t.id]=t});
+function pad(n){return ('00'+n).slice(-3)}
+var NM={
+  imya:function(p){return DEMO?'Участница '+pad(p.nom):p.imya},
+  first:function(p){return DEMO?'Участница '+pad(p.nom):p.imya.split(' ')[0]},
+  short:function(p){if(DEMO)return 'Участница '+pad(p.nom);var s=p.imya.split(' ');return s[0]+(s[1]?' '+s[1][0]+'.':'')},
+  pochta:function(p){return DEMO?'почта скрыта':p.pochta},
+  tel:function(p){return DEMO?'+7 ··· ···-··-··':p.tel},
+  tg:function(p){return DEMO?'@скрыто':p.tg}
+};
+function team(id){if(id==='vl')return DEMO?'Ведущая':A.vladelica;var t=TM[id];return t?(DEMO?'Команда '+t.i:t.imya):''}
+function pii(t){return '<span class="pii">'+esc(t)+'</span>'}
+function tok(k,id){if(!k)return team('vl');if(k==='m')return team(id);var p=PB[id];if(!p)return '';
+  return k==='f'?NM.first(p):k==='p'?NM.imya(p):k==='t'?NM.tel(p):k==='e'?NM.pochta(p):NM.tg(p)}
+var TOK=/\{(f|p|t|e|k|m):(\w+)\}|\{vl\}/g;
+function T(s){return esc(s).replace(TOK,function(m,k,id){return pii(tok(k,id))})}
+function Tp(s){return String(s||'').replace(TOK,function(m,k,id){return tok(k,id)})}
+var AC=['var(--acc-d)','var(--ins)','var(--dark)','color-mix(in srgb,var(--acc) 55%,var(--dark))','color-mix(in srgb,var(--ins) 60%,var(--dark))'];
+function ava(p,cls){cls=cls||'';if(DEMO)return '<span class="ava pii '+cls+'" aria-hidden="true">#'+p.nom+'</span>';
+  var s=p.imya.split(' ');return '<span class="ava '+cls+'" style="background:'+AC[p.id%AC.length]+'" aria-hidden="true">'+esc(s[0][0]+(s[1]?s[1][0]:''))+'</span>'}
+function ltv(p){return p.pokupki.reduce(function(a,x){return a+(x[4]==='oplata'?x[2]:0)},0)}
+function pnazv(id){return PR[id]?PR[id].nazv:''}
+
+/* ---------- экраны ---------- */
+var S={};$$('.scr').forEach(function(s){S[s.id]=s});
+var cur=null,R={};
+function head(t,sub,act){return '<div class="sh"><div><h1>'+t+'<span class="demo-tag">ДЕМО</span></h1>'+(sub?'<p>'+sub+'</p>':'')+'</div><span class="sp"></span>'+(act||'')+'</div>'}
+function grow(el){requestAnimationFrame(function(){requestAnimationFrame(function(){$$('[data-w]',el).forEach(function(i){i.style.width=i.dataset.w+'%'})})})}
+function go(id,keep){if(!R[id])id='panel';cur=id;
+  Object.keys(S).forEach(function(k){S[k].classList.toggle('on',k===id)});
+  $$('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.n===id)});
+  R[id]();
+  if(!keep&&!BLOK){try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0)}
+  document.title=(S[id].dataset.title||'')+' · '+A.platforma}
+function again(){if(cur)R[cur]()}
+
+/* ===== ПАНЕЛЬ ===== */
+var panelSost='mes';
+/* план месяца: факт, прогноз по темпу и сколько не хватает */
+function plan(){var d=A.dengi,P=d.plan_mes;if(!P)return '';var fa=d.mesyac.sum,day=Math.max(1,pd(A.segodnya).getDate()),pr=Math.round(fa/day*31);
+  return '<div class="c mt plan"><div><p class="lbl">План месяца</p><b class="big">'+money(fa)+'</b><span class="muted"> из '+money(P)+'</span></div>'+
+    '<div class="plan-b"><div class="bar-t lg"><i data-w="'+Math.min(100,fa/P*100).toFixed(0)+'"></i><s style="left:'+Math.min(100,pr/P*100).toFixed(1)+'%" title="прогноз"></s></div>'+
+    '<small>прогноз по темпу к концу месяца <b>'+money(pr)+'</b> · '+(pr>=P?'план будет':'не хватает <b>'+money(P-pr)+'</b>, это '+Math.ceil((P-pr)/Math.max(1,A.produkty[1].cena))+' '+sl(Math.ceil((P-pr)/Math.max(1,A.produkty[1].cena)),'оплата','оплаты','оплат')+': '+esc(A.produkty[1].nazv))+'</small></div></div>'}
+R.panel=function(){var d=A.dengi,s=S.panel;
+  var cards=[['Сегодня',d.segodnya],['Вчера',d.vchera],['За месяц',d.mesyac],['Всё время',d.vsyo]].map(function(x){var v=x[1];
+    return '<div class="c"><p class="lbl">'+x[0]+'</p><div class="big">'+money(v.sum)+'</div>'+
+      '<small class="muted">'+f(v.opl)+' '+sl(v.opl,'оплата','оплаты','оплат')+'</small>'+(v.rost!=null?'<span class="delta'+(v.rost<0?' dn':'')+'">'+(v.rost>0?'+':'')+v.rost+'%</span>':'')+
+      '<div class="ne hatch"><small>Создали, не оплатили</small><b>'+money(v.zhdut)+'</b><span>'+f(v.zhdut_n)+' '+sl(v.zhdut_n,'заказ','заказа','заказов')+'</span></div></div>'}).join('');
+  var nabor=null;A.produkty.forEach(function(p){p.potoki.forEach(function(t){if(!nabor&&t[2]==='nabor'&&t[3])nabor=[p,t]})});
+  var open=A.dialogi.filter(function(x){return x.st==='open'}).length;
+  var best=A.istochniki.slice().sort(function(a,b){return b.vyr-a.vyr})[0];
+  var prio=[
+    ['w','#dozhim',d.segodnya.zhdut_n+' '+sl(d.segodnya.zhdut_n,'заказ ждёт','заказа ждут','заказов ждут')+' оплаты на '+rub(d.segodnya.zhdut),'дожим уже идёт сам, личное сообщение нужно одной: спросила про рассрочку'],
+    nabor?['','#produkty',nabor[1][0]+': '+nabor[1][5]+' из '+nabor[1][3]+' мест',pnazv(nabor[0].id)+', старт '+nabor[1][1]]:null,
+    ['w','#podderzhka',open+' '+sl(open,'вопрос','вопроса','вопросов')+' в поддержке без ответа','черновики ответов уже готовы, осталось проверить'],
+    ['','#istochniki','Лучший источник месяца: «'+best.nazv+'»',rub(best.vyr)+' с '+f(best.pereh)+' переходов']
+  ].filter(Boolean).map(function(x,i){return '<a class="'+x[0]+'" href="'+x[1]+'"><i>'+(i+1)+'</i><span><b>'+esc(x[2])+'</b><span>'+esc(x[3])+'</span></span></a>'}).join('');
+  var key=panelSost==='mes'?'sostav_mes':'sostav_seg',tot=panelSost==='mes'?d.mesyac.sum:d.segodnya.sum;
+  var col=['var(--acc)','var(--dark)','var(--ins)','var(--acc-l)','var(--muted)'];
+  var stack=A.produkty.map(function(p,i){return '<i style="flex-grow:'+p[key]+';background:'+col[i%5]+'" title="'+esc(p.nazv)+'"></i>'}).join('');
+  var leg=A.produkty.map(function(p,i){return '<div><i style="background:'+col[i%5]+'"></i><span>'+esc(p.nazv)+'</span><b>'+rub(tot*p[key]/100)+'</b><small class="muted">'+p[key]+'%</small></div>'}).join('');
+  var r=A.reg,mx=Math.max.apply(null,r.dni);
+  var pot=[];A.produkty.forEach(function(p){p.potoki.forEach(function(t){if(t[2]==='nabor'||t[2]==='idet')pot.push([p,t])})});
+  pot=pot.map(function(x){var p=x[0],t=x[1],w=t[3]?Math.min(100,t[5]/t[3]*100):0;
+    return '<div class="potok"><div><h4>'+esc(p.nazv)+' · '+esc(t[0])+'</h4><small>'+esc(t[1])+' · <span class="st '+(t[2]==='nabor'?'ok':'off')+'">'+(t[2]==='nabor'?'набор открыт':'идёт')+'</span></small></div>'+
+      '<div class="mesta">'+(t[3]?'<small><span>места</span><b>'+t[5]+'/'+t[3]+'</b></small><div class="bar-t"><i data-w="'+w.toFixed(0)+'"></i></div>':'<small class="muted">без лимита мест · '+f(t[5])+' в потоке</small>')+'</div>'+
+      '<div class="r"><b>'+rub(t[5]*p.cena)+'</b><br><small>'+t[5]+' '+sl(t[5],'оплата','оплаты','оплат')+'</small></div></div>'}).join('');
+  var pays=[];A.lyudi.forEach(function(p){p.pokupki.forEach(function(x){if(x[4]==='oplata')pays.push([p,x])})});
+  pays.sort(function(a,b){return pd(b[1][3])-pd(a[1][3])||b[0].id-a[0].id});
+  var feed=pays.slice(0,6).map(function(x){var p=x[0],k=x[1];
+    return '<div class="ev">'+ava(p)+'<p><b>'+pii(NM.short(p))+'</b> · '+esc(pnazv(k[0]))+(k[1]?' · '+esc(k[1]):'')+'<small>'+esc(k[3])+' · из «'+esc(SR[p.src].nazv)+'»</small></p><span class="s">'+rub(k[2])+'</span></div>'}).join('');
+  s.innerHTML=head('Панель',esc(A.segodnya)+' · смотреть удобно и с телефона')+
+    '<div class="grid g4">'+cards+'</div>'+plan()+
+    '<div class="grid g21 mt"><div class="c"><p class="lbl">Приоритеты на сегодня</p><div class="prio">'+prio+'</div></div>'+
+    '<div class="c"><p class="lbl">Из чего доход<span class="sp"></span><span class="seg"><button type="button" data-act="sost" data-v="seg" aria-pressed="'+(panelSost==='seg')+'">Сегодня</button><button type="button" data-act="sost" data-v="mes" aria-pressed="'+(panelSost==='mes')+'">Месяц</button></span></p>'+
+      '<div class="stack">'+stack+'</div><div class="leg">'+leg+'</div></div></div>'+
+    '<div class="grid g21 mt"><div class="c"><p class="lbl">Потоки в работе<span class="sp"></span><a href="#produkty">Все продукты →</a></p>'+pot+'</div>'+
+    '<div class="c"><p class="lbl">Регистрации</p><div class="mini"><div><small>сегодня</small><b>'+f(r.segodnya)+'</b></div><div><small>вчера</small><b>'+f(r.vchera)+'</b></div><div><small>месяц</small><b>'+f(r.mesyac)+'</b></div><div><small>всего</small><b>'+f(r.vsyo)+'</b></div></div>'+
+      '<div class="spark" title="Последние 14 дней">'+r.dni.map(function(v,i){return '<i style="height:'+(v/mx*100).toFixed(0)+'%;animation-delay:'+(i*35)+'ms"></i>'}).join('')+'</div><small class="muted">последние 14 дней</small>'+
+      '<div class="grid g2 mt" style="gap:12px;padding-top:14px;border-top:1px solid var(--line)"><div class="kv"><small>купили из пришедших</small><b>'+pc(pct(d.mesyac.opl,r.mesyac))+'</b></div><div class="kv"><small>в среднем в день</small><b>'+f(r.mesyac/30)+'</b></div></div></div></div>'+
+    '<div class="c mt"><p class="lbl">Последние оплаты<span class="sp"></span><a href="#puls">Пульс →</a></p><div class="feed">'+feed+'</div></div>';
+  grow(s)};
+
+/* ===== ПУЛЬС ===== */
+/* Табло: при открытии проявляется из размытия, и все цифры разгоняются от нуля до итога за 2,4 секунды.
+   Дальше живёт: новое событие плавно докручивает цифру и подсвечивает её. Цвета цифр - смеси акцента и вставок */
+var PU=null,SOUND=false,actx=null,tbPer='vse';
+var TBP={seg:['Сегодня','segodnya'],ned:['Неделя','nedelya'],mes:['Месяц','mesyac'],vse:['Всё время','vsyo']};
+function pulsInit(){if(PU)return;var d=A.dengi.vsyo;
+  PU={ok:d.opl*2+1406,fail:0,run:3,ev:[]};
+  var now=new Date(),seed=[['pay',1,'p2'],['reg',4,null],['ord',2,'p2'],['reg',11,null],['pay',16,'p3'],['ord',6,'p4'],['pay',3,'p4']];
+  seed.forEach(function(x,i){var d2=new Date(now-(i*4+2)*60000);PU.ev.push({t:x[0],p:x[1],pr:x[2],time:hhmm(d2)})})}
+function pv(per){var k=TBP[per][1],d=A.dengi[k],r=A.reg[k];return {reg:r,zak:d.opl+d.zhdut_n,opl:d.opl,vyr:d.sum,rz:pct(d.opl+d.zhdut_n,r),zo:pct(d.opl,d.opl+d.zhdut_n),chek:d.opl?d.sum/d.opl:0}}
+function fP(v){return pc(Math.round(v*10)/10)}
+var FMT={reg:f,zak:f,opl:f,vyr:rub,rz:fP,zo:fP,chek:rub};
+/* одна функция разгона на все цифры: от того, что стоит сейчас, до нового значения */
+function cnt(el,to,fmt,dur,from){if(!el)return;var fr=from!=null?from:(el.dataset.n!=null?+el.dataset.n:0);el.dataset.n=to;
+  if(REDUCE||fr===to){el.textContent=fmt(to);return}
+  var t0=null,id=(el._c=(el._c||0)+1);
+  function st(t){if(el._c!==id||!el.isConnected)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(fr+(to-fr)*e);if(k<1)requestAnimationFrame(st)}
+  requestAnimationFrame(st)}
+function evHTML(e,isNew){var p=PB[e.p],pr=PR[e.pr];
+  var tx=e.t==='pay'?['pay','check','оплатила',pr?esc(pr.nazv):'',pr?rub(pr.cena):'']:e.t==='ord'?['ord','box','создала заказ',pr?esc(pr.nazv):'',pr?'<span class="muted">'+rub(pr.cena)+'</span>':'']:['','users','зарегистрировалась','из «'+esc(SR[p.src].nazv)+'»',''];
+  return '<div class="ev'+(isNew?' new':'')+'"><span class="tp '+tx[0]+'">'+ic(tx[1])+'</span><p><b>'+pii(NM.short(p))+'</b> '+tx[2]+'<small>'+e.time+' · '+tx[3]+'</small></p><span class="s">'+tx[4]+'</span></div>'}
+function dl(a,b){if(!b)return '';var p=Math.round((a-b)/b*100);return '<span class="dl'+(p<0?' dn':'')+'">'+(p<0?'↓':'↑')+Math.abs(p)+'%</span>'}
+function trend(arr,id,lbl,fmt){var w=300,h=64,mx=Math.max.apply(null,arr),mn=Math.min.apply(null,arr),k=(mx-mn)||1;
+  var pts=arr.map(function(v,i){return [(i/(arr.length-1)*w).toFixed(1),(h-4-(v-mn)/k*(h-12)).toFixed(1)]});
+  var line='M'+pts.map(function(p){return p.join(' ')}).join(' L'),last=pts[pts.length-1];
+  return '<div class="tr" data-tr="'+id+'"><p><small>'+lbl+'</small><b>'+fmt(arr[arr.length-1])+'</b><span class="muted">сегодня</span></p><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+
+    '<defs><linearGradient id="tg-'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'+
+    '<path d="'+line+' L'+w+' '+h+' L0 '+h+'Z" fill="url(#tg-'+id+')" stroke="none"/><path class="ln" d="'+line+'" pathLength="1"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="3.5"/></svg></div>'}
+/* активность по часам: образец по форме обычной недели (вечера и обед, выходные позже). На платформе - из журнала входов */
+function heat(){var dn=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],best=[0,0,0];
+  var hb=[2,1,1,1,1,2,4,8,13,16,18,19,22,21,17,16,18,23,31,38,34,24,13,6];
+  var rows=dn.map(function(d,di){var wk=di>4?.8:1,sh=di>4?1:0;
+    return '<span class="hd">'+d+'</span>'+hb.map(function(v,h){var hh=(h+24-sh)%24,x=hb[hh]*wk*(1+.18*Math.sin(di*2.1+h*1.7))*(di===3&&(h===19||h===20)?1.25:1);
+      if(x>best[0])best=[x,di,h];return '<i data-v="'+Math.round(x)+'"></i>'}).join('')}).join('');
+  var mx=best[0];rows=rows.replace(/data-v="(\d+)"/g,function(m,v){return 'style="--a:'+Math.round(v/mx*88+6)+'%" title="'+v+'"'});
+  return {html:rows,best:dn[best[1]]+' '+best[2]+':00-'+(best[2]+1)+':00'}}
+R.puls=function(){pulsInit();var s=S.puls,V=pv(tbPer),T0=A.dengi.segodnya;
+  var per='<span class="seg dk">'+Object.keys(TBP).map(function(p){return '<button type="button" data-act="tbper" data-v="'+p+'" aria-pressed="'+(tbPer===p)+'">'+TBP[p][0]+'</button>'}).join('')+'</span>';
+  var ctl='<span class="live"><i class="live-dot"></i>LIVE</span><span class="clock" data-clock>'+hhmm(new Date())+'</span>'+
+    '<button type="button" class="btn sm sound" data-act="sound" aria-pressed="'+SOUND+'">'+ic(SOUND?'sound':'mute')+(SOUND?'Звук на оплату':'Без звука')+'</button>';
+  var tod={reg:'+'+f(A.reg.segodnya),zak:'+'+f(T0.opl+T0.zhdut_n),opl:'+'+f(T0.opl),vyr:'+'+rub(T0.sum)};
+  var big=[['Регистрации','reg'],['Заказы','zak'],['Оплаты','opl'],['Выручка','vyr']].map(function(x){
+    return '<div class="tb-n" data-c="'+x[1]+'"><small>'+x[0]+'</small><b data-k="'+x[1]+'">0</b><span>сегодня <i data-t="'+x[1]+'">'+tod[x[1]]+'</i></span></div>'}).join('');
+  var sm=[['Рег → заказ','rz'],['Заказ → оплата','zo'],['Средний чек','chek']].map(function(x){return '<div><small>'+x[0]+'</small><b data-k="'+x[1]+'">0</b></div>'}).join('');
+  /* продукты: оплаты по всем потокам */
+  var pr=A.produkty.map(function(p){return [p,p.potoki.reduce(function(a,t){return a+t[5]},0)]}).sort(function(a,b){return b[1]-a[1]}),pm=pr[0][1]||1;
+  var col=['var(--acc)','var(--ins)','color-mix(in srgb,var(--acc) 50%,var(--ins))','var(--acc-l)'];
+  var prods=pr.map(function(x,i){return '<div class="pb"><span><b>'+esc(x[0].nazv)+'</b><em data-k="pp'+i+'" data-to="'+x[1]+'">0</em></span><div class="bar-t"><i data-w="'+(x[1]/pm*100).toFixed(0)+'" style="background:'+col[i%4]+'"></i></div></div>'}).join('');
+  var vv=A.vovlech,vov=[['Событий сегодня','sobytiy','входы, просмотры, клики'],['Уроков пройдено','urokov','сегодня'],['Заданий сдано','zadaniy','ждут проверки'],['Вопросов в чат эфира','voprosov','ответ в Поддержке']].map(function(x,i){
+    return '<div class="kv v'+i+'"><small>'+x[0]+'</small><b data-k="vv'+i+'" data-to="'+vv[x[1]]+'">0</b><span class="muted">'+x[2]+'</span></div>'}).join('');
+  /* соцсети за сутки */
+  var ss=A.socseti,sp=0,spv=0,pr2=0,prv=0;ss.forEach(function(x){sp+=x[2];spv+=x[3];pr2+=x[4];prv+=x[5]});
+  var soc='<div class="soc-t"><div><small>Подписчики, все площадки</small><b>+'+f(sp)+'</b>'+dl(sp,spv)+'</div><div><small>Просмотры, все площадки</small><b>'+f(pr2)+'</b>'+dl(pr2,prv)+'</div></div>'+
+    '<div class="soc">'+ss.map(function(x){return '<div class="sc '+x[1]+'"><p><i></i>'+esc(x[0])+'</p><div><small>подписчики</small><b>+'+f(x[2])+'</b>'+dl(x[2],x[3])+'</div><div><small>просмотры</small><b>+'+f(x[4])+'</b>'+dl(x[4],x[5])+'</div></div>'}).join('')+'</div>';
+  var H=heat(),r30=A.reg.dni30,m30=Math.max.apply(null,r30),today=pd(A.segodnya);
+  var bars=r30.map(function(v,i){var d=new Date(today);d.setDate(d.getDate()-(r30.length-1-i));return '<i style="height:'+(v/m30*100).toFixed(0)+'%;animation-delay:'+(i*22)+'ms" title="'+fd(d)+': '+v+'"></i>'}).join('');
+  var d0=new Date(today);d0.setDate(d0.getDate()-29);var dm=new Date(today);dm.setDate(dm.getDate()-15);
+  s.innerHTML=head('Пульс','Живое табло: цифры растут сами, пищит на оплату')+
+    '<div class="tablo'+(REDUCE?'':' in')+'"><div class="tb-h">'+per+'<span class="sp"></span>'+ctl+'</div><div class="tb-g">'+big+'</div><div class="tb-s">'+sm+'</div></div>'+
+    '<div class="grid g3 mt"><div class="c"><p class="lbl">Автоматизации</p><div class="auto"><div class="ring" style="--p:100"><b>100%</b></div><ul><li><span class="st ok">Выполнено</span><b data-a="ok">'+f(PU.ok)+'</b></li><li><span class="st wait">Ошибки</span><b>'+PU.fail+'</b></li><li><span class="st off">Идут сейчас</span><b data-a="run">'+PU.run+'</b></li></ul></div></div>'+
+      '<div class="c"><p class="lbl">Продукты · оплаты</p><div class="pbs">'+prods+'</div></div>'+
+      '<div class="c"><p class="lbl">Вовлечённость</p><div class="vov">'+vov+'</div></div></div>'+
+    '<div class="c mt"><p class="lbl">Соцсети за сутки<span class="sp"></span><small class="muted" style="letter-spacing:0;text-transform:none;font-weight:600">к вчерашнему дню</small></p>'+soc+'</div>'+
+    '<div class="grid g21 mt"><div class="c"><p class="lbl">Что происходит прямо сейчас</p><div class="feed" data-feed>'+PU.ev.slice(0,8).map(function(e){return evHTML(e)}).join('')+'</div></div>'+
+      '<div class="c"><p class="lbl">Тренды · 14 дней</p><div class="trs">'+trend(A.trendy.vyr,'vyr','Выручка',rub)+trend(A.reg.dni,'reg','Регистрации',f)+trend(A.trendy.urokov,'urok','Уроков пройдено',f)+'</div></div></div>'+
+    '<div class="c mt"><p class="lbl">Когда люди заходят · по часам<span class="sp"></span><span class="chip acc">лучшее время для эфира: '+H.best+'</span></p><div class="heat">'+
+      '<span></span>'+Array.apply(null,{length:24}).map(function(x,h){return '<span class="hh">'+(h%3?'':h)+'</span>'}).join('')+H.html+'</div></div>'+
+    '<div class="c mt"><p class="lbl">Рост регистраций · 30 дней<span class="sp"></span><span class="muted" style="letter-spacing:0;text-transform:none;font-weight:600">'+f(r30.reduce(function(a,b){return a+b},0))+' за месяц</span></p><div class="spark r30">'+bars+'</div>'+
+      '<div class="r30-d"><span>'+fd(d0)+'</span><span>'+fd(dm)+'</span><span>сегодня</span></div></div>';
+  PU.t0=Date.now();grow(s);pulsNums(true)};
+function pulsNums(first){if(cur!=='puls')return;var V=pv(tbPer),dur=first?2400:700;
+  Object.keys(FMT).forEach(function(k){var el=$('[data-k="'+k+'"]');if(!el)return;if(first)el.dataset.n=0;cnt(el,V[k],FMT[k],dur)});
+  if(first)$$('[data-to]',S.puls).forEach(function(el){el.dataset.n=0;cnt(el,+el.dataset.to,f,2000)});
+  var T0=A.dengi.segodnya,tod={reg:'+'+f(A.reg.segodnya),zak:'+'+f(T0.opl+T0.zhdut_n),opl:'+'+f(T0.opl),vyr:'+'+rub(T0.sum)};
+  Object.keys(tod).forEach(function(k){var e=$('[data-t="'+k+'"]');if(e)e.textContent=tod[k]});
+  var a=$('[data-a="ok"]');if(a)a.textContent=f(PU.ok);var r=$('[data-a="run"]');if(r)r.textContent=PU.run}
+function ping(fr){if(!SOUND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  fr.forEach(function(q,i){var o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+i*.12;o.type='sine';o.frequency.value=q;
+    g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.16,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.32);
+    o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+.35)})}catch(e){}}
+function tick(){pulsInit();var r=Math.random(),t=r<.45?'reg':r<.72?'ord':'pay';
+  var p=A.lyudi[Math.floor(Math.random()*A.lyudi.length)],pr=A.produkty[Math.floor(Math.random()*A.produkty.length)];
+  var e={t:t,p:p.id,pr:t==='reg'?null:pr.id,time:hhmm(new Date())};PU.ev.unshift(e);PU.ev.length=Math.min(PU.ev.length,30);
+  var K=['segodnya','nedelya','mesyac','vsyo'];
+  if(t==='reg')K.forEach(function(k){A.reg[k]++});
+  if(t==='ord'){K.forEach(function(k){A.dengi[k].zhdut_n++;A.dengi[k].zhdut+=pr.cena});PU.run++}
+  if(t==='pay'){K.forEach(function(k){A.dengi[k].sum+=pr.cena;A.dengi[k].opl++});PU.ok+=2;PU.run=Math.max(1,PU.run-1)}
+  if(cur==='puls'){var fe=$('[data-feed]');if(fe){fe.insertAdjacentHTML('afterbegin',evHTML(e,true));while(fe.children.length>8)fe.lastElementChild.remove()}
+    if(Date.now()-PU.t0>2600)pulsNums();var card=$('.tb-n[data-c="'+(t==='pay'?'vyr':t==='ord'?'zak':'reg')+'"]');if(card){card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash')}
+    ping(t==='pay'?[880,1320]:t==='ord'?[660]:[520])}}
+function loop(){setTimeout(function(){if(!document.hidden&&(!BLOK||cur==='puls'))tick();loop()},2600+Math.random()*2600)}
+setInterval(function(){var c=$('[data-clock]');if(c&&cur==='puls')c.textContent=hhmm(new Date())},5000);
+
+/* ===== ПРОДУКТЫ И ПОТОКИ ===== */
+var selP=A.produkty[1]?A.produkty[1].id:A.produkty[0].id,hlRow=-1;
+var STN={nabor:['ok','Набор открыт'],idet:['ok','Идёт'],zakryt:['off','Завершён'],chernovik:['wait','Черновик']};
+R.produkty=function(){var s=S.produkty,P=PR[selP];
+  var act='<span class="pop"><button type="button" class="btn dark" data-act="pop">'+ic('plus')+'Новый продукт</button><span class="pop-m">'+
+    [['Клуб по подписке','оплата каждый месяц, доступ пока платит'],['Поток','старт в дату, места, программа по дням'],['Мини-курс','открыт всегда, без потока'],['Интенсив','один-два дня эфиров с записью'],['Консультация','слоты и оплата заранее']].map(function(x){return '<button type="button" data-act="newprod" data-v="'+x[0]+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></button>'}).join('')+'</span></span>';
+  var cards=A.produkty.map(function(p){var nb=p.potoki.filter(function(t){return t[2]==='nabor'}).length;
+    return '<button type="button" class="prod" data-act="prod" data-id="'+p.id+'" aria-pressed="'+(p.id===selP)+'"><span class="chip">'+esc(p.tip)+'</span><b>'+esc(p.nazv)+'</b><span class="big">'+rub(p.cena)+'</span><small>'+p.potoki.length+' '+sl(p.potoki.length,'поток','потока','потоков')+(nb?' · '+nb+' в наборе':'')+'</small></button>'}).join('');
+  var rows=P.potoki.map(function(t,i){var st=STN[t[2]]||STN.chernovik,w=t[3]?Math.min(100,t[5]/t[3]*100):0;
+    var acts=t[2]==='nabor'?'<button type="button" class="btn sm warn" data-act="zakryt" data-i="'+i+'">Закрыть набор</button>':t[2]==='chernovik'?'<button type="button" class="btn sm" data-act="otkryt" data-i="'+i+'">Открыть набор</button>':'<button type="button" class="btn sm" data-act="klon" data-i="'+i+'">Клонировать</button>';
+    return '<tr'+(i===hlRow?' class="hl"':'')+'><td><b>'+esc(t[0])+'</b></td><td>'+esc(t[1])+'</td><td class="r">'+rub(P.cena)+'</td><td><span class="st '+st[0]+'">'+st[1]+'</span></td>'+
+      '<td style="min-width:130px">'+(t[3]?'<small class="muted">'+t[5]+' из '+t[3]+'</small><div class="bar-t"><i data-w="'+w.toFixed(0)+'"></i></div>':'<small class="muted">без лимита</small>')+'</td>'+
+      '<td class="r">'+f(t[4])+'</td><td class="r">'+f(t[5])+'</td><td class="r"><b class="sum">'+rub(t[5]*P.cena)+'</b></td><td><div class="acts"><button type="button" class="btn sm ghost" data-act="izm">Изменить</button>'+acts+'</div></td></tr>'}).join('');
+  s.innerHTML=head('Продукты и потоки','У продукта потоки: своя дата, цена, места и деньги',act)+
+    '<div class="prods">'+cards+'</div>'+
+    '<div class="c p0"><div class="pinfo"><div><small>Тип</small><b>'+esc(P.tip)+'</b></div><div><small>Цена</small><b>'+rub(P.cena)+'</b></div><div><small>Адрес</small><b class="mono">/'+esc(P.adres)+'</b></div><div><small>Видимость</small><b>'+esc(P.vidim)+'</b></div></div>'+
+    '<div class="sh" style="margin:16px 20px 6px;align-items:center"><h1 style="font-size:19px">Потоки</h1><span class="sp"></span><button type="button" class="btn" data-act="klon" data-i="0">'+ic('copy')+'Клонировать последний</button><button type="button" class="btn dark" data-act="sozdat">'+ic('plus')+'Создать поток</button></div>'+
+    '<div class="tw"><table class="tbl"><thead><tr><th>Поток</th><th>Старт</th><th class="r">Цена</th><th>Статус</th><th>Места</th><th class="r">Рег.</th><th class="r">Оплаты</th><th class="r">Выручка</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  hlRow=-1;grow(s)};
+function nextName(n){var m=/^(.*#)(\d+)(.*)$/.exec(n);return m?m[1]+(+m[2]+1)+m[3]:n+' (копия)'}
+
+/* ===== ЗАКАЗЫ ===== */
+/* все заказы: оплаты и неоплаченные из карточек людей + рассрочка, возвраты и отмены из zakazy_dop */
+var zFilter='all',ZK=null;
+var ZST={oplacheno:['acc','оплачен'],zhdet:['ins','ждёт оплаты'],rassrochka:['dark','частями'],vozvrat:['line','возврат'],otmena:['line','отменён']};
+var SPOSOB=['карта','СБП','карта','СБП','счёт на ИП'];
+function zAll(){if(ZK)return ZK;ZK=[];
+  A.lyudi.forEach(function(p){p.pokupki.forEach(function(b){if(b[4]==='oplata'||b[4]==='zhdet')ZK.push({p:p.id,pr:b[0],pt:b[1],sum:b[2],d:b[3],st:b[4]==='oplata'?'oplacheno':'zhdet',pol:b[4]==='oplata'?b[2]:0})})});
+  (A.zakazy_dop||[]).forEach(function(z){ZK.push({p:z[0],pr:z[1],pt:z[2],sum:z[3],d:z[4],st:z[5],pol:z[6]})});
+  ZK.sort(function(a,b){return pd(b.d)-pd(a.d)||b.p-a.p});
+  ZK.forEach(function(z,i){z.n=10480-i;z.sp=z.st==='rassrochka'?'частями':SPOSOB[(z.p+i)%SPOSOB.length]});return ZK}
+function saveCsv(rows,base,n){var t='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=base+(DEMO?'-demo':'')+'.csv';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  say(DEMO?'Выгрузка в демо: имена, почты, телефоны и ники заменены':'Выгрузка готова: '+n+' '+sl(n,'строка','строки','строк'))}
+R.zakazy=function(){var s=S.zakazy,L=zAll(),d=A.dengi.mesyac;
+  var cnt={all:L.length};Object.keys(ZST).forEach(function(k){cnt[k]=0});L.forEach(function(z){cnt[z.st]++});
+  var ras=L.filter(function(z){return z.st==='rassrochka'}),ost=ras.reduce(function(a,z){return a+z.sum-z.pol},0);
+  var voz=L.filter(function(z){return z.st==='vozvrat'}),vs=voz.reduce(function(a,z){return a+z.sum},0);
+  var flt=[['all','Все']].concat(Object.keys(ZST).map(function(k){return [k,ZST[k][1].replace(/^./,function(c){return c.toUpperCase()})]})).map(function(x){return '<button type="button" data-act="zf" data-v="'+x[0]+'" aria-pressed="'+(zFilter===x[0])+'">'+x[1]+' '+cnt[x[0]]+'</button>'}).join('');
+  var rows=L.filter(function(z){return zFilter==='all'||z.st===zFilter}).map(function(z){var p=PB[z.p],st=ZST[z.st];
+    var sum=z.st==='rassrochka'?'<b class="sum">'+rub(z.sum)+'</b><div class="zp"><i style="width:'+(z.pol/z.sum*100).toFixed(0)+'%"></i></div><small class="muted">получено '+rub(z.pol)+'</small>':'<b class="sum"'+(z.st==='vozvrat'||z.st==='otmena'?' style="text-decoration:line-through;opacity:.55"':'')+'>'+rub(z.sum)+'</b>';
+    var ac=z.st==='zhdet'?'<button type="button" class="btn sm" data-act="zpay" data-n="'+z.n+'">'+ic('link')+'Ссылка на оплату</button>':
+      z.st==='oplacheno'?'<button type="button" class="btn sm ghost warn" data-act="zvoz" data-n="'+z.n+'">Вернуть деньги</button>':
+      z.st==='rassrochka'?'<button type="button" class="btn sm" data-act="zras" data-n="'+z.n+'">Напомнить про 2-ю часть</button>':'<small class="muted">-</small>';
+    return '<tr><td class="mono">#'+z.n+'</td><td class="nw">'+esc(z.d)+'</td><td><span style="display:flex;gap:10px;align-items:center">'+ava(p,'sm')+'<span style="min-width:0"><b class="nw">'+pii(NM.imya(p))+'</b><br><small class="muted">'+pii(NM.pochta(p))+'</small></span></span></td>'+
+      '<td>'+esc(pnazv(z.pr))+(z.pt?'<br><small class="muted">'+esc(z.pt)+'</small>':'')+'</td><td class="r">'+sum+'</td><td>'+esc(z.sp)+'</td><td><span class="chip '+st[0]+'">'+st[1]+'</span></td><td><div class="acts">'+ac+'</div></td></tr>'}).join('')||'<tr><td colspan="8" class="muted">Таких заказов нет</td></tr>';
+  s.innerHTML=head('Заказы','Каждый заказ: кто, что, как платила и что с ним сейчас','<button type="button" class="btn" data-act="zcsv">'+ic('down')+'Выгрузить CSV</button>')+
+    '<div class="grid g4"><div class="c"><p class="lbl">Оплачено за месяц</p><div class="big">'+money(d.sum)+'</div><small class="muted">'+f(d.opl)+' '+sl(d.opl,'оплата','оплаты','оплат')+'</small></div>'+
+      '<div class="c hatch"><p class="lbl">Ждут оплаты</p><div class="big">'+money(d.zhdut)+'</div><small class="muted">'+f(d.zhdut_n)+' '+sl(d.zhdut_n,'заказ','заказа','заказов')+' · <a href="#dozhim">дожим идёт сам →</a></small></div>'+
+      '<div class="c"><p class="lbl">Частями: осталось получить</p><div class="big">'+rub(ost)+'</div><small class="muted">'+ras.length+' '+sl(ras.length,'заказ','заказа','заказов')+', вторая часть через 14 дней</small></div>'+
+      '<div class="c"><p class="lbl">Возвраты за месяц</p><div class="big">'+rub(vs)+'</div><small class="muted">'+voz.length+' · доступ закрывается сам</small></div></div>'+
+    '<div class="c p0 mt"><div class="flt" style="padding:16px 18px 0">'+flt+'</div><div class="tw"><table class="tbl"><thead><tr><th>№</th><th>Дата</th><th>Кто</th><th>Что</th><th class="r">Сумма</th><th>Как платила</th><th>Статус</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'};
+function zBy(n){return zAll().filter(function(z){return z.n===+n})[0]}
+function zcsv(){var L=zAll().filter(function(z){return zFilter==='all'||z.st===zFilter}),rows=[['Номер','Дата','Имя','Почта','Продукт','Поток','Сумма, ₽','Получено, ₽','Как платила','Статус']];
+  L.forEach(function(z){var p=PB[z.p];rows.push(['#'+z.n,z.d,NM.imya(p),NM.pochta(p),pnazv(z.pr),z.pt,z.sum,z.pol,z.sp,ZST[z.st][1]])});saveCsv(rows,'zakazy',L.length)}
+
+/* ===== ЭФИРЫ ===== */
+var eSel=(A.efiry&&A.efiry[2]?A.efiry[2].id:A.efiry&&A.efiry[0]?A.efiry[0].id:null),eTab='oc';
+function efBy(id){return (A.efiry||[]).filter(function(e){return e.id===id})[0]}
+function ocStat(o){var n=0,sm=0,pr=0,dt=0;o.raspr.forEach(function(c,i){n+=c;sm+=c*(i+1);if(i>=8)pr+=c;if(i<=5)dt+=c});return {n:n,avg:n?sm/n:0,nps:n?Math.round((pr-dt)/n*100):0}}
+R.efiry=function(){var s=S.efiry;if(!A.efiry||!A.efiry.length){s.innerHTML=head('Эфиры','Эфиров пока нет');return}
+  var E=efBy(eSel)||A.efiry[0];eSel=E.id;
+  var list=A.efiry.map(function(e){var o=e.ocenki?ocStat(e.ocenki):null;
+    return '<button type="button" class="efl" data-act="ef" data-id="'+e.id+'" aria-pressed="'+(e.id===E.id)+'"><span class="chip '+(e.st==='skoro'?'acc':'line')+'">'+(e.st==='skoro'?'скоро':'прошёл')+'</span><b>'+esc(e.nazv)+'</b><small>'+esc(e.kogda)+(e.prod?' · '+esc(pnazv(e.prod)):' · открытый')+'</small>'+
+      '<span class="efl-n"><span>'+f(e.zapis)+' записались</span>'+(e.prishli?'<span>'+f(e.prishli)+' пришли</span>':'')+(o?'<span>'+ic('star')+String(o.avg.toFixed(1)).replace('.',',')+'</span>':'')+'</span></button>'}).join('');
+  var o=E.ocenki?ocStat(E.ocenki):null;
+  var stat=[['Записались',f(E.zapis)],['Пришли',E.prishli?f(E.prishli)+' <small>'+pc(pct(E.prishli,E.zapis))+'</small>':'<small class="muted">после старта</small>'],['Средняя оценка',o?String(o.avg.toFixed(1)).replace('.',','):'<small class="muted">после эфира</small>'],['Длительность',E.dlit||'<small class="muted">-</small>']].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('');
+  var tabs=[['nap','Напоминания'],['oc','Оценки'+(o?'<em>'+o.n+'</em>':'')],['zap','Запись и материалы']].map(function(x){return '<button type="button" data-act="etab" data-v="'+x[0]+'" aria-pressed="'+(eTab===x[0])+'">'+x[1]+'</button>'}).join('');
+  var body='';
+  if(eTab==='nap')body='<div class="napl">'+E.napom.map(function(n,i){return '<div><span class="tp">'+ic('clock')+'</span><span><b>'+esc(n[0])+'</b><small>'+esc(n[1])+' · '+(n[2]?'доставлено '+f(n[2]):E.st==='skoro'?'уйдёт само':'не отправлялось')+'</small></span>'+
+      '<button type="button" class="sw-r" data-act="enap" data-i="'+i+'" aria-pressed="'+!!n[3]+'"><i class="sw"><i></i></i>'+(n[3]?'включено':'выключено')+'</button></div>'}).join('')+'</div>'+
+    '<p class="muted" style="font-size:13px;margin:14px 0 0">Текст напоминаний - шаблоны в «Сообщениях», ссылка на эфир и имя подставляются сами. <button type="button" class="btn sm ghost" data-act="enapt">Открыть шаблон «за 30 минут» '+ic('arrow')+'</button></p>';
+  if(eTab==='oc'){if(!o)body='<p class="muted">Оценки появятся после эфира: через 10 минут после конца каждому, кто был, придёт «Оцени эфир от 1 до 10 и напиши, что забрала»</p>';
+    else{var mx=Math.max.apply(null,E.ocenki.raspr)||1;
+      body='<div class="oc"><div class="oc-n"><div><small>Средняя</small><b>'+String(o.avg.toFixed(1)).replace('.',',')+'</b></div><div><small>NPS</small><b>'+(o.nps>0?'+':'')+o.nps+'</b></div><div><small>Оценили</small><b>'+o.n+'</b><span class="muted">из '+f(E.prishli)+'</span></div></div>'+
+        '<div class="rasp">'+E.ocenki.raspr.map(function(c,i){return '<div><span>'+(c||'')+'</span><i style="height:calc((100% - 38px)*'+(c/mx).toFixed(3)+')" class="'+(i>=8?'pr':i<=5?'dt':'')+'"></i><small>'+(i+1)+'</small></div>'}).join('')+'</div></div>'+
+        '<p class="lbl mt">Что написали<span class="sp"></span><button type="button" data-act="ecsv">'+ic('down')+'CSV</button></p><div class="kom">'+E.ocenki.komm.map(function(k){var p=PB[k[0]];
+          return '<div>'+ava(p,'sm')+'<p><b>'+pii(NM.short(p))+'</b> <span class="chip '+(k[1]>=9?'acc':k[1]<=6?'ins':'')+'">'+k[1]+'</span><br>'+T(k[2])+'</p></div>'}).join('')+'</div>'}}
+  if(eTab==='zap'){var z=E.st==='skoro';
+    body='<div class="napl">'+[['circle','Запись эфира',z?'появится в кабинете сама после эфира':'в кабинете у всех, кто купил'+(E.prod?' «'+esc(pnazv(E.prod))+'»':''),!z&&E.zapis_ok],['text','Расшифровка',z?'соберётся из записи':'текстом под записью, с поиском',!z&&E.rassh],['note','Презентация',E.prez?'можно скачать':'не загружена',E.prez]].map(function(x){
+      return '<div><span class="tp">'+ic(x[0])+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><span class="st '+(x[3]?'ok':'off')+'">'+(x[3]?'готово':'нет')+'</span></div>'}).join('')+'</div>'+
+      '<div class="knop mt"><b>Страница эфира</b><span class="mono muted" style="overflow-wrap:anywhere">'+esc(A.sayt)+'/efir/'+E.id+'</span><button type="button" class="btn sm" data-act="ecopy">'+ic('copy')+'Скопировать</button></div>'+
+      '<button type="button" class="btn mt" data-act="efq">Вопросы из чата эфира '+ic('arrow')+'</button>'}
+  s.innerHTML=head('Эфиры','Расписание, напоминания, оценки после эфира и запись','<button type="button" class="btn dark" data-act="enew">'+ic('plus')+'Новый эфир</button>')+
+    '<div class="efs"><div class="c" style="padding:10px">'+list+'</div><div class="c"><div class="ef-h"><div><h2>'+esc(E.nazv)+'</h2><small class="muted">'+esc(E.kogda)+(E.prod?' · '+esc(pnazv(E.prod)):' · открытый, по регистрации')+'</small></div></div>'+
+      '<div class="ef-s">'+stat+'</div><div class="tabs">'+tabs+'</div>'+body+'</div></div>'};
+function ecsv(){var E=efBy(eSel);if(!E||!E.ocenki)return;var rows=[['Номер','Имя','Оценка','Что написала']];
+  E.ocenki.komm.forEach(function(k){var p=PB[k[0]];rows.push([pad(p.nom),NM.imya(p),k[1],Tp(k[2])])});saveCsv(rows,'ocenki-'+E.id,E.ocenki.komm.length)}
+
+/* ===== ЛЮДИ ===== */
+var selPerson=A.lyudi[0].id,pFilter='all',pQ='',pTab='hr';
+var STP={paid:['ok','купила'],wait:['wait','ждёт оплаты'],none:['off','без покупок']};
+function pList(){var q=pQ.trim().toLowerCase();
+  return A.lyudi.filter(function(p){if(pFilter!=='all'&&p.st!==pFilter)return false;if(!q)return true;
+    return [NM.imya(p),NM.pochta(p),NM.tg(p),NM.tel(p)].join(' ').toLowerCase().indexOf(q)>=0})}
+function hronika(p){var ev=[],buys=p.pokupki.slice().sort(function(a,b){return pd(a[3])-pd(b[3])}),src=SR[p.src];
+  var base=buys.length?buys[0][3]:'3 дек',tgsrc=/^t\.me/.test(src.ssylka);
+  ev.push(['','link','Перешла по ссылке «'+esc(src.nazv)+'»','<span class="mono">'+esc(src.ssylka)+'</span>',minus(base,3)]);
+  if(tgsrc)ev.push(['','tg','Вступила в канал по заявке','цепочка «'+esc(A.cepochka.nazv)+'» пошла сама',minus(base,3)]);
+  ev.push(['','key','Зарегистрировалась на сайте',tgsrc?'Telegram привязан к аккаунту':'по ссылке со страницы',minus(base,1)]);
+  buys.forEach(function(b){var pr=esc(pnazv(b[0]))+(b[1]?' · '+esc(b[1]):'');
+    if(b[4]==='oplata')ev.push(['pay','check','Оплатила '+rub(b[2]),pr+' · доступ открылся сам, пришло «Оплата прошла»',b[3]]);
+    else if(b[4]==='zhdet')ev.push(['wait','clock','Создала заказ, оплаты нет',pr+' · идёт дожим',b[3]]);
+    else ev.push(['','spark','Получила доступ в подарок',pr+' · выдала '+pii(team('vl')),b[3]])});
+  if(p.st==='paid')ev.push(['','check','Прошла урок 1 и сдала задание','прогресс 1 из 5',buys.length?buys[buys.length-1][3]:base]);
+  A.dialogi.forEach(function(d){if(d.kto===p.id)ev.push(['','help','Написала в поддержку','<a href="#podderzhka" data-act="dlg-go" data-id="'+d.id+'">открыть переписку</a>',d.vremya==='вчера'?'10 дек':/:/.test(d.vremya)?'11 дек':d.vremya])});
+  return ev.reverse()}
+R.lyudi=function(){var s=S.lyudi,list=pList();
+  if(!PB[selPerson])selPerson=A.lyudi[0].id;var p=PB[selPerson];
+  var cnt={all:A.lyudi.length,paid:0,wait:0,none:0};A.lyudi.forEach(function(x){cnt[x.st]++});
+  var flt=[['all','Все'],['paid','Купили'],['wait','Ждут оплаты'],['none','Без покупок']].map(function(x){return '<button type="button" data-act="pf" data-v="'+x[0]+'" aria-pressed="'+(pFilter===x[0])+'">'+x[1]+' '+cnt[x[0]]+'</button>'}).join('');
+  var rows=list.map(function(x){var st=STP[x.st];return '<button type="button" class="pr" data-act="person" data-id="'+x.id+'" aria-pressed="'+(x.id===selPerson)+'">'+ava(x)+'<span style="min-width:0"><b>'+pii(NM.imya(x))+'</b><small>'+pii(NM.pochta(x))+'</small></span><span class="r"><b>'+rub(ltv(x))+'</b><small class="st '+st[0]+'">'+st[1]+'</small></span></button>'}).join('')||'<p class="muted" style="padding:10px">Никого не нашла по «'+esc(pQ)+'»</p>';
+  var st=STP[p.st],src=SR[p.src],L=ltv(p);
+  var dost=p.pokupki.map(function(b,i){return [b,i]}).filter(function(x){return x[0][4]!=='zhdet'});
+  var tabs=[['hr','Хронология',''],['dost','Доступы',dost.length],['zak','Заказы',p.pokupki.length],['zam','Заметки',p.zametki.length]].map(function(x){return '<button type="button" data-act="ptab" data-v="'+x[0]+'" aria-pressed="'+(pTab===x[0])+'">'+x[1]+(x[2]!==''?'<em>'+x[2]+'</em>':'')+'</button>'}).join('');
+  var body='';
+  if(pTab==='hr')body='<ul class="tl">'+hronika(p).map(function(e){return '<li class="'+e[0]+'"><i>'+ic(e[1])+'</i><span><b>'+e[2]+'</b><small>'+e[3]+'</small></span><time>'+e[4]+'</time></li>'}).join('')+'</ul>';
+  if(pTab==='dost')body=(dost.length?'<div class="tw"><table class="tbl"><thead><tr><th>Продукт</th><th>Как выдан</th><th>Кто выдал</th><th>Дата</th><th>Статус</th><th></th></tr></thead><tbody>'+dost.map(function(x){var b=x[0],i=x[1],off=p.dost[i]==='off';
+      return '<tr><td><b>'+esc(pnazv(b[0]))+'</b>'+(b[1]?'<br><small class="muted">'+esc(b[1])+'</small>':'')+'</td><td>'+(b[4]==='oplata'?'<span class="chip acc">покупка</span>':b[4]==='podarok'?'<span class="chip ins">подарок</span>':'<span class="chip">вручную</span>')+'</td><td>'+(b[4]==='oplata'?'<small class="muted">сама, оплатой</small>':pii(team('vl')))+'</td><td>'+esc(b[3])+'</td><td><span class="st '+(off?'wait':'ok')+'">'+(off?'отозван':'активен')+'</span></td>'+
+        '<td><div class="acts"><button type="button" class="btn sm ghost" data-act="perenos" data-i="'+i+'">Перенести</button><button type="button" class="btn sm'+(off?'':' warn')+'" data-act="otozvat" data-i="'+i+'">'+(off?'Вернуть':'Отозвать')+'</button></div></td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">Доступов пока нет</p>')+
+    '<button type="button" class="btn mt" data-act="dat">'+ic('plus')+'Дать доступ</button>';
+  if(pTab==='zak')body=p.pokupki.length?'<div class="tw"><table class="tbl"><thead><tr><th>Дата</th><th>Продукт</th><th class="r">Сумма</th><th>Статус</th></tr></thead><tbody>'+p.pokupki.map(function(b){return '<tr><td>'+esc(b[3])+'</td><td>'+esc(pnazv(b[0]))+(b[1]?' · '+esc(b[1]):'')+'</td><td class="r"><b class="sum">'+rub(b[2])+'</b></td><td><span class="st '+(b[4]==='zhdet'?'wait':b[4]==='oplata'?'ok':'off')+'">'+(b[4]==='zhdet'?'ждёт оплаты':b[4]==='oplata'?'оплачен':'подарок')+'</span></td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">Заказов пока нет</p>';
+  if(pTab==='zam')body=(p.zametki.length?p.zametki.map(function(z){return '<div class="note"><small>'+pii(team(z[0]))+' · '+esc(z[1])+'</small>'+T(z[2])+'</div>'}).join(''):'<p class="muted">Заметок нет</p>')+
+    '<div class="add-note"><input type="text" placeholder="Заметка для команды" data-note aria-label="Заметка"><button type="button" class="btn dark" data-act="note">Добавить</button></div>';
+  var metki=p.metki.map(function(m){return '<span class="chip line">'+esc(m)+'</span>'}).join(' ');
+  s.innerHTML=head('Люди','Каждый человек целиком: откуда пришла, что купила, что ей писали','<button type="button" class="btn" data-act="csv">'+ic('down')+'Выгрузить CSV</button>')+
+    '<div class="ppl"><div class="c ppl-l"><div class="flt">'+flt+'</div><div class="plist">'+rows+'</div></div>'+
+    '<div class="c" data-pcard><div class="card-h">'+ava(p,'lg')+'<div class="who"><h2>'+pii(NM.imya(p))+'</h2><div class="contacts"><span>'+ic('mail')+pii(NM.pochta(p))+'</span><span>'+ic('help')+pii(NM.tel(p))+'</span><span>'+ic('tg')+pii(NM.tg(p))+'</span></div></div>'+
+      '<div style="text-align:right"><div class="big" style="font-size:26px">'+rub(L)+'</div><small class="st '+st[0]+'">'+st[1]+'</small></div></div>'+
+      (metki?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">'+metki+'</div>':'')+
+      '<div class="quick">'+[['Оплата прошла','инструкции, кабинет, расписание'],['Как войти','почта и вход в кабинет'],['Ссылка для входа','работает 1 час'],['Доступ выдан','как после оплаты']].map(function(x){return '<button type="button" data-act="send" data-v="'+x[0]+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></button>'}).join('')+'</div>'+
+      '<div class="src">'+ic('route')+'<div style="min-width:0"><small>Откуда пришла</small><b>'+esc(src.nazv)+'</b><div class="mono" style="overflow-wrap:anywhere">'+esc(src.ssylka)+'</div></div></div>'+
+      '<div class="tabs">'+tabs+'</div>'+body+'</div></div>';
+  var tl=$('[data-note]',s);if(tl)tl.onkeydown=function(e){if(e.key==='Enter')act.note()}};
+function csv(){var list=pList(),rows=[['Номер','Имя','Почта','Телефон','Telegram','Источник','Статус','Покупок','Сумма, ₽']];
+  list.forEach(function(p){rows.push([pad(p.nom),NM.imya(p),NM.pochta(p),NM.tel(p),NM.tg(p),SR[p.src].nazv,STP[p.st][1],p.pokupki.length,ltv(p)])});
+  var t='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=DEMO?'lyudi-demo.csv':'lyudi.csv';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  say(DEMO?'Выгрузка в демо: имена, почты, телефоны и ники заменены':'Выгрузка готова: '+list.length+' '+sl(list.length,'человек','человека','человек'))}
+
+/* ===== СООБЩЕНИЯ ===== */
+var mTab='sh',mFold='Все',selT=A.shablony[0].id,mCh='TG',openStep=-1;
+var rsSeg='kupili',rsCh='TG',rsWhen='zavtra',rsTx='{{имя}}, в четверг открытый эфир: разберу три работы из чата вживую.\n\nЗапись будет 24 часа, ссылка придёт сюда же';
+var VARS=[['имя','имя человека'],['поток','продукт и поток'],['дата_старта','дата и время'],['цена','цена'],['ссылка_оплаты','оплата заказа'],['ссылка_эфира','эфир'],['кабинет','вход в кабинет']];
+function varVal(k){var p=A.lyudi[0],pr=PR[selP]||A.produkty[0];
+  return {'имя':pii(NM.first(p)),'поток':esc(pr.nazv)+' · Поток #4','дата_старта':'15 января, 19:00 МСК','цена':rub(pr.cena),'ссылка_оплаты':esc(A.sayt)+'/pay/7Q2K','ссылка_эфира':esc(A.sayt)+'/efir','кабинет':esc(A.sayt)+'/kabinet'}[k]}
+function prevHTML(t,ch){var h=esc(t).replace(/\{\{([^}]+)\}\}/g,function(m,k){var v=varVal(k.trim());return v==null?'<mark>'+m+'</mark>':'<b>'+v+'</b>'});
+  if(!t)return '<p class="muted">Для этого канала текста нет: сообщение сюда не уйдёт</p>';
+  if(ch==='Email'){var lines=h.split('\n'),subj=lines[0].replace(/^Тема:\s*/,'');return '<div class="mail"><b>'+subj+'</b><p>'+lines.slice(1).join('\n').replace(/^\n+/,'')+'</p></div>'}
+  return '<div class="bub '+(ch==='TG'?'tg':'max')+'">'+h+'<time>'+hhmm(new Date())+'</time></div>'}
+function delayLbl(z){return z==='сразу'?'сразу':'через '+z}
+var TIPS={tekst:['text','Текст'],foto:['photo','Фото'],krug:['circle','Кружок'],golos:['mic','Голосовое'],video:['circle','Видео'],doc:['note','Документ']};
+R.soobshcheniya=function(){var s=S.soobshcheniya;
+  var act='<span class="seg"><button type="button" data-act="mtab" data-v="sh" aria-pressed="'+(mTab==='sh')+'">Шаблоны</button><button type="button" data-act="mtab" data-v="ch" aria-pressed="'+(mTab==='ch')+'">Цепочка</button><button type="button" data-act="mtab" data-v="rs" aria-pressed="'+(mTab==='rs')+'">Рассылки</button></span>';
+  var body='';
+  if(mTab==='sh'){var T0=A.shablony.filter(function(x){return x.id===selT})[0]||A.shablony[0];
+    var folders=['Все'];A.shablony.forEach(function(x){if(folders.indexOf(x.papka)<0)folders.push(x.papka)});
+    var fl=folders.map(function(n){var c=n==='Все'?A.shablony.length:A.shablony.filter(function(x){return x.papka===n}).length;return '<button type="button" data-act="fold" data-v="'+esc(n)+'" aria-pressed="'+(mFold===n)+'">'+esc(n)+'<em>'+c+'</em></button>'}).join('');
+    var list=A.shablony.filter(function(x){return mFold==='Все'||x.papka===mFold});
+    var tx=T0.tekst[mCh]||'';
+    body='<div class="msg"><div class="c" style="padding:10px"><div class="folders">'+fl+'</div></div><div style="min-width:0">'+
+      '<div class="c p0"><div class="ed"><div class="ed-l"><div class="ed-h"><h3>'+esc(T0.nazv)+'<br><span class="mono muted" style="font-size:12px">'+esc(T0.kod)+'</span></h3>'+
+      '<span class="seg">'+['TG','MAX','Email'].map(function(c){return '<button type="button" data-act="mch" data-v="'+c+'" aria-pressed="'+(mCh===c)+'">'+(c==='TG'?'Telegram':c)+'</button>'}).join('')+'</span>'+
+      '<button type="button" class="btn dark sm" data-act="save">Сохранить</button></div>'+
+      '<textarea data-tx aria-label="Текст сообщения" placeholder="Текст для канала '+mCh+'. Переменные справа: нажми, и она встанет туда, где курсор">'+esc(tx)+'</textarea>'+
+      '<div class="prev"><div class="prev-h">'+ic('eye')+'Так увидит человек</div><div data-prev>'+prevHTML(tx,mCh)+'</div></div></div>'+
+      '<div class="ed-r"><p class="lbl">Переменные</p><div class="vars">'+VARS.map(function(v){return '<button type="button" data-act="var" data-v="'+v[0]+'"><code>{{'+v[0]+'}}</code><small>'+v[1]+'</small></button>'}).join('')+'</div></div></div></div>'+
+      '<div class="c p0 mt"><div class="tw"><table class="tbl"><thead><tr><th>Шаблон</th><th>Папка</th><th>Каналы</th><th class="r">Отправлено</th><th>Включён</th></tr></thead><tbody>'+
+      list.map(function(x){return '<tr style="cursor:pointer" data-act="tpl" data-id="'+x.id+'"'+(x.id===T0.id?' class="hl"':'')+'><td><b>'+esc(x.nazv)+'</b><br><span class="mono muted">'+esc(x.kod)+'</span></td><td>'+esc(x.papka)+'</td><td><span class="ch-pills">'+x.kanaly.map(function(k){return '<span>'+k+'</span>'}).join('')+'</span></td><td class="r">'+f(x.otpr)+'</td><td><button type="button" class="sw-r" data-act="vkl" data-id="'+x.id+'" aria-pressed="'+!!x.vkl+'"><i class="sw"><i></i></i>'+(x.vkl?'да':'нет')+'</button></td></tr>'}).join('')+
+      '</tbody></table></div></div></div></div>'}
+  else if(mTab==='rs'){var sg=A.segmenty.filter(function(x){return x[0]===rsSeg})[0]||A.segmenty[0];
+    body='<div class="grid g21"><div class="c"><p class="lbl">Новая рассылка по базе</p>'+
+      '<div class="fl"><small>Кому</small><div class="seglist">'+A.segmenty.map(function(x){return '<button type="button" data-act="rsseg" data-v="'+x[0]+'" aria-pressed="'+(x[0]===sg[0])+'"><b>'+esc(x[1])+'</b><small>'+f(x[2])+'</small></button>'}).join('')+'</div></div>'+
+      '<div class="fl mt"><small>Канал</small><div><span class="seg">'+['TG','MAX','Email'].map(function(c){return '<button type="button" data-act="rsch" data-v="'+c+'" aria-pressed="'+(rsCh===c)+'">'+(c==='TG'?'Telegram':c)+'</button>'}).join('')+'</span></div></div>'+
+      '<div class="fl mt"><small>Текст · переменные как в шаблонах: {{имя}}, {{кабинет}}</small><textarea class="rs-tx" data-rs aria-label="Текст рассылки">'+esc(rsTx)+'</textarea></div>'+
+      '<div class="fl mt"><small>Когда</small><div class="opt">'+[['sejchas','Сейчас'],['zavtra','Завтра в 10:00'],['vybrat','Выбрать время']].map(function(x){return '<button type="button" data-act="rswhen" data-v="'+x[0]+'" aria-pressed="'+(rsWhen===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'+
+      '<div class="rs-go mt"><span>Получат <b>'+f(sg[2])+'</b> '+sl(sg[2],'человек','человека','человек')+' · '+(rsCh==='TG'?'Telegram':rsCh)+'</span><button type="button" class="btn dark" data-act="rsgo">'+ic('send')+'Запустить рассылку</button></div></div>'+
+      '<div class="c"><p class="lbl">Так увидит человек</p><div data-rsprev>'+prevHTML(rsTx,rsCh)+'</div><p class="muted" style="font-size:12.5px;margin:14px 0 0">Тем, кто отписался или заблокировал бота, не уйдёт: сервер вычеркнет их сам. Ссылки в тексте получат метку рассылки, и покупки по ним будут видны в «Источниках»</p></div></div>'+
+      '<div class="c p0 mt"><p class="lbl" style="margin:18px 20px 4px">Прошлые рассылки</p><div class="tw"><table class="tbl"><thead><tr><th>Рассылка</th><th>Каналы</th><th>Когда</th><th class="r">Получили</th><th class="r">Прочитали</th><th class="r">Нажали</th><th class="r">Купили</th></tr></thead><tbody>'+
+      A.rassylki.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td><span class="ch-pills">'+r[1].split(' · ').map(function(k){return '<span>'+k+'</span>'}).join('')+'</span></td><td class="nw">'+esc(r[2])+'</td><td class="r">'+f(r[3])+'</td><td class="r">'+pc(pct(r[4],r[3]))+'</td><td class="r">'+pc(pct(r[5],r[3]))+'</td><td class="r"><b class="sum">'+r[6]+'</b></td></tr>'}).join('')+
+      '</tbody></table></div></div>'}
+  else{var C=A.cepochka;
+    body='<div class="c"><div class="sh" style="margin:0 0 6px;align-items:center"><div><h1 style="font-size:20px">'+esc(C.nazv)+'</h1><p>'+[['канал',C.kanal],['запуск',C.trigger]].map(function(x){return x[0]+': <b>'+esc(x[1])+'</b>'}).join(' · ')+'</p></div><span class="sp"></span>'+
+      '<span class="chip acc">прошли '+f(C.proshli)+'</span><span class="chip dark">купили сразу '+C.kupili+'%</span></div></div>'+
+      '<ol class="chain mt">'+C.shagi.map(function(st,i){var t=TIPS[st.tip]||TIPS.tekst,op=openStep===i;
+        return '<li><span class="zad">'+delayLbl(st.zad)+'</span><button type="button" class="step" data-act="step" data-i="'+i+'" aria-expanded="'+op+'"><span class="tp">'+ic(t[0])+'</span><p>'+esc(st.tekst)+'<small>'+t[1]+(st.knopka?' · кнопка «'+esc(st.knopka)+'»':'')+'</small></p>'+
+          '<span class="r"><b>'+f(st.dost)+'</b>доставлено'+(st.nazh?'<br>нажали '+pc(pct(st.nazh,st.dost)):'')+'</span></button>'+
+          '<div class="step-ed"'+(op?'':' hidden')+'><div class="fl"><small>Задержка перед шагом</small><div class="opt">'+['сразу','30 мин','1 час','3 часа','1 день','3 дня','7 дней'].map(function(z){return '<button type="button" data-act="zad" data-i="'+i+'" data-v="'+z+'" aria-pressed="'+(st.zad===z)+'">'+z+'</button>'}).join('')+'</div></div>'+
+          '<div class="fl"><small>Что отправить</small><div class="opt">'+Object.keys(TIPS).map(function(k){return '<button type="button" data-act="tip" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(st.tip===k)+'">'+TIPS[k][1]+'</button>'}).join('')+'</div></div>'+
+          (st.knopka?'<div class="fl"><small>Кнопка</small><div class="knop" style="margin-top:6px"><b>'+esc(st.knopka)+' →</b><span class="mono muted" style="overflow-wrap:anywhere">'+esc(A.sayt)+esc(st.ssylka)+'</span></div></div>':'')+
+          '<button type="button" class="btn sm dark mt" data-act="step" data-i="'+i+'">Готово</button></div></li>'}).join('')+'</ol>'+
+      '<button type="button" class="btn" data-act="addstep">'+ic('plus')+'Добавить шаг</button>'}
+  s.innerHTML=head('Сообщения','Все тексты в одном месте: переменные подставляются сами, видно, что увидит человек',act)+body;
+  var rt=$('[data-rs]',s);if(rt)rt.oninput=function(){rsTx=rt.value;$('[data-rsprev]',s).innerHTML=prevHTML(rsTx,rsCh)};
+  var ta=$('[data-tx]',s);if(ta)ta.oninput=function(){var T0=A.shablony.filter(function(x){return x.id===selT})[0];if(T0)T0.tekst[mCh]=ta.value;$('[data-prev]',s).innerHTML=prevHTML(ta.value,mCh)}};
+
+/* закрытый Telegram-канал: заявка → приняли → привязала аккаунт на сайте → купила */
+function tgk(){var K=A.tg_kanal;if(!K)return '';var st=[['Подали заявку',K.zayavki,'в закрытый канал'],['Приняты',K.prinyaty,'бот принял сам'],['Привязали аккаунт',K.privyazali,'вошли на сайт через Telegram'],['Купили',K.kupili,'хоть один продукт']];
+  return '<div class="c mt"><p class="lbl">Закрытый Telegram-канал · месяц<span class="sp"></span><span class="chip acc">'+rub(K.vyr)+' с канала</span></p><div class="tgk">'+st.map(function(x,i){
+    return (i?'<span class="tgk-a">'+pc(pct(x[1],st[i-1][1]))+'</span>':'')+'<div><small>'+x[0]+'</small><b>'+f(x[1])+'</b><span class="muted">'+x[2]+'</span></div>'}).join('')+'</div></div>'}
+/* ===== ИСТОЧНИКИ ===== */
+var iPer='mes',iSort=['vyr','down'],newLink=false;
+var PER={seg:['Сегодня',.035],ned:['Неделя',.24],mes:['Месяц',1],vse:['Всё время',6.8]};
+R.istochniki=function(){var s=S.istochniki,k=PER[iPer][1];
+  var L=A.istochniki.map(function(x){var o={id:x.id,nazv:x.nazv,tip:x.tip,ssylka:x.ssylka};['pereh','zayav','reg','opl','vyr'].forEach(function(n){o[n]=Math.round(x[n]*k)});o.konv=pct(o.opl,o.pereh);o.rp=o.pereh?o.vyr/o.pereh:0;return o});
+  var tot={pereh:0,zayav:0,reg:0,opl:0,vyr:0};L.forEach(function(o){for(var n in tot)tot[n]+=o[n]});
+  var best=L.slice().sort(function(a,b){return b.vyr-a.vyr})[0];
+  L.sort(function(a,b){var d=(a[iSort[0]]>b[iSort[0]]?1:a[iSort[0]]<b[iSort[0]]?-1:0);return iSort[1]==='down'?-d:d});
+  var st=[['Переходы','pereh'],['Заявки','zayav'],['Регистрации','reg'],['Оплаты','opl']];
+  var fun=st.map(function(x,i){var h=Math.max(6,Math.sqrt(tot[x[1]]/Math.max(1,tot.pereh))*100),nx=st[i+1]?st[i+1][1]:null;
+    return '<div class="fs"><div class="col"><i style="height:'+h.toFixed(0)+'%"></i></div><small>'+x[0]+'</small><b>'+f(tot[x[1]])+'</b>'+(nx?'<span class="cv">'+pc(pct(tot[nx],tot[x[1]]))+'</span>':'')+'</div>'}).join('')+
+    '<div class="fs"><div class="col"><i style="height:64%"></i></div><small>Выручка</small><b>'+money(tot.vyr)+'</b><small class="rp">'+rub(tot.pereh?tot.vyr/tot.pereh:0)+' с каждого перехода</small></div>';
+  var th=function(lbl,key,r){return '<th'+(r?' class="r"':'')+'><button type="button" data-act="isort" data-v="'+key+'"'+(iSort[0]===key?' data-dir="'+iSort[1]+'"':'')+'>'+lbl+'</button></th>'};
+  var rows=L.map(function(o){var m=Math.max(1,o.pereh);
+    return '<tr'+(o.id===best.id?' class="best"':'')+'><td><b>'+esc(o.nazv)+'</b> <span class="chip">'+esc(o.tip)+'</span><div class="mono muted" style="font-size:11.5px">'+esc(o.ssylka)+'</div><div class="mf"><i style="width:100%"></i><i style="width:'+(o.zayav/m*100).toFixed(0)+'%"></i><i style="width:'+(o.reg/m*100).toFixed(0)+'%"></i><i style="width:'+Math.max(2,o.opl/m*100).toFixed(0)+'%"></i></div></td>'+
+      '<td class="r">'+f(o.pereh)+'</td><td class="r">'+f(o.zayav)+'</td><td class="r">'+f(o.reg)+'</td><td class="r">'+f(o.opl)+'</td><td class="r">'+pc(o.konv)+'</td><td class="r"><b class="sum">'+rub(o.vyr)+'</b></td><td class="r">'+rub(o.rp)+'</td></tr>'}).join('');
+  var per='<span class="seg">'+Object.keys(PER).map(function(p){return '<button type="button" data-act="iper" data-v="'+p+'" aria-pressed="'+(iPer===p)+'">'+PER[p][0]+'</button>'}).join('')+'</span>';
+  s.innerHTML=head('Источники','Сквозная воронка: от ссылки до денег. У каждого места, где ты говоришь о продукте, своя ссылка',per+'<button type="button" class="btn dark" data-act="newlink">'+ic('plus')+'Ссылка</button>')+
+    '<div class="newlink'+(newLink?' on':'')+'" data-nl><input type="text" placeholder="Где будет ссылка: видео про небо, эфир 18 декабря…" aria-label="Название ссылки" data-nlname><code data-nlcode>'+esc(A.sayt)+'/?utm_source=…</code><button type="button" class="btn sm" data-act="nlcopy">'+ic('copy')+'Скопировать</button></div>'+
+    '<div class="c mt"><p class="lbl">Воронка за период: '+PER[iPer][0].toLowerCase()+'</p><div class="funnel">'+fun+'</div></div>'+tgk()+
+    '<div class="c p0 mt"><div class="tw"><table class="tbl"><thead><tr><th>Ссылка</th>'+th('Переходы','pereh',1)+th('Заявки','zayav',1)+th('Рег.','reg',1)+th('Оплаты','opl',1)+th('Конв.','konv',1)+th('Выручка','vyr',1)+th('₽ с перехода','rp',1)+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  var nm=$('[data-nlname]',s);if(nm)nm.oninput=function(){var slug=nm.value.toLowerCase().replace(/[^a-zа-яё0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,28)||'…';
+    $('[data-nlcode]',s).textContent=A.sayt+'/?utm_source=link&utm_campaign='+slug}};
+
+/* ===== ДОЖИМ ===== */
+R.dozhim=function(){var s=S.dozhim,D=A.dozhim;
+  /* старт, дальше шаги колонками: каждый шаг = ждать → проверить оплату → сообщение */
+  var start=D.shagi[0],stages=[],cur3=null;
+  D.shagi.slice(1).forEach(function(n){if(n.t==='zhdat'||!cur3){cur3=[];stages.push(cur3)}cur3.push(n)});
+  var nodes='<div class="node zakaz"><small>старт</small><b>'+esc(start.nazv)+'</b><span class="n">'+start.n+'<em>сейчас</em></span></div>'+
+    stages.map(function(g,k){return '<span class="lnk"></span><div class="stage"><small class="stg">шаг '+(k+1)+'</small>'+g.map(function(n){
+      if(n.t==='zhdat')return '<div class="srow"><span>'+ic('clock')+esc(n.nazv)+'</span><b>'+n.n+'<em>ждут</em></b></div>';
+      if(n.t==='proverka')return '<div class="srow chk"><span>'+ic('check')+'Оплатила?</span><em>да → стоп</em></div>';
+      var sh=n.shablon?A.shablony.filter(function(x){return x.id===n.shablon})[0]:null;
+      return '<div class="srow snd"><span>'+ic('send')+esc(n.nazv)+(sh?'<i class="mono">'+esc(sh.kod)+'</i>':'')+'</span><b>+'+n.vernul+'<em>оплат</em></b></div>'}).join('')+'</div>'}).join('');
+  var wait=A.lyudi.filter(function(p){return p.st==='wait'});
+  var rows=wait.map(function(p){var b=p.pokupki.filter(function(x){return x[4]==='zhdet'})[0]||p.pokupki[0],m=/шаг (\d)/.exec(p.metki.join(' '));
+    return '<tr><td><span style="display:flex;gap:10px;align-items:center">'+ava(p,'sm')+'<b class="nw">'+pii(NM.imya(p))+'</b></span></td><td>'+esc(pnazv(b[0]))+(b[1]?'<br><small class="muted">'+esc(b[1])+'</small>':'')+'</td><td class="r"><b class="sum">'+rub(b[2])+'</b><br><small class="muted">заказ '+esc(b[3])+'</small></td><td><span class="chip ins">шаг '+(m?m[1]:1)+' из 3</span></td><td><button type="button" class="btn sm" data-act="lichno" data-id="'+p.id+'">Написать</button></td></tr>'}).join('');
+  var sc=D.scenarii.map(function(x,i){return '<div><span><b>'+esc(x[0])+'</b><small>запуск: '+esc(x[1])+' · '+x[2]+' '+sl(x[2],'шаг','шага','шагов')+'</small></span><button type="button" class="sw-r" data-act="scen" data-i="'+i+'" aria-pressed="'+!!x[3]+'"><i class="sw"><i></i></i>'+(x[3]?'работает':'выключен')+'</button></div>'}).join('');
+  s.innerHTML=head('Дожим','Создала заказ и не оплатила: напоминаем сами и сами проверяем, пришли ли деньги')+
+    '<div class="grid g3"><div class="c"><p class="lbl">В дожиме сейчас</p><div class="big">'+D.seychas+'<small>'+sl(D.seychas,'заказ','заказа','заказов')+'</small></div><div class="ne hatch"><small>Лежит рядом</small><b>'+rub(D.summa)+'</b></div></div>'+
+    '<div class="c"><p class="lbl">Вернули за месяц</p><div class="big">'+D.vernuli+'<small>'+sl(D.vernuli,'заказ','заказа','заказов')+'</small></div><small class="muted">каждый '+Math.round(100/D.vernuli_proc)+'-й из тех, кто бросил оплату</small></div>'+
+    '<div class="c"><p class="lbl">Деньги дожима</p><div class="big">'+rub(D.vernuli_sum)+'</div><small class="muted">без единого сообщения руками</small></div></div>'+
+    '<div class="c mt"><p class="lbl">Сценарий: 30 минут → 1 день → день до старта<span class="sp"></span><span class="chip acc">работает</span></p><div class="flow">'+nodes+'</div>'+
+    '<div class="exit"><span class="y">'+ic('check')+'Оплатила на любом шаге → дожим остановился сам</span><span class="n">'+ic('x')+'Не оплатила до старта → метка «не оплатила», зовём на следующий поток</span></div></div>'+
+    '<div class="grid g21 mt"><div class="c p0"><p class="lbl" style="margin:18px 20px 4px">Кто сейчас в дожиме</p><div class="tw"><table class="tbl"><thead><tr><th>Кто</th><th>Что</th><th class="r">Сумма</th><th>Где сейчас</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+    '<div class="c"><p class="lbl">Сценарии</p><div class="scen">'+sc+'</div></div></div>'};
+
+/* ===== ПОДДЕРЖКА ===== */
+var dFilter='all',selD=A.dialogi[0].id,typed={},rej={};
+function dlgBy(id){return A.dialogi.filter(function(d){return d.id===id})[0]}
+R.podderzhka=function(){var s=S.podderzhka;
+  var list=A.dialogi.filter(function(d){return dFilter==='all'||dFilter===d.st});
+  var flt=[['all','Все'],['open','Открытые'],['done','Решённые'],['efir','Из чата эфира']].map(function(x){return '<button type="button" data-act="df" data-v="'+x[0]+'" aria-pressed="'+(dFilter===x[0])+'">'+x[1]+'</button>'}).join('');
+  var left=dFilter==='efir'?A.efir_voprosy.map(function(q){var p=PB[q[0]];return '<div class="q"><span style="display:flex;gap:8px;align-items:center">'+ava(p,'sm')+'<b>'+pii(NM.short(p))+'</b><small style="margin-left:auto">'+q[1]+'</small></span><small style="margin-top:4px">'+esc(q[3])+'</small></div>'}).join(''):
+    list.map(function(d){var p=PB[d.kto],last=d.soobshch[d.soobshch.length-1];return '<button type="button" class="dlg" data-act="dlg" data-id="'+d.id+'" aria-pressed="'+(d.id===selD)+'">'+ava(p)+'<span style="min-width:0"><b>'+pii(NM.imya(p))+'</b><small>'+(last[0]==='my'?'Вы: ':'')+esc(Tp(last[2]))+'</small></span><span class="r">'+esc(d.vremya)+(d.novyh&&d.st==='open'?'<em>'+d.novyh+'</em>':'')+'</span></button>'}).join('');
+  var center='',right='';
+  if(dFilter==='efir'){center='<div class="sup-h"><b>Вопросы из чата эфира</b><span class="chip">'+A.efir_voprosy.length+'</span></div><div class="chat">'+A.efir_voprosy.map(function(q){var p=PB[q[0]];
+      return '<div class="cm"><small class="muted">'+pii(NM.imya(p))+' · '+q[1]+'</small><br>'+T(q[2])+'<time>'+esc(q[3])+'</time></div>'}).join('')+'</div>';
+    right='<div><p class="lbl">Как это работает</p><p class="muted" style="margin:0;font-size:13px">Вопросы из чата эфира сами попадают сюда. Неотвеченные уходят в черновики поддержки на следующий день</p></div>'}
+  else{var d=dlgBy(selD)||list[0];if(!d){center='<div class="chat"><p class="muted">Здесь пусто</p></div>'}else{selD=d.id;var p=PB[d.kto];
+    var msgs=d.soobshch.map(function(m){return '<div class="cm'+(m[0]==='my'?' my':'')+'">'+T(m[2])+'<time>'+esc(m[1])+'</time></div>'}).join('');
+    var showAI=d.chernovik&&d.st==='open'&&!d.otvet&&!rej[d.id];
+    var ai=showAI?'<div class="ai"><div class="ai-h">'+ic('spark')+'Черновик ответа · ИИ</div><p data-ai>'+(typed[d.id]?T(d.chernovik):'')+'</p>'+
+      '<div class="ai-k"><button type="button" class="btn dark sm" data-act="ai-send">Отправить как есть</button><button type="button" class="btn sm" data-act="ai-edit">Поправить</button><button type="button" class="btn sm ghost warn" data-act="ai-no">Не подходит</button></div>'+
+      '<div class="why">'+['неточно','не тот тон','этого нет в базе знаний','отвечу сама'].map(function(w){return '<button type="button" data-act="ai-why" data-v="'+w+'">'+w+'</button>'}).join('')+'</div></div>':'';
+    center='<div class="sup-h">'+ava(p,'sm')+'<b>'+pii(NM.imya(p))+'</b><span class="chip '+(d.st==='open'?'ins':'')+'">'+(d.st==='open'?'открыт':'решён')+'</span><button type="button" class="btn sm" data-act="resh">'+(d.st==='open'?'Решено':'Открыть снова')+'</button></div>'+
+      '<div class="chat">'+msgs+ai+'</div><div class="reply"><textarea data-reply placeholder="Ответ или вставь скрин" aria-label="Ответ"></textarea><button type="button" class="btn dark" data-act="reply" aria-label="Отправить">'+ic('send')+'</button></div>';
+    var buys=p.pokupki.filter(function(b){return b[4]!=='zhdet'});
+    right='<div class="who">'+ava(p,'lg')+'<div style="min-width:0"><b>'+pii(NM.imya(p))+'</b><small>'+pii(NM.pochta(p))+'</small></div></div>'+
+      '<div class="kvl"><div><span>Телефон</span><b>'+pii(NM.tel(p))+'</b></div><div><span>Telegram</span><b>'+pii(NM.tg(p))+'</b></div><div><span>Пришла</span><b>'+esc(SR[p.src].nazv)+'</b></div><div><span>Купила</span><b>'+rub(ltv(p))+'</b></div></div>'+
+      '<div><p class="lbl">Доступы</p>'+(buys.length?buys.map(function(b){return '<span class="chip acc" style="margin:0 4px 4px 0">'+esc(pnazv(b[0]))+'</span>'}).join(''):'<small class="muted">пока нет</small>')+'</div>'+
+      (p.metki.length?'<div><p class="lbl">Метки</p>'+p.metki.map(function(m){return '<span class="chip line" style="margin:0 4px 4px 0">'+esc(m)+'</span>'}).join('')+'</div>':'')+
+      '<button type="button" class="btn" data-act="person-go" data-id="'+p.id+'">Открыть карточку '+ic('arrow')+'</button>'}}
+  s.innerHTML=head('Поддержка','ИИ пишет черновик, человек проверяет. Не подошло - отметка уходит в базу знаний')+
+    '<div class="c p0"><div class="sup"><div class="sup-l"><div class="flt">'+flt+'</div>'+left+'</div><div class="sup-c">'+center+'</div><div class="sup-r">'+right+'</div></div></div>';
+  var d2=dlgBy(selD),el=$('[data-ai]',s);if(el&&d2&&!typed[d2.id]&&dFilter!=='efir'){typed[d2.id]=1;typeAI(el,d2.chernovik)}};
+function typeAI(el,src){var plain=Tp(src),i=0,stepN=Math.max(2,Math.ceil(plain.length/70));
+  if(REDUCE){el.innerHTML=T(src);return}el.classList.add('typing');
+  (function wr(){if(!el.isConnected)return;i+=stepN;if(i>=plain.length){el.classList.remove('typing');el.innerHTML=T(src);return}el.textContent=plain.slice(0,i);setTimeout(wr,16)})()}
+
+/* ---------- действия по data-act ---------- */
+var act={
+  tbper:function(b){tbPer=b.dataset.v;R.puls()},
+  zf:function(b){zFilter=b.dataset.v;R.zakazy()},
+  zpay:function(b){copy(A.sayt+'/pay/'+b.dataset.n,'Ссылка на оплату заказа #'+b.dataset.n+' скопирована: место держится, пока ссылка живая')},
+  zvoz:function(b){var z=zBy(b.dataset.n);if(!z)return;z.st='vozvrat';z.pol=0;R.zakazy();say('Возврат оформлен: деньги вернутся за 1-5 дней, доступ закрылся, письмо ушло')},
+  zras:function(b){var z=zBy(b.dataset.n);say('Напоминание про вторую часть ушло: '+NM.first(PB[z.p])+', '+rub(z.sum-z.pol)+'. В образце ничего не отправляется')},
+  zcsv:zcsv,
+  ef:function(b){eSel=b.dataset.id;var E=efBy(eSel);eTab=E&&E.ocenki?'oc':'nap';R.efiry()},
+  etab:function(b){eTab=b.dataset.v;R.efiry()},
+  enap:function(b){var n=efBy(eSel).napom[+b.dataset.i];n[3]=n[3]?0:1;R.efiry()},
+  enapt:function(){selT='napom_30';mTab='sh';mFold='Все';mCh='TG';go('soobshcheniya')},
+  ecsv:ecsv,
+  ecopy:function(){copy(A.sayt+'/efir/'+eSel,'Ссылка на страницу эфира скопирована')},
+  efq:function(){dFilter='efir';go('podderzhka')},
+  enew:function(){say('Новый эфир: дата, продукт или открытый, напоминания включатся сами по шаблонам')},
+  rsseg:function(b){rsSeg=b.dataset.v;R.soobshcheniya()},
+  rsch:function(b){rsCh=b.dataset.v;R.soobshcheniya()},
+  rswhen:function(b){rsWhen=b.dataset.v;R.soobshcheniya()},
+  rsgo:function(){var sg=A.segmenty.filter(function(x){return x[0]===rsSeg})[0];say('Рассылка поставлена: '+f(sg[2])+' '+sl(sg[2],'человек','человека','человек')+', '+(rsWhen==='sejchas'?'уходит сейчас':rsWhen==='zavtra'?'завтра в 10:00':'во время, которое выберешь')+'. В образце ничего не отправляется')},
+  sost:function(b){panelSost=b.dataset.v;R.panel()},  sound:function(){SOUND=!SOUND;if(SOUND){ping([660,990]);say('Звук включён: пикнет на регистрацию, двойной сигнал на оплату')}R.puls()},
+  pop:function(b){b.nextElementSibling.classList.toggle('on')},
+  newprod:function(b){say('Новый продукт «'+b.dataset.v+'»: тип задаёт, есть ли у него потоки, места и продление');b.parentElement.classList.remove('on')},
+  prod:function(b){selP=b.dataset.id;R.produkty()},
+  klon:function(b){var P=PR[selP],src=P.potoki[+b.dataset.i]||P.potoki[0];P.potoki.unshift([nextName(P.potoki[0][0]),'дата не задана','chernovik',src[3],0,0]);hlRow=0;R.produkty();say('Скопировала поток «'+src[0]+'»: программа, сообщения и напоминания на месте, осталось поставить дату')},
+  sozdat:function(){var P=PR[selP];P.potoki.unshift(['Новый поток','дата не задана','chernovik',0,0,0]);hlRow=0;R.produkty();say('Пустой поток создан. Чаще удобнее «Клонировать последний»')},
+  zakryt:function(b){PR[selP].potoki[+b.dataset.i][2]='zakryt';R.produkty();say('Набор закрыт: кнопка оплаты на странице сменилась на «Записаться в лист ожидания»')},
+  otkryt:function(b){PR[selP].potoki[+b.dataset.i][2]='nabor';R.produkty();say('Набор открыт: оплата на странице продукта снова принимается')},
+  izm:function(){say('Редактор потока на платформе: дата, цена, места, программа по дням')},
+  pf:function(b){pFilter=b.dataset.v;R.lyudi()},
+  person:function(b){selPerson=+b.dataset.id;pTab='hr';R.lyudi();if(innerWidth<1100){var c=$('[data-pcard]');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}},
+  'person-go':function(b){selPerson=+b.dataset.id;pTab='hr';pFilter='all';go('lyudi')},
+  ptab:function(b){pTab=b.dataset.v;R.lyudi()},
+  send:function(b){var p=PB[selPerson];say('«'+b.dataset.v+'» ушло: '+NM.pochta(p)+' и Telegram '+NM.tg(p)+'. В образце ничего не отправляется')},
+  otozvat:function(b){var p=PB[selPerson],i=+b.dataset.i;p.dost[i]=p.dost[i]==='off'?'':'off';R.lyudi();say(p.dost[i]==='off'?'Доступ отозван, кабинет закрылся сразу':'Доступ возвращён')},
+  perenos:function(b){var p=PB[selPerson],x=p.pokupki[+b.dataset.i],P=PR[x[0]],nx=P.potoki.filter(function(t){return t[2]==='nabor'||t[2]==='chernovik'})[0];
+    if(nx&&nx[0]!==x[1]){x[1]=nx[0];R.lyudi();say('Перенесла на «'+nx[0]+'»: старый доступ закрыт, новый открыт, письмо ушло')}else say('Следующего потока пока нет: создай его в «Продуктах»')},
+  dat:function(){var p=PB[selPerson];p.pokupki.push([A.produkty[0].id,A.produkty[0].potoki[0][0],0,'11 дек','vruchnuyu']);if(p.st==='none')p.st='paid';pTab='dost';R.lyudi();say('Доступ выдан вручную, письмо «Доступ выдан» ушло')},
+  note:function(){var i=$('[data-note]');if(!i||!i.value.trim())return;PB[selPerson].zametki.push(['vl','сегодня',i.value.trim()]);R.lyudi();say('Заметку видит вся команда')},
+  csv:csv,
+  mtab:function(b){mTab=b.dataset.v;R.soobshcheniya()},
+  fold:function(b){mFold=b.dataset.v;var l=A.shablony.filter(function(x){return mFold==='Все'||x.papka===mFold});if(l[0]&&l.indexOf(A.shablony.filter(function(x){return x.id===selT})[0])<0)selT=l[0].id;R.soobshcheniya()},
+  tpl:function(b){selT=b.dataset.id;R.soobshcheniya();window.scrollTo({top:0,behavior:'smooth'})},
+  mch:function(b){mCh=b.dataset.v;R.soobshcheniya()},
+  'var':function(b){var ta=$('[data-tx]');if(!ta)return;var v='{{'+b.dataset.v+'}}',a=ta.selectionStart||ta.value.length,z=ta.selectionEnd||a;
+    ta.value=ta.value.slice(0,a)+v+ta.value.slice(z);ta.focus();ta.selectionStart=ta.selectionEnd=a+v.length;ta.oninput()},
+  save:function(){say('Шаблон сохранён. Его подхватят все цепочки и напоминания, где он стоит')},
+  vkl:function(b,e){e.stopPropagation();var x=A.shablony.filter(function(t){return t.id===b.dataset.id})[0];x.vkl=x.vkl?0:1;R.soobshcheniya()},
+  step:function(b){var i=+b.dataset.i;openStep=openStep===i?-1:i;R.soobshcheniya()},
+  zad:function(b){A.cepochka.shagi[+b.dataset.i].zad=b.dataset.v;R.soobshcheniya()},
+  tip:function(b){A.cepochka.shagi[+b.dataset.i].tip=b.dataset.v;R.soobshcheniya()},
+  addstep:function(){A.cepochka.shagi.push({zad:'1 день',tip:'tekst',tekst:'Новое сообщение цепочки',knopka:'',ssylka:'',dost:0,nazh:0});openStep=A.cepochka.shagi.length-1;R.soobshcheniya()},
+  iper:function(b){iPer=b.dataset.v;R.istochniki()},
+  isort:function(b){var k=b.dataset.v;iSort=[k,iSort[0]===k&&iSort[1]==='down'?'up':'down'];R.istochniki()},
+  newlink:function(){newLink=!newLink;R.istochniki();if(newLink){var i=$('[data-nlname]');if(i)i.focus()}},
+  nlcopy:function(){var c=$('[data-nlcode]');if(c)copy(c.textContent,'Ссылка скопирована: заявки и оплаты по ней будут видны в этой таблице')},
+  lichno:function(b){var id=+b.dataset.id,d=A.dialogi.filter(function(x){return x.kto===id})[0];if(d){selD=d.id;dFilter='all';go('podderzhka')}else say('Переписки ещё нет: откроется новый диалог с '+NM.first(PB[id]))},
+  scen:function(b){var x=A.dozhim.scenarii[+b.dataset.i];x[3]=x[3]?0:1;R.dozhim()},
+  df:function(b){dFilter=b.dataset.v;R.podderzhka()},
+  dlg:function(b){selD=b.dataset.id;var d=dlgBy(selD);if(d)d.novyh=0;R.podderzhka();counters()},
+  'dlg-go':function(b){selD=b.dataset.id;dFilter='all';go('podderzhka')},
+  resh:function(){var d=dlgBy(selD);d.st=d.st==='open'?'done':'open';R.podderzhka();counters()},
+  'ai-send':function(){var d=dlgBy(selD);d.soobshch.push(['my',hhmm(new Date()),d.chernovik]);d.otvet=1;d.novyh=0;R.podderzhka();counters();say('Ответ ушёл. Черновик принят как есть: в базу знаний плюс')},
+  'ai-edit':function(){var t=$('[data-reply]'),d=dlgBy(selD);if(t){t.value=Tp(d.chernovik);t.focus()}},
+  'ai-no':function(){var w=$('.why');if(w)w.classList.toggle('on')},
+  'ai-why':function(b){rej[selD]=1;R.podderzhka();say('Записал «'+b.dataset.v+'»: следующий черновик это учтёт')},
+  reply:function(){var t=$('[data-reply]'),d=dlgBy(selD);if(!t||!t.value.trim()||!d)return;d.soobshch.push(['my',hhmm(new Date()),t.value.trim().replace(/[{}]/g,'')]);d.otvet=1;d.novyh=0;R.podderzhka();counters()}
+};
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');
+  if(b&&act[b.dataset.act]){if(b.tagName==='A')e.preventDefault();act[b.dataset.act](b,e);return}
+  if(!e.target.closest('.pop'))$$('.pop-m.on').forEach(function(m){m.classList.remove('on')});
+  var a=e.target.closest('a[href^="#"]');if(a){var id=a.getAttribute('href').slice(1);if(R[id]){e.preventDefault();go(id)}}
+});
+document.addEventListener('keydown',function(e){if((e.key==='d'||e.key==='в'||e.key==='D'||e.key==='В')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))setDemo(!DEMO)});
+
+/* ---------- шапка: поиск, демо, владелица, счётчики ---------- */
+var find=$('[data-find]');if(find)find.addEventListener('input',function(){pQ=find.value;pFilter='all';if(cur!=='lyudi')go('lyudi');else R.lyudi()});
+function counters(){var c=$('[data-cnt="dozhim"]');if(c)c.textContent=A.dozhim.seychas;
+  var o=A.dialogi.filter(function(d){return d.st==='open'&&!d.otvet}).length,s=$('[data-cnt="podderzhka"]');if(s)s.textContent=o||''}
+function rOwner(){var o=$('[data-owner]');if(!o)return;var n=A.vladelica.split(' ');
+  o.innerHTML=(DEMO?'<span class="ava sm pii">·</span>':'<span class="ava sm" style="background:var(--dark)">'+esc(n[0][0]+(n[1]?n[1][0]:''))+'</span>')+'<span><b>'+pii(team('vl'))+'</b><small>владелица</small></span>'}
+function setDemo(on){DEMO=!!on;root.classList.toggle('demo-on',DEMO);var sw=$('[data-demo-sw]');if(sw)sw.setAttribute('aria-pressed',DEMO);
+  try{localStorage.setItem(KEY,DEMO?'1':'0')}catch(e){}rOwner();again();if(find&&pQ)find.value=''
+  ,pQ=''}
+var sw=$('[data-demo-sw]');if(sw)sw.addEventListener('click',function(){setDemo(!DEMO);say(DEMO?'Демо включено: можно показывать экран. Имена, контакты и выгрузки заменены':'Демо выключено: видны настоящие данные')});
+
+/* ---------- старт ---------- */
+var BL=/[?&#]blok=([\w-]+)/.exec(Q),BLOK=!!(BL&&R[BL[1]]);
+root.classList.toggle('demo-on',DEMO);if(sw)sw.setAttribute('aria-pressed',DEMO);
+rOwner();counters();
+var start=BLOK?BL[1]:(location.hash.slice(1).split(/[?&]/)[0]);
+go(R[start]?start:'panel',true);
+loop();
+})();
+
+</script>
+</body>
+</html>

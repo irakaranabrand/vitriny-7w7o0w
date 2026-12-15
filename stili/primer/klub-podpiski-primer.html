@@ -614,6 +614,16 @@ dialog.lb img{max-height:92vh;border-radius:18px;margin:auto}
 .cookie.ck-static{position:static;max-width:380px;margin:40px auto}
 @media (prefers-reduced-motion:reduce){.cookie .ck-in{animation:none}}
 
+/* Фишка «Демо-режим» · скилл sayt-stili. Кнопка «Демо» внизу слева: имена, буквы-аватарки, ники, почты и карты
+   подменяются заглушками (стили 7 и 8). Работает только на элементах с data-pd. Цвета - переменные сборщика */
+.demo-sw{position:fixed;left:18px;bottom:18px;z-index:100002;display:inline-flex;align-items:center;gap:8px;font:800 12px/1 var(--fb,'Manrope',system-ui,sans-serif);text-transform:uppercase;letter-spacing:.06em;background:var(--card,#fff);color:var(--ink,#111);border:1.5px solid var(--ink,#111);border-radius:30px;padding:10px 14px;cursor:pointer;box-shadow:0 6px 20px -8px rgba(0,0,0,.35)}
+.demo-sw::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.demo-sw[aria-pressed="true"]{background:var(--acc,#e33);color:var(--ink,#111);border-color:var(--ink,#111)}
+.demo-sw[aria-pressed="true"]::before{background:currentColor}
+.demo-tag-pd{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100000;display:none;font:800 12px/1 var(--fb,'Manrope',system-ui,sans-serif);letter-spacing:.14em;background:var(--acc,#e33);color:var(--ink,#111);border-radius:30px;padding:8px 16px;pointer-events:none}
+html.demo-on .demo-tag-pd{display:block}
+@media (max-width:960px){.demo-sw{left:10px;bottom:124px;padding:9px 12px}}
+
 :root{--bg:#F8F6FF;--bg2:#EEECF6;--paper:#FCFBFF;--card:#FFFFFF;--ink:#211D2E;--ink2:#3B3747;--muted:#7B7886;--line:#DCDAE4;--acc:#A98BFF;--acc-l:#C7B4FF;--acc-d:#8B72D1;--acc-ink:#4C3F73;--acc-50:#F4F0FF;--acc-rgb:169 139 255;--spark-h:256;--ins:#5B2EE0;--dark:#17142A;--dark2:#272439;--dark3:#100E1D;--dark-line:#3A374A;--on-dark:#F8F6FF;--on-dark-mute:#A9A7B4;--on-dark-2:#D8D6E1;}
 </style>
 <script>/*sobrat-blok*/(function(){var m=/[?&#]blok=([\w-]+)/.exec(location.search+location.hash);if(!m)return;
@@ -708,16 +718,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="tabl rv">
       <div class="tabl-h"><div><b>Таблица результатов</b><span>сентябрь - ноябрь · образец</span></div><span class="itogo" data-count="1240000" data-suffix=" ₽">1 240 000 ₽</span></div>
       <ol>
-        <li><span class="m">1</span><span class="ava">М</span><span class="kto"><b>Марина К.</b><span>34 расклада</span></span><span class="sum">214 000 ₽</span></li>
-        <li><span class="m">2</span><span class="ava">О</span><span class="kto"><b>Ольга С.</b><span>28 раскладов</span></span><span class="sum">176 500 ₽</span></li>
-        <li><span class="m">3</span><span class="ava">С</span><span class="kto"><b>Светлана Д.</b><span>21 расклад</span></span><span class="sum">142 000 ₽</span></li>
-        <li><span class="m">4</span><span class="ava">Е</span><span class="kto"><b>Елена В.</b><span>18 раскладов</span></span><span class="sum">118 300 ₽</span></li>
-        <li><span class="m">5</span><span class="ava">А</span><span class="kto"><b>Алина Р.</b><span>15 раскладов</span></span><span class="sum">96 000 ₽</span></li>
-        <li><span class="m">6</span><span class="ava">Н</span><span class="kto"><b>Наталья П.</b><span>12 раскладов</span></span><span class="sum">84 500 ₽</span></li>
-        <li><span class="m">7</span><span class="ava">Ю</span><span class="kto"><b>Юлия М.</b><span>11 раскладов</span></span><span class="sum">71 000 ₽</span></li>
-        <li><span class="m">8</span><span class="ava">Д</span><span class="kto"><b>Дарья Л.</b><span>9 раскладов</span></span><span class="sum">58 200 ₽</span></li>
-        <li><span class="m">9</span><span class="ava">И</span><span class="kto"><b>Марина Т.</b><span>7 раскладов</span></span><span class="sum">43 000 ₽</span></li>
-        <li><span class="m">10</span><span class="ava">В</span><span class="kto"><b>Вера Н.</b><span>6 раскладов</span></span><span class="sum">36 000 ₽</span></li>
+        <li><span class="m">1</span><span class="ava" data-pd="bukva">М</span><span class="kto"><b data-pd="imya">Марина К.</b><span>34 расклада</span></span><span class="sum">214 000 ₽</span></li>
+        <li><span class="m">2</span><span class="ava" data-pd="bukva">О</span><span class="kto"><b data-pd="imya">Ольга С.</b><span>28 раскладов</span></span><span class="sum">176 500 ₽</span></li>
+        <li><span class="m">3</span><span class="ava" data-pd="bukva">С</span><span class="kto"><b data-pd="imya">Светлана Д.</b><span>21 расклад</span></span><span class="sum">142 000 ₽</span></li>
+        <li><span class="m">4</span><span class="ava" data-pd="bukva">Е</span><span class="kto"><b data-pd="imya">Елена В.</b><span>18 раскладов</span></span><span class="sum">118 300 ₽</span></li>
+        <li><span class="m">5</span><span class="ava" data-pd="bukva">А</span><span class="kto"><b data-pd="imya">Алина Р.</b><span>15 раскладов</span></span><span class="sum">96 000 ₽</span></li>
+        <li><span class="m">6</span><span class="ava" data-pd="bukva">Н</span><span class="kto"><b data-pd="imya">Наталья П.</b><span>12 раскладов</span></span><span class="sum">84 500 ₽</span></li>
+        <li><span class="m">7</span><span class="ava" data-pd="bukva">Ю</span><span class="kto"><b data-pd="imya">Юлия М.</b><span>11 раскладов</span></span><span class="sum">71 000 ₽</span></li>
+        <li><span class="m">8</span><span class="ava" data-pd="bukva">Д</span><span class="kto"><b data-pd="imya">Дарья Л.</b><span>9 раскладов</span></span><span class="sum">58 200 ₽</span></li>
+        <li><span class="m">9</span><span class="ava" data-pd="bukva">И</span><span class="kto"><b data-pd="imya">Марина Т.</b><span>7 раскладов</span></span><span class="sum">43 000 ₽</span></li>
+        <li><span class="m">10</span><span class="ava" data-pd="bukva">В</span><span class="kto"><b data-pd="imya">Вера Н.</b><span>6 раскладов</span></span><span class="sum">36 000 ₽</span></li>
       </ol>
       <p class="tabl-pr">И ещё 23 участницы с подтверждёнными оплатами</p>
     </div>
@@ -733,17 +743,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="istorii">
       <article class="ist rv">
-        <div class="ist-h"><span class="ava">М</span><div><b>Марина К.</b><span>бухгалтер, образец</span></div><span class="sum">214 000 ₽<small>со скринами</small></span></div>
+        <div class="ist-h"><span class="ava" data-pd="bukva">М</span><div><b data-pd="imya">Марина К.</b><span>бухгалтер, образец</span></div><span class="sum">214 000 ₽<small>со скринами</small></span></div>
         <div class="puzyr"><p class="plat">Поступление 4 500 ₽ · расклад на отношения</p><p class="plat">Поступление 4 500 ₽ · расклад на год</p><p>Спасибо, всё сбылось один в один, записываю маму</p></div>
         <p class="ist-p">Начала с раскладов подругам, через два месяца очередь на неделю вперёд</p>
       </article>
       <article class="ist rv">
-        <div class="ist-h"><span class="ava">О</span><div><b>Ольга С.</b><span>в декрете, образец</span></div><span class="sum">176 500 ₽<small>со скринами</small></span></div>
+        <div class="ist-h"><span class="ava" data-pd="bukva">О</span><div><b data-pd="imya">Ольга С.</b><span>в декрете, образец</span></div><span class="sum">176 500 ₽<small>со скринами</small></span></div>
         <div class="puzyr"><p class="ya">Можно расклад на работу? Сколько стоит?</p><p>3 500 ₽, отвечу голосом сегодня вечером</p><p class="plat">Поступление 3 500 ₽</p></div>
         <p class="ist-p">Разборы голосовыми, пока ребёнок спит. 28 раскладов за осень</p>
       </article>
       <article class="ist rv">
-        <div class="ist-h"><span class="ava">С</span><div><b>Светлана Д.</b><span>без блога, образец</span></div><span class="sum">142 000 ₽<small>со скринами</small></span></div>
+        <div class="ist-h"><span class="ava" data-pd="bukva">С</span><div><b data-pd="imya">Светлана Д.</b><span>без блога, образец</span></div><span class="sum">142 000 ₽<small>со скринами</small></span></div>
         <div class="puzyr"><p>Таро-разбор недели в канал по воскресеньям</p><p class="plat">Новых заявок: 9 · оплачено 6</p></div>
         <p class="ist-p">Канал на 400 человек и один пост в неделю. Клиенты приходят оттуда</p>
       </article>
@@ -810,10 +820,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div class="vz"><div class="lenta">
           <div class="lenta-h">Стена побед<span>так пишут участницы</span></div>
           <div class="lenta-okno"><ul>
-            <li><span class="ava">М</span><div><b>Марина</b>Первая оплата 2 000 ₽ за расклад на год!</div></li>
-            <li><span class="ava">О</span><div><b>Ольга</b>Клиентка записала ко мне сестру</div></li>
-            <li><span class="ava">С</span><div><b>Светлана</b>6 заявок с одного поста в канале</div></li>
-            <li><span class="ava">Е</span><div><b>Елена</b>Подняла цену до 3 500 ₽, никто не ушёл</div></li>
+            <li><span class="ava" data-pd="bukva">М</span><div><b data-pd="imya">Марина</b>Первая оплата 2 000 ₽ за расклад на год!</div></li>
+            <li><span class="ava" data-pd="bukva">О</span><div><b data-pd="imya">Ольга</b>Клиентка записала ко мне сестру</div></li>
+            <li><span class="ava" data-pd="bukva">С</span><div><b data-pd="imya">Светлана</b>6 заявок с одного поста в канале</div></li>
+            <li><span class="ava" data-pd="bukva">Е</span><div><b data-pd="imya">Елена</b>Подняла цену до 3 500 ₽, никто не ушёл</div></li>
           </ul></div>
         </div></div>
         <div><span class="vn-n"><b>06</b> / сообщество</span><h3 class="h3">Сообщество, где доходят до результата</h3><span class="cennost-m">Ты идёшь не одна</span>
@@ -959,7 +969,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </article>
       <article class="bon rev rv">
         <div class="bon-v"><div class="orbita"><div class="orbita-k">
-          <span class="ava" style="--a:0deg"><span>М</span></span><span class="ava" style="--a:51deg"><span>О</span></span><span class="ava" style="--a:103deg"><span>С</span></span><span class="ava" style="--a:154deg"><span>Е</span></span><span class="ava" style="--a:206deg"><span>А</span></span><span class="ava" style="--a:257deg"><span>Н</span></span><span class="ava" style="--a:309deg"><span>Ю</span></span>
+          <span class="ava" style="--a:0deg"><span data-pd="bukva">М</span></span><span class="ava" style="--a:51deg"><span data-pd="bukva">О</span></span><span class="ava" style="--a:103deg"><span data-pd="bukva">С</span></span><span class="ava" style="--a:154deg"><span data-pd="bukva">Е</span></span><span class="ava" style="--a:206deg"><span data-pd="bukva">А</span></span><span class="ava" style="--a:257deg"><span data-pd="bukva">Н</span></span><span class="ava" style="--a:309deg"><span data-pd="bukva">Ю</span></span>
         </div><div class="orbita-c"><b>21.12</b><span>первая тройка</span></div></div></div>
         <div><span class="bon-n">бонус 02</span><h3 class="h3">Место в первой тройке</h3><p>Тройка - мини-группа из трёх участниц твоего уровня, где практикуют расклады друг на друге. Первые тройки собираем 21 декабря</p><ul class="galki"><li>Практика до Нового года</li><li>Рядом девушки с той же целью</li></ul></div>
       </article>
@@ -1178,11 +1188,12 @@ $$('.karta-sc').forEach(function(sc){
 });
 /* имена участниц печатаются на карте по очереди */
 $$('.kk-imya[data-imena]').forEach(function(e){
-  var im=e.getAttribute('data-imena').split('|').map(function(s){return s.trim()}).filter(Boolean),n=0;
+  function spisok(){return e.getAttribute('data-imena').split('|').map(function(s){return s.trim()}).filter(Boolean)}
+  var im=spisok(),n=0;
   if(!im.length)return;
   if(tiho||im.length<2){e.textContent=im[0];e.classList.add('gotovo');return}
   function pechat(s,i){e.textContent=s.slice(0,i);if(i<s.length)setTimeout(function(){pechat(s,i+1)},70+Math.random()*60);else setTimeout(function(){stir(s,s.length)},2200)}
-  function stir(s,i){e.textContent=s.slice(0,i);if(i>0)setTimeout(function(){stir(s,i-1)},35);else{n=(n+1)%im.length;setTimeout(function(){pechat(im[n],1)},300)}}
+  function stir(s,i){e.textContent=s.slice(0,i);if(i>0)setTimeout(function(){stir(s,i-1)},35);else{im=spisok();n=(n+1)%im.length;setTimeout(function(){pechat(im[n],1)},300)}}
   pechat(im[0],1);
 });
 /* номер карты досчитывает */
@@ -1258,6 +1269,55 @@ document.querySelectorAll('.podval .pd-year').forEach(function(y){y.textContent=
   el.addEventListener('click',function(e){
     if(e.target.closest('.ck-ok,.ck-x')){el.hidden=true;try{localStorage.setItem(key,String(Date.now()))}catch(er){}}
   });
+})();
+
+/* Фишка «Демо-режим» (стили 7 и 8). Подменяет текст элементов с data-pd: imya, bukva, nik, pochta, tel, karta, ssylka, foto.
+   Личная ссылка меняется ещё и в кнопках «скопировать» и готовых приглашениях. Имена на 3D-карте (data-imena) - тоже.
+   Настоящее значение хранится в памяти страницы, а не в атрибутах. Включить сразу: ?demo=1. Помнит выбор до закрытия вкладки.
+   ВАЖНО: это прячет от экрана, но не из кода страницы - для публичной ссылки собирать копию сборщиком с флагом --demo */
+(function(){
+var els=[].slice.call(document.querySelectorAll('[data-pd]'));if(!els.length)return;
+var root=document.documentElement,KEY='klub-demo',on=false,orig=new Map(),attrs=new Map(),names={},nn=0,sw=null,NEW='klub.example/p/demo';
+var FOTO='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="#bbb"/></svg>');
+function lab(k,t){
+  if(k==='imya'){t=t.replace(/\s+/g,' ').trim();if(!names[t]){nn++;names[t]='Участница '+(nn<10?'0':'')+nn}return names[t]}
+  return {ssylka:'ссылка скрыта',bukva:'•',nik:'@ник_скрыт',pochta:'почта скрыта',tel:'телефон скрыт',karta:'карта скрыта'}[k]||'скрыто'}
+var links=[];els.forEach(function(e){if(e.getAttribute('data-pd')==='ssylka'){var s=e.textContent.trim();if(s)links.push(s)}});
+var tx=new Map();
+function swapText(v){
+  if(!links.length)return;
+  if(v){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;
+      var t=n.nodeValue,c=false;links.forEach(function(l){if(t.indexOf(l)>-1){t=t.split(l).join(NEW);c=true}});
+      if(c){if(!tx.has(n))tx.set(n,n.nodeValue);n.nodeValue=t}}}
+  else tx.forEach(function(o,n){n.nodeValue=o})}
+function swapAttrs(v){
+  swapText(v);
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){
+    if(e.hasAttribute('data-imena')){
+      if(v){if(!attrs.has(e))attrs.set(e,{'data-imena':e.getAttribute('data-imena')});
+        e.setAttribute('data-imena',attrs.get(e)['data-imena'].split('|').map(function(s,i){return i?lab('imya',s):s}).join('|'))}
+      else if(attrs.has(e)&&attrs.get(e)['data-imena']!=null)e.setAttribute('data-imena',attrs.get(e)['data-imena'])}
+    if(!links.length)return;
+    [].forEach.call(e.attributes,function(a){
+      if(v){var t=a.value,c=false;links.forEach(function(l){if(t.indexOf(l)>-1){t=t.split(l).join(NEW);c=true}});
+        if(c){var o=attrs.get(e)||{};if(!(a.name in o))o[a.name]=a.value;attrs.set(e,o);e.setAttribute(a.name,t)}}
+      else if(attrs.has(e)&&a.name!=='data-imena'&&(a.name in attrs.get(e)))e.setAttribute(a.name,attrs.get(e)[a.name])})})}
+function apply(v){on=!!v;root.classList.toggle('demo-on',on);
+  els.forEach(function(e){var k=e.getAttribute('data-pd');
+    if(k==='foto'){if(on){if(!orig.has(e))orig.set(e,[e.getAttribute('src'),e.getAttribute('alt')]);e.setAttribute('src',FOTO);e.setAttribute('alt','')}
+      else if(orig.has(e)){e.setAttribute('src',orig.get(e)[0]);e.setAttribute('alt',orig.get(e)[1]||'')}return}
+    if(on){if(!orig.has(e))orig.set(e,e.textContent);e.textContent=lab(k,orig.get(e))}
+    else if(orig.has(e))e.textContent=orig.get(e)});
+  swapAttrs(on);
+  if(sw)sw.setAttribute('aria-pressed',on);try{sessionStorage.setItem(KEY,on?'1':'0')}catch(x){}}
+sw=document.querySelector('[data-demo-sw]');
+if(!sw){sw=document.createElement('button');sw.type='button';sw.className='demo-sw';sw.setAttribute('data-demo-sw','');sw.setAttribute('aria-pressed','false');sw.textContent='Демо';document.body.appendChild(sw)}
+var tag=document.createElement('div');tag.className='demo-tag-pd';tag.textContent='ДЕМО';document.body.appendChild(tag);
+sw.addEventListener('click',function(){apply(!on)});
+var Q=location.search+location.hash,s0=false;try{s0=sessionStorage.getItem(KEY)==='1'}catch(x){}
+if(/[?&#]demo=1/.test(Q))s0=true;if(/[?&#]demo=0/.test(Q))s0=false;
+if(s0)apply(true);
 })();
 
 </script>

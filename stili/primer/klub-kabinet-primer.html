@@ -4,18 +4,18 @@
 <meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Мастерская, образец · кабинет клуба</title>
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#2E241F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Fraunces:ital,wght@1,400&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* Стиль «Кабинет клуба» · скилл sayt-stili. Клуб изнутри: белый экран, меню сверху, чёрная таблетка у раздела,
    заголовки узким капсом, рукописные приписки цветом акцента, чёрные плашки с наклоном, акцент только сигналом.
    Цвета только через переменные сборщика: фон, текст, тёмный (кнопки и плашки), акцент (сигнал), вставки (жёлтые плашки) */
 *,*::before,*::after{box-sizing:border-box}
-:root{--ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--disp:'Alumni Sans','DIN Condensed',Impact,'Arial Narrow',sans-serif;
-  --ruka:'Marck Script','Snell Roundhand',cursive;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+:root{--ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--disp:'Unbounded','Segoe UI',system-ui,sans-serif;
+  --ruka:'Fraunces',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
   --t2:color-mix(in srgb,var(--ink) 66%,var(--bg));--t3:color-mix(in srgb,var(--ink) 52%,var(--bg));
   --s1:color-mix(in srgb,var(--ink) 4%,transparent);--s2:color-mix(in srgb,var(--ink) 7%,transparent);--s3:color-mix(in srgb,var(--ink) 15%,transparent);
   --warm:color-mix(in srgb,var(--bg2) 55%,#efe7df);--ok:#1f7c4b;--acc-t:color-mix(in srgb,var(--acc) 90%,#000);--plita:color-mix(in srgb,var(--dark) 88%,#2a2a30)}
@@ -36,7 +36,7 @@ a{color:inherit}
 .top nav::-webkit-scrollbar{display:none}
 .top nav a{height:40px;padding:0 13px;border-radius:100px;display:inline-flex;align-items:center;font:500 16px/1 var(--ui);color:var(--t2);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .top nav a:hover{background:var(--s1);color:var(--ink)}
-.top nav a.tut{background:var(--dark);color:var(--on-dark)}
+.top nav a.tut{background:var(--s1);color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
 .me{margin-left:auto;display:flex;align-items:center;gap:14px;white-space:nowrap}
 .me .ava{width:30px;height:30px;font-size:14px}
 .me b{font:500 16px/1 var(--ui)}
@@ -50,18 +50,18 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .blok+.blok{border-top:1px solid var(--line)}
 
 /* заголовки и рукописное */
-.h1{font:900 clamp(46px,6vw,60px)/.92 var(--disp);letter-spacing:.005em;text-transform:uppercase}
-.h2{font:900 32px/1 var(--disp);letter-spacing:.01em;text-transform:uppercase}
+.h1{font:600 clamp(27.6px,6vw,36px)/1.12 var(--disp);}
+.h2{font:600 19.2px/1.12 var(--disp);}
 .zag{display:flex;align-items:baseline;gap:6px 20px;flex-wrap:wrap;margin:0 0 28px}
 .zag .dal{font:600 17px/1 var(--ui);text-decoration:none;white-space:nowrap}
 .zag .dal:hover{color:var(--acc-t)}
 .zag .vpravo{margin:0 6px 0 auto;align-self:center}
-.ruk{display:inline-block;font:400 30px/1 var(--ruka);color:var(--acc);transform:translateY(3px) rotate(-4deg);transform-origin:left center}
-.ruk.s{font-size:23px}
+.ruk{display:inline-block;font:italic 400 22px/1.1 var(--ruka);color:var(--t2)}
+.ruk.s{font-size:17px}
 .pod{color:var(--t2);font-size:17px;margin:-12px 0 24px;max-width:760px}
 
 /* плашки и кнопки */
-.chip{display:inline-block;transform:skewX(-11deg);border-radius:3px;font:900 15px/1 var(--disp);letter-spacing:.05em;text-transform:uppercase;padding:5px 9px 4px;background:var(--dark);color:var(--on-dark);white-space:nowrap}
+.chip{display:inline-block;border-radius:6px;font:600 10px/1 var(--disp);letter-spacing:.03em;padding:6px 9px;background:var(--dark);color:var(--on-dark);white-space:nowrap}
 .chip.zh{background:var(--ins);color:var(--ink)}
 .chip.kr{background:var(--acc);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;background:var(--s2);color:var(--ink);font:700 14px/1.2 var(--ui);white-space:nowrap;text-decoration:none;transition:background .1s,transform .1s,filter .1s}
@@ -71,10 +71,10 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .btn.ch:hover{filter:brightness(1.35)}
 .btn.line{background:none;box-shadow:inset 0 0 0 1.5px var(--s3)}
 .btn.line:hover{background:var(--s1)}
-.btn.sk{transform:skewX(-11deg);border-radius:4px;background:var(--dark);color:var(--on-dark);font:900 21px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:0 20px;min-height:48px}
+.btn.sk{border-radius:100px;background:var(--dark);color:var(--on-dark);font:600 13px/1 var(--disp);padding:0 24px;min-height:48px}
 .btn.sk.kr{background:var(--acc);color:#fff}
 .btn.sk:hover{filter:brightness(1.25)}
-.btn.sk:active{transform:skewX(-11deg) scale(.98)}
+.btn.sk:active{transform:scale(.98)}
 .btn.sk .i{width:18px;height:18px;stroke-width:2.6}
 .card{background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:20px;min-width:0}
 .soft{background:var(--s1);border-radius:12px;padding:14px 16px}
@@ -97,8 +97,8 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 /* ближайший эфир */
 .efir{display:grid;grid-template-columns:220px minmax(0,1fr) 410px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin-bottom:64px}
 .efir-d{background:var(--s1);display:flex;flex-direction:column;justify-content:center;padding:28px 30px;gap:6px}
-.efir-d b{font:900 72px/.8 var(--disp);letter-spacing:-.01em}
-.efir-d span{font:900 19px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.efir-d b{font:600 43.2px/1.12 var(--disp);}
+.efir-d span{font:600 11.4px/1.12 var(--disp);margin-top:8px}
 .efir-d em{font-style:normal;margin-top:14px}
 .efir-t{padding:38px 36px;display:flex;flex-direction:column;gap:12px}
 .efir-t small{font-size:16px;color:var(--t2)}
@@ -119,9 +119,9 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
   background-image:linear-gradient(var(--s1) 1px,transparent 1px),linear-gradient(90deg,var(--s1) 1px,transparent 1px);background-size:18px 18px}
 .obl .chips{position:absolute;left:6.5%;top:16%;display:flex;gap:4px}
 .obl .chips .chip{font-size:max(8px,2.6cqw);padding:.35em .6em .28em}
-.obl .nazv{position:absolute;left:6%;top:31%;width:56%;font:900 10.5cqw/.88 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
-.obl .nazv i{display:block;font:400 3.2cqw/1.2 var(--ruka);color:var(--acc);text-transform:none;font-style:normal;margin-top:.5em;transform:rotate(-2deg)}
-.obl .avt{position:absolute;left:6%;bottom:7%;font:900 2.6cqw/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.obl .nazv{position:absolute;left:6%;top:31%;width:56%;font:600 6.3cqw/1.12 var(--disp);}
+.obl .nazv i{display:block;font:400 3.2cqw/1.2 var(--ruka);color:var(--t2);text-transform:none;font-style:italic;margin-top:.5em}
+.obl .avt{position:absolute;left:6%;bottom:7%;font:600 1.56cqw/1.12 var(--disp);}
 .obl .avt small{font:500 1.9cqw var(--ui);color:var(--t2);text-transform:none;margin-left:.8em;letter-spacing:0}
 .obl .lico{position:absolute;right:6%;bottom:0;width:31%;height:80%;clip-path:polygon(8% 6%,96% 0,100% 100%,0 100%,4% 52%);font-size:0;color:transparent;
   background:radial-gradient(circle at 50% 36%,var(--dark) 0 17%,transparent 17.6%),radial-gradient(ellipse 46% 36% at 50% 100%,var(--dark) 0 97%,transparent 100%),var(--acc)}
@@ -135,14 +135,14 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .tr{display:flex;flex-direction:column;gap:12px;padding:20px 20px 26px}
 .tr-v{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .tr-v .ruk{font-size:29px;transform:none}
-.tr h3{font:900 34px/.95 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+.tr h3{font:600 20.4px/1.12 var(--disp);}
 .tr p{color:var(--t2);font-size:17px;line-height:1.45}
 .tr .chip{align-self:flex-start;font-size:14px}
 .tr small{color:var(--t3);font-size:14px}
 .svyazki{display:flex;flex-direction:column;gap:10px}
 .sv{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 24px;align-items:start;padding:14px 16px 18px 30px;border-radius:14px;background:var(--s1)}
 .sv-d{display:flex;flex-direction:column;align-items:center;padding-top:10px}
-.sv-d b{font:900 38px/.9 var(--disp)}
+.sv-d b{font:600 22.8px/1.12 var(--disp)}
 .sv-d small{font:600 14px/1.6 var(--ui);color:var(--t3);text-transform:uppercase}
 .sv-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .sv-t .chip{align-self:flex-start;font-size:14px;margin-bottom:4px}
@@ -171,7 +171,7 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .vremya{position:absolute;right:14px;bottom:10px;font:600 12px/1 var(--mono);background:var(--dark);color:var(--on-dark);padding:4px 6px;border-radius:5px;z-index:2}
 .zakryto{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgb(255 255 255/.72);backdrop-filter:blur(6px);font:700 17px var(--ui)}
 .zakryto .i{width:34px;height:34px}
-.mat-h{font:900 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin:22px 0 12px}
+.mat-h{font:600 14.4px/1.12 var(--disp);margin:22px 0 12px}
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
 .mt{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;transition:box-shadow .15s}
 .mt:hover{box-shadow:inset 0 0 0 1.5px var(--s3)}
@@ -184,7 +184,7 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .korotko>p{font-size:17px;line-height:1.55}
 .zabrat{counter-reset:z;display:flex;flex-direction:column;gap:10px}
 .zabrat li{counter-increment:z;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.5}
-.zabrat li::before{content:counter(z) '.';font:900 22px/1.1 var(--disp)}
+.zabrat li::before{content:counter(z) '.';font:600 13.2px/1.12 var(--disp)}
 .zabrat button{font:600 13px var(--mono);color:var(--acc-t);text-decoration:underline;margin-left:6px}
 .ocenka{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;color:var(--t2)}
 .ocenka button.on{background:var(--dark);color:var(--on-dark)}
@@ -223,7 +223,7 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .ag-m .chip{font-size:14px}
 .ag-m .klub{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:100px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
 .ag-m .klub .i{width:15px;height:15px}
-.ag h3{font:900 30px/.95 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+.ag h3{font:600 18px/1.12 var(--disp);}
 .ag-t>p{color:var(--t2);font-size:16px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .avtor{display:flex;align-items:center;gap:10px;font:700 16px var(--ui)}
 .avtor .ava{width:30px;height:30px;font-size:13px;background:var(--acc);color:#fff}
@@ -278,8 +278,8 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .tovary{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:16px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
 .tv{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
 .tv-obl{aspect-ratio:16/10;background:radial-gradient(circle at 80% 28%,rgb(var(--acc-rgb)/.85),transparent 58%),var(--plita);color:#fff;container-type:inline-size;padding:9% 7%;display:flex;flex-direction:column;justify-content:center}
-.tv-obl b{font:900 13cqw/.88 var(--disp);text-transform:uppercase;width:75%}
-.tv-obl small{font:900 5.4cqw/1 var(--disp);color:var(--ins);text-transform:uppercase;margin-top:.5em}
+.tv-obl b{font:600 7.8cqw/1.12 var(--disp);width:75%}
+.tv-obl small{font:600 3.24cqw/1.12 var(--disp);color:var(--ins);margin-top:.5em}
 .tv-t{padding:16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tv-t>small{color:var(--t3);font-size:14px}
 .tv-t>b{font:600 18px/1.3 var(--ui)}
@@ -295,7 +295,7 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .dr-l .zag{margin:0}
 .dr-l>p{color:var(--t2);font-size:17px;line-height:1.5}
 .prokr{display:flex;align-items:center;gap:20px;padding:18px 22px}
-.prokr>b{font:900 60px/.8 var(--disp)}
+.prokr>b{font:600 36px/1.12 var(--disp)}
 .prokr span b{display:block;font:700 19px var(--ui)}
 .prokr span small{color:var(--t2);font-size:15px}
 .lbl{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:-6px}
@@ -310,18 +310,18 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .galka input{width:20px;height:20px;accent-color:var(--acc)}
 .schet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .schet li{padding:16px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--t2);font-size:15px;line-height:1.3}
-.schet li b{display:block;font:900 30px/1 var(--disp);color:var(--ink);margin-bottom:8px}
+.schet li b{display:block;font:600 18px/1.12 var(--disp);color:var(--ink);margin-bottom:8px}
 .baraban{display:flex;flex-direction:column;align-items:center;gap:18px;position:sticky;top:76px}
 .koleso{position:relative;width:min(100%,430px);aspect-ratio:1}
 .obod{position:absolute;inset:0;border-radius:50%;background:var(--dark);padding:3.4%}
 .krug{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;transition:transform 4s cubic-bezier(.12,.72,.08,1)}
 .krug .sek{position:absolute;left:50%;top:0;width:0;height:50%;transform-origin:50% 100%}
-.krug .sek span{position:absolute;top:10%;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font:900 clamp(30px,4.4vw,50px)/.85 var(--disp);white-space:nowrap}
-.krug .sek span small{font:900 clamp(10px,1.2vw,14px)/1 var(--disp);letter-spacing:.08em;opacity:.7;margin-top:4px}
+.krug .sek span{position:absolute;top:10%;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font:600 clamp(18px,4.4vw,30px)/1.12 var(--disp);white-space:nowrap}
+.krug .sek span small{font:600 clamp(6px,1.2vw,8.4px)/1.12 var(--disp);opacity:.7;margin-top:4px}
 .krug .lin{position:absolute;left:50%;top:0;width:2px;height:50%;margin-left:-1px;background:rgb(255 255 255/.85);transform-origin:50% 100%}
 .tochki{position:absolute;inset:0;pointer-events:none}
 .tochki i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#fff}
-.centr{position:absolute;left:50%;top:50%;width:21%;height:21%;transform:translate(-50%,-50%);border-radius:50%;background:var(--dark);border:4px solid #fff;display:grid;place-items:center;color:var(--acc);font:900 clamp(26px,4vw,40px)/1 var(--disp);z-index:2}
+.centr{position:absolute;left:50%;top:50%;width:21%;height:21%;transform:translate(-50%,-50%);border-radius:50%;background:var(--dark);border:4px solid #fff;display:grid;place-items:center;color:var(--acc);font:600 clamp(15.6px,4vw,24px)/1.12 var(--disp);z-index:2}
 .strelka{position:absolute;left:50%;top:-1.5%;width:7%;aspect-ratio:1/1.15;transform:translateX(-50%);background:var(--acc);clip-path:polygon(0 0,100% 0,50% 100%);z-index:3}
 .vypalo{color:var(--t2);font-size:17px;text-align:center}
 .shansy{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;color:var(--t3);font-size:13px}
@@ -339,7 +339,7 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .pr-k .foto{min-height:46px;font-size:16px;padding:0 18px}
 .cifry{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px}
 .cifry li{color:var(--t2);font-size:14px}
-.cifry li b{display:block;font:900 42px/1 var(--disp);color:var(--ink);margin-bottom:6px}
+.cifry li b{display:block;font:600 25.2px/1.12 var(--disp);color:var(--ink);margin-bottom:6px}
 .uv{display:flex;flex-direction:column;gap:10px;padding:24px 20px}
 .uv .h2{margin-bottom:8px}
 .uv .soft{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -463,7 +463,17 @@ main{max-width:1304px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
 .cookie.ck-static{position:static;max-width:380px;margin:40px auto}
 @media (prefers-reduced-motion:reduce){.cookie .ck-in{animation:none}}
 
-:root{--bg:#FFFFFF;--bg2:#F4F4F4;--paper:#FFFFFF;--card:#FFFFFF;--ink:#0B0B0C;--ink2:#282829;--muted:#717172;--line:#DFDFDF;--acc:#D4261B;--acc-l:#E3726B;--acc-d:#AE1F16;--acc-ink:#5F110C;--acc-50:#F9E3E1;--acc-rgb:212 38 27;--spark-h:4;--ins:#FFD84D;--dark:#0B0B0C;--dark2:#1C1C1D;--dark3:#080808;--dark-line:#303030;--on-dark:#FFFFFF;--on-dark-mute:#AAAAAA;--on-dark-2:#DDDDDD;}
+/* Фишка «Демо-режим» · скилл sayt-stili. Кнопка «Демо» внизу слева: имена, буквы-аватарки, ники, почты и карты
+   подменяются заглушками (стили 7 и 8). Работает только на элементах с data-pd. Цвета - переменные сборщика */
+.demo-sw{position:fixed;left:18px;bottom:18px;z-index:100002;display:inline-flex;align-items:center;gap:8px;font:800 12px/1 var(--fb,'Manrope',system-ui,sans-serif);text-transform:uppercase;letter-spacing:.06em;background:var(--card,#fff);color:var(--ink,#111);border:1.5px solid var(--ink,#111);border-radius:30px;padding:10px 14px;cursor:pointer;box-shadow:0 6px 20px -8px rgba(0,0,0,.35)}
+.demo-sw::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.demo-sw[aria-pressed="true"]{background:var(--acc,#e33);color:var(--ink,#111);border-color:var(--ink,#111)}
+.demo-sw[aria-pressed="true"]::before{background:currentColor}
+.demo-tag-pd{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100000;display:none;font:800 12px/1 var(--fb,'Manrope',system-ui,sans-serif);letter-spacing:.14em;background:var(--acc,#e33);color:var(--ink,#111);border-radius:30px;padding:8px 16px;pointer-events:none}
+html.demo-on .demo-tag-pd{display:block}
+@media (max-width:960px){.demo-sw{left:10px;bottom:124px;padding:9px 12px}}
+
+:root{--bg:#F1F2EA;--bg2:#E8E9E1;--paper:#F9FAF7;--card:#FFFFFF;--ink:#2A2420;--ink2:#423D38;--muted:#7E7B75;--line:#D7D7D0;--acc:#A8C69F;--acc-l:#C6DAC1;--acc-d:#8AA282;--acc-ink:#4C5948;--acc-50:#F4F8F3;--acc-rgb:168 198 159;--spark-h:106;--ins:#5E7A4F;--dark:#2E241F;--dark2:#3D332F;--dark3:#201916;--dark-line:#4D4541;--on-dark:#F1F2EA;--on-dark-mute:#ADAAA3;--on-dark-2:#D6D5CE;}
 </style>
 <script>/*sobrat-blok*/(function(){var m=/[?&#]blok=([\w-]+)/.exec(location.search+location.hash);if(!m)return;
 var id=m[1],d=document.documentElement;d.classList.add('blok-mode');
@@ -526,7 +536,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <nav aria-label="Разделы клуба"><a href="#glavnaya" data-n="glavnaya">Обучение</a><a href="#katalog" data-n="katalog">Каталог</a><a href="#obschenie" data-n="obschenie">Общение</a><a href="#market" data-n="market">Маркет</a><a href="#druzya" data-n="druzya">Друзья</a></nav>
   <div class="me">
     <div class="rezhim" role="group" aria-label="Как смотреть"><button type="button" data-r="uchastnica" aria-pressed="true">участница</button><button type="button" data-r="gostya" aria-pressed="false">гостья</button></div>
-    <a href="#profil" class="me-a" style="display:flex;align-items:center;gap:10px;text-decoration:none"><span class="ava">А</span><b>Аня</b></a>
+    <a href="#profil" class="me-a" style="display:flex;align-items:center;gap:10px;text-decoration:none"><span class="ava" data-pd="bukva">А</span><b data-pd="imya">Аня</b></a>
   </div>
 </header>
 
@@ -540,8 +550,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="efir-d"><b>14</b><span>декабря</span><em class="ruk s" data-efir="2026-12-14T19:00:00+03:00">скоро</em></div>
     <div class="efir-t">
       <small>Понедельник, 19:00 МСК · эфир</small>
-      <h3>Карусель, которую сохраняют: разбираем на твоих темах</h3>
-      <p><b>Тренинг «Карусели»</b> · практика</p>
+      <h3>Небо за 15 минут: разбираем на твоих фото</h3>
+      <p><b>Тренинг «Небо и облака»</b> · практика</p>
     </div>
     <div class="efir-k">
       <button type="button" class="btn sk napom" aria-pressed="false"><span>Напомнить</span></button>
@@ -552,9 +562,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- Обложка записи рисуется кодом: плашки, название капсом, рукописная строка, автор.
     .lico - место под фото автора без фона: внутрь можно положить тег img с фото (путь относительный), без фото там буква -->
   <div class="zapisi">
-    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">для начинающих</span><span class="chip zh">рилсы</span></span><span class="nazv">Рилс за 20 минут<i>без съёмки и монтажа</i></span><span class="avt">Вера Орлова<small>эфир 9 декабря · 19:00 мск</small></span><span class="lico">В</span><em class="dl">48:12</em></span><b>Рилс за 20 минут без съёмки: подложка, крючок, подпись</b><small>Тренинг «Рилсы» · 9 декабря</small></a>
-    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">мой разбор</span><span class="chip zh">карусели</span></span><span class="nazv">Карусель недели<i>как я её собрала</i></span><span class="avt">Вера Орлова<small>разбор 8 декабря</small></span><span class="lico">В</span><em class="dl">17:40</em></span><b>Как я делала карусель недели: от темы до 8 слайдов</b><small>Мой разбор · 8 декабря</small></a>
-    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip kr">связка</span></span><span class="nazv">Нейрофото со своим лицом</span><span class="lico">В</span><em class="dl">56:03</em></span><b>Связка · Нейрофото со своим лицом для обложек</b><small>Связки · 4 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">для начинающих</span><span class="chip zh">пейзаж</span></span><span class="nazv">Небо за 20 минут<i>без карандаша</i></span><span class="avt">Вера Орлова<small>эфир 9 декабря · 19:00 мск</small></span><span class="lico">В</span><em class="dl">48:12</em></span><b>Небо за 20 минут без карандаша: вода, пигмент, время</b><small>Тренинг «Небо и облака» · 9 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">мой разбор</span><span class="chip zh">натюрморт</span></span><span class="nazv">Работа недели<i>как я её писала</i></span><span class="avt">Вера Орлова<small>разбор 8 декабря</small></span><span class="lico">В</span><em class="dl">17:40</em></span><b>Как я писала работу недели: от наброска до последнего слоя</b><small>Мой разбор · 8 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip kr">связка</span></span><span class="nazv">Портрет по фото</span><span class="lico">В</span><em class="dl">56:03</em></span><b>Связка · Портрет по фото за один вечер</b><small>Связки · 4 декабря</small></a>
   </div>
 </section>
 
@@ -563,15 +573,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="blok" id="treningi" data-nav="glavnaya">
   <div class="zag"><h2 class="h1">Тренинги</h2><span class="ruk">каждый месяц</span></div>
   <div class="treningi">
-    <article class="card tr rv"><div class="tr-v"><span class="ruk">Декабрь</span><span class="chip">Идёт</span></div><h3>Карусели</h3><p>Карусели, которые сохраняют и пересылают: тема, первый слайд, текст на слайдах и призыв, который приводит подписчиц</p><span class="chip">Навык «карусель за вечер»</span><small>1 декабря - 29 декабря · 5 занятий</small></article>
-    <article class="card tr rv"><div class="tr-v"><span class="ruk">Январь</span><span class="chip zh">Скоро</span></div><h3>Нейровидео</h3><p>Ролики без съёмки и без лица: подложки, голос, монтаж в нейросетях за один вечер</p><span class="chip">Навык «ролик без лица»</span><small>12 января - 2 февраля · 4 занятия</small></article>
-    <article class="card tr rv"><div class="tr-v"><span class="ruk">Февраль</span><span class="chip zh">Скоро</span></div><h3>Воронка без автоворонок</h3><p>Кодовое слово, бот и первое касание: как подписчица доходит до покупки без сложных схем</p><span class="chip">Навык «своя воронка»</span><small>9 февраля - 2 марта · 4 занятия</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Декабрь</span><span class="chip">Идёт</span></div><h3>Небо и облака</h3><p>Небо и облака, которые не растекаются: бумага, вода, три слоя и последний мазок</p><span class="chip">Навык «небо за вечер»</span><small>1 декабря - 29 декабря · 5 занятий</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Январь</span><span class="chip zh">Скоро</span></div><h3>Цветы и листья</h3><p>Цветы и листья в один подход: форма пятном, потом детали, без грязи в цвете</p><span class="chip">Навык «цветок за подход»</span><small>12 января - 2 февраля · 4 занятия</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Февраль</span><span class="chip zh">Скоро</span></div><h3>Портрет</h3><p>Лицо по фото: пропорции, тёплые и холодные тона, глаза без страха</p><span class="chip">Навык «первый портрет»</span><small>9 февраля - 2 марта · 4 занятия</small></article>
   </div>
   <div class="zag"><h2 class="h1">Связки</h2><span class="ruk">каждую неделю</span></div>
-  <p class="pod">Мои рабочие связки: как я сама делаю контент с нейросетями прямо сейчас</p>
+  <p class="pod">Мои рабочие связки: как я сама пишу прямо сейчас, от листа до рамки</p>
   <div class="svyazki">
-    <div class="sv rv"><div class="sv-d"><b>18</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Обложка для рилса из своего фото за 10 минут</b><p>Беру своё фото, делаю из него три обложки в одном стиле и ставлю на рилсы недели. Запись будет только в клубе</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
-    <div class="sv rv"><div class="sv-d"><b>25</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Подпись под пост, которая собирает кодовые слова</b><p>Разбираю подписи участниц вживую: где теряется слово и как сделать одну просьбу вместо трёх</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
+    <div class="sv rv"><div class="sv-d"><b>18</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Рамка и паспарту за 10 минут</b><p>Беру свою работу, подбираю к ней паспарту и рамку и показываю, как она меняется. Запись будет только в клубе</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
+    <div class="sv rv"><div class="sv-d"><b>25</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Как фотографировать свои работы без бликов</b><p>Разбираю фото работ участниц вживую: где блик, где тень и как поставить лист у окна</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
   </div>
 </section>
 
@@ -583,7 +593,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="zg">
     <div>
       <div class="pleer rv" data-dlina="2892">
-        <span class="obl"><span class="chips"><span class="chip">тренинг «рилсы»</span></span><span class="nazv">Рилс за 20 минут<i>без съёмки и монтажа</i></span><span class="lico">В</span></span>
+        <span class="obl"><span class="chips"><span class="chip">тренинг «небо и облака»</span></span><span class="nazv">Небо за 20 минут<i>без карандаша</i></span><span class="lico">В</span></span>
         <button type="button" class="pusk" aria-label="Смотреть"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
         <div class="dor"><i></i></div><span class="vremya">0:00</span>
         <span class="zakryto"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Запись открывается участницам</span>
@@ -591,18 +601,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <h3 class="mat-h">Материалы</h3>
       <div class="mats">
         <button type="button" class="mt kop" data-copy=""><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg></span><span><b>Видео</b><small>Смотреть без интернета, файл</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
-        <button type="button" class="mt kop" data-copy="Инструкция урока: 3 шага и промты"><span class="ik zh"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span><b>Инструкция</b><small>От темы до готового рилса: 3 шага и промты</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>Открыть</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+        <button type="button" class="mt kop" data-copy="Инструкция урока: список материалов и 3 шага"><span class="ik zh"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span><b>Инструкция</b><small>От чистого листа до готового неба: 3 шага</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>Открыть</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
         <button type="button" class="mt kop" data-copy=""><span class="ik kr"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg></span><span><b>Презентация</b><small>24 слайда, PDF</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
         <button type="button" class="mt kop" data-copy=""><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><span><b>Расшифровка</b><small>Текст со временем, файл</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
       </div>
       <div class="korotko rv">
         <h3 class="mat-h">Коротко</h3>
-        <p>Берём свой залетевший пост, вынимаем из него фразу-крючок и собираем ролик на пять секунд с этой фразой поверх видео</p>
+        <p>Смачиваем лист, кладём первый слой и ждём ровно столько, чтобы небо не растеклось и не высохло пятнами</p>
         <h3 class="mat-h">Что забрать</h3>
         <ol class="zabrat">
-          <li><span>Крючок берём из своих комментариев: там уже сказано словами твоих людей<button type="button" data-t="214">3:34</button></span></li>
-          <li><span>Текст на экране читают за 4 секунды, всё остальное уходит в подпись<button type="button" data-t="905">15:05</button></span></li>
-          <li><span>Призыв в подписи один: напиши слово в комментарии<button type="button" data-t="1730">28:50</button></span></li>
+          <li><span>Лист мочим кистью, а не губкой: вода ложится ровнее<button type="button" data-t="214">3:34</button></span></li>
+          <li><span>Первый слой кладём за 4 секунды, потом не трогаем<button type="button" data-t="905">15:05</button></span></li>
+          <li><span>Последний мазок один: если сомневаешься, остановись<button type="button" data-t="1730">28:50</button></span></li>
         </ol>
         <div class="ocenka"><span>Как эфир?</span><button type="button" class="btn">Полезно</button><button type="button" class="btn">Много воды</button><small></small></div>
       </div>
@@ -610,17 +620,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <aside class="card bok">
       <div class="vkl" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="glavy">Главы</button><button type="button" role="tab" aria-selected="false" data-v="tekst">Текст</button></div>
       <ol class="glavy">
-        <li><button type="button" data-t="0"><em>0:00</em><span>Начало: что соберём за эфир</span></button></li>
-        <li><button type="button" data-t="214"><em>3:34</em><span>Где взять крючок: свои комментарии</span></button></li>
-        <li><button type="button" data-t="640"><em>10:40</em><span>Подложка на 5 секунд: где брать и как резать</span></button></li>
-        <li><button type="button" data-t="905"><em>15:05</em><span>Текст на экране: сколько слов читают</span></button></li>
-        <li><button type="button" data-t="1641"><em>27:21</em><span>Подпись под рилсом и одна просьба</span></button></li>
+        <li><button type="button" data-t="0"><em>0:00</em><span>Начало: что напишем за эфир</span></button></li>
+        <li><button type="button" data-t="214"><em>3:34</em><span>Бумага и вода: как смочить лист</span></button></li>
+        <li><button type="button" data-t="640"><em>10:40</em><span>Первый слой: цвет и время</span></button></li>
+        <li><button type="button" data-t="905"><em>15:05</em><span>Облака: как оставить белое</span></button></li>
+        <li><button type="button" data-t="1641"><em>27:21</em><span>Последний мазок и когда остановиться</span></button></li>
         <li><button type="button" data-t="2310"><em>38:30</em><span>Ответы на вопросы участниц</span></button></li>
       </ol>
       <div class="tekst" hidden>
-        <p><em>0:00</em>Девочки, привет. Сегодня за сорок минут соберём рилс, на который не нужно снимать себя</p>
-        <p><em>3:34</em>Открываем свои комментарии под самым живым постом и ищем фразу, которую повторяют несколько человек</p>
-        <p><em>10:40</em>Подложка - это пять секунд спокойного видео, на которое удобно положить текст</p>
+        <p><em>0:00</em>Девочки, привет. Сегодня за сорок минут напишем небо, которое не нужно исправлять</p>
+        <p><em>3:34</em>Берём лист, смачиваем его чистой водой и смотрим, как блестит поверхность</p>
+        <p><em>10:40</em>Первый слой - это пять секунд спокойного цвета, на который потом лягут облака</p>
       </div>
     </aside>
   </div>
@@ -634,22 +644,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="filtr"><button type="button" class="pill on" data-f="">Всё</button><button type="button" class="pill" data-f="agent">Агенты</button><button type="button" class="pill" data-f="skill">Скиллы</button></div>
   <div class="agenty">
     <article class="ag free rv" data-tip="agent">
-      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Заголовки для рилса</h4><p>30 крючков под твою тему за минуту</p><div class="tegi"><span>твоя тема</span><span>до 7 слов</span></div>
-        <div class="list l1"><small>крючок · готов</small><b>«Почему твои карусели не сохраняют»</b></div><div class="list l2"><small>Проверки</small><i></i>до 7 слов на экране<br><i class="kr"></i>без слов-запретов</div></div>
-      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Заголовки для рилса</h3><p>Даёт 30 заголовков для рилса под твою тему, каждый до 7 слов, сразу на экран</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
-        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Дай 30 заголовков для рилса на тему: ">Открыть</button></div></div>
+      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Палитра под тему</h4><p>5 сочетаний цвета под твою тему за минуту</p><div class="tegi"><span>твоя тема</span><span>до 5 красок</span></div>
+        <div class="list l1"><small>палитра · готова</small><b>«Закат: охра, розовый, сине-серый»</b></div><div class="list l2"><small>Проверки</small><i></i>не больше 5 красок<br><i class="kr"></i>без грязных смесей</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Палитра под тему</h3><p>Даёт 5 сочетаний красок под твою тему, в каждом до 5 красок и порядок смешивания</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Дай 5 палитр для акварели на тему: ">Открыть</button></div></div>
     </article>
     <article class="ag rv" data-tip="agent">
-      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Конструктор карусели</h4><p>Свой пост превращается в 8 слайдов</p><div class="tegi"><span>8 слайдов</span><span>призыв в конце</span></div>
-        <div class="list l1"><small>слайд 1 из 8</small><b>«3 ошибки в первом слайде»</b></div><div class="list l2"><small>Проверки</small><i></i>одна мысль на слайд<br><i class="kr"></i>кодовое слово в конце</div></div>
-      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Конструктор карусели</h3><p>Готовые тексты на 8 слайдов из одного твоего поста: обложка, польза, призыв</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
-        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Собери из моего поста карусель на 8 слайдов: ">Открыть</button></div></div>
+      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Список материалов</h4><p>Твой бюджет превращается в список покупок</p><div class="tegi"><span>3 уровня</span><span>до 3 000 ₽</span></div>
+        <div class="list l1"><small>пункт 1 из 8</small><b>«Кисть №8 вместо трёх разных»</b></div><div class="list l2"><small>Проверки</small><i></i>без лишнего<br><i class="kr"></i>где купить</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Список материалов</h3><p>Список из 8 пунктов под твой бюджет: бумага, краски, кисти и что можно не покупать</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Собери список материалов для акварели на бюджет: ">Открыть</button></div></div>
     </article>
     <article class="ag rv" data-tip="skill">
-      <div class="ag-obl"><span class="metka">Скилл клуба</span><h4>Нейрофото для обложек</h4><p>20 образов со своим лицом</p><div class="tegi"><span>3 своих фото</span><span>20 образов</span></div>
-        <div class="list l1"><small>образ · готов</small><b>Ты в студии, тёплый свет</b></div><div class="list l2"><small>Проверки</small><i></i>лицо узнаётся<br><i class="kr"></i>без чужих логотипов</div></div>
-      <div class="ag-t"><div class="ag-m"><span class="chip">Скилл</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Нейрофото для обложек</h3><p>Набор из 20 образов: обложки рилсов и аватарка в одном стиле по трём своим фото</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
-        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Сделай моё фото для обложки: ">Открыть</button></div></div>
+      <div class="ag-obl"><span class="metka">Скилл клуба</span><h4>Разбор работы</h4><p>Что поправить в работе</p><div class="tegi"><span>фото работы</span><span>3 совета</span></div>
+        <div class="list l1"><small>разбор · готов</small><b>Небо: слишком много воды внизу</b></div><div class="list l2"><small>Проверки</small><i></i>один главный совет<br><i class="kr"></i>без обидного</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Скилл</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Разбор работы</h3><p>Три совета по фото твоей работы: что уже хорошо, что поправить и что попробовать дальше</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Разбери мою акварель по фото: ">Открыть</button></div></div>
     </article>
   </div>
 </section>
@@ -663,19 +673,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <b>Общение</b>
       <div class="chat-f"><button type="button" class="on">Все</button><button type="button">Темы</button><button type="button">Личные</button><button type="button">Ветки</button></div>
       <div class="komnaty">
-        <button type="button" class="on" data-k="1" data-o="урезали охваты или ограничили аккаунт"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>Охваты и блокировки</b><small>урезали охваты или ограничили аккаунт</small></span><em>12</em></button>
+        <button type="button" class="on" data-k="1" data-o="бумага, краски, кисти"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>Материалы</b><small>бумага, краски, кисти</small></span><em>12</em></button>
         <button type="button" data-k="2" data-o="покажи и спроси совета"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Покажи свою работу</b><small>покажи и спроси совета</small></span><em>7</em></button>
-        <button type="button" data-k="3" data-o="чем и как платить за сервисы"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>Оплата нейросетей</b><small>чем и как платить за сервисы</small></span></button>
+        <button type="button" data-k="3" data-o="где купить и что не брать"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>Где покупать</b><small>где купить и что не брать</small></span></button>
         <button type="button" data-k="4" data-o="новости и правила клуба"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Объявления</b><small>новости и правила клуба</small></span></button>
       </div>
     </div>
     <div class="chat-r">
-      <div class="chat-h"><b class="k-n">Охваты и блокировки</b><small class="k-o">урезали охваты или ограничили аккаунт</small><button type="button" class="btn line">Новая ветка</button></div>
+      <div class="chat-h"><b class="k-n">Материалы</b><small class="k-o">бумага, краски, кисти</small><button type="button" class="btn line">Новая ветка</button></div>
       <div class="lenta" data-k="1">
-        <div class="sms"><span class="ava">М</span><div><b>Маша<small>вчера, 21:14</small></b><p>Образец сообщения: после трёх просьб в подписи охваты просели, что убрать первым?</p></div></div>
-        <div class="sms"><span class="ava vd">В</span><div><b>Вера Орлова<small>вчера, 22:03</small></b><p>Образец ответа: оставь одну просьбу - слово в комментарии. Остальное убираем из подписи, через неделю сверим охваты</p><button type="button" class="karma" data-n="9">Помогла</button></div></div>
+        <div class="sms"><span class="ava" data-pd="bukva">М</span><div><b><span data-pd="imya">Маша</span><small>вчера, 21:14</small></b><p>Образец сообщения: бумага вздулась после второго слоя, что я делаю не так?</p></div></div>
+        <div class="sms"><span class="ava vd">В</span><div><b>Вера Орлова<small>вчера, 22:03</small></b><p>Образец ответа: возьми бумагу плотнее, 300 г, и закрепи лист скотчем по краям. Через неделю покажи, что получилось</p><button type="button" class="karma" data-n="9">Помогла</button></div></div>
       </div>
-      <div class="lenta" data-k="2" hidden><div class="sms"><span class="ava">Л</span><div><b>Лена<small>сегодня, 10:20</small></b><p>Образец сообщения: вот моя первая карусель, подскажите по обложке</p></div></div></div>
+      <div class="lenta" data-k="2" hidden><div class="sms"><span class="ava" data-pd="bukva">Л</span><div><b><span data-pd="imya">Лена</span><small>сегодня, 10:20</small></b><p>Образец сообщения: вот моё первое небо, подскажите по облакам</p></div></div></div>
       <div class="lenta" data-k="3" hidden></div>
       <div class="lenta" data-k="4" hidden></div>
       <div class="vvod"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>Сообщение</span><button type="button" class="otpr" aria-label="Отправить"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></div>
@@ -689,19 +699,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="zag"><h2 class="h1">Маркет</h2><span class="ruk">свои продают своим</span><a class="btn sk kr vpravo" href="#market"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Разместить своё</a></div>
   <label class="poisk"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Найти во всём маркете" aria-label="Поиск по маркету"></label>
   <div class="razdely">
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span><b>Боты и воронки</b><small>4</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><b>Сайты и страницы</b><small>2</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Тексты и посты</b><small>5</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><b>Монтаж</b><small>3</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><b>Разборы и наставничество</b><small>1</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span><b>Открытки</b><small>4</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><b>Уроки 1:1</b><small>2</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Наборы красок</b><small>5</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><b>Рамки и паспарту</b><small>3</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><b>Разборы работ</b><small>1</small></a>
     <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-dots"/></svg></span><b>Другое</b><small>2</small></a>
   </div>
   <div class="zag"><h2 class="h2">Чаще берут</h2><span class="ruk s">на этой неделе</span></div>
   <div class="tovary">
-    <article class="tv rv"><div class="tv-obl"><b>Бот под ключ</b><small>кодовое слово и цепочка</small></div><div class="tv-t"><small>Боты и воронки</small><b>Соберу бота на кодовое слово с цепочкой из 3 сообщений</b><p class="cena">6 000 ₽<small>разово</small></p><span class="prod"><span class="ava">О</span>Оля<small>3 сделки</small></span></div></article>
-    <article class="tv rv"><div class="tv-obl"><b>Монтаж рилсов</b><small>10 роликов в неделю</small></div><div class="tv-t"><small>Монтаж</small><b>Смонтирую 10 рилсов из твоих подложек и текстов</b><p class="cena">от 4 500 ₽<small>за 10 шт</small></p><span class="prod"><span class="ava">Д</span>Даша<small>1 сделка</small></span></div></article>
-    <article class="tv rv"><div class="tv-obl"><b>Страница записи</b><small>на конструкторе</small></div><div class="tv-t"><small>Сайты и страницы</small><b>Сделаю страницу записи на эфир с формой и окном cookie</b><p class="cena">8 000 ₽<small>под ключ</small></p><span class="prod"><span class="ava">Н</span>Наташа<small>сделок пока нет</small></span></div></article>
-    <article class="tv rv"><div class="tv-obl"><b>Разбор профиля</b><small>созвон 40 минут</small></div><div class="tv-t"><small>Разборы и наставничество</small><b>Разберу шапку, закреп и первые 9 постов профиля</b><p class="cena">2 500 ₽<small>созвон</small></p><span class="prod"><span class="ava">К</span>Катя<small>5 сделок</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Открытка на заказ</b><small>А6, акварель</small></div><div class="tv-t"><small>Открытки</small><b>Нарисую открытку А6 по твоей фотографии или теме</b><p class="cena">1 200 ₽<small>разово</small></p><span class="prod"><span class="ava" data-pd="bukva">О</span><span data-pd="imya">Оля</span><small>3 сделки</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Рамка под ключ</b><small>для работы А4</small></div><div class="tv-t"><small>Рамки и паспарту</small><b>Подберу и оформлю рамку с паспарту для твоей работы А4</b><p class="cena">от 1 500 ₽<small>за работу</small></p><span class="prod"><span class="ava" data-pd="bukva">Д</span><span data-pd="imya">Даша</span><small>1 сделка</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Урок 1:1</b><small>онлайн 60 минут</small></div><div class="tv-t"><small>Уроки 1:1</small><b>Проведу урок 1:1: покажу, как положить первый слой, на твоей работе</b><p class="cena">2 000 ₽<small>за час</small></p><span class="prod"><span class="ava" data-pd="bukva">Н</span><span data-pd="imya">Наташа</span><small>сделок пока нет</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Разбор работы</b><small>видео 15 минут</small></div><div class="tv-t"><small>Разборы работ</small><b>Разберу твою работу по фото: что хорошо и что поправить</b><p class="cena">700 ₽<small>видео</small></p><span class="prod"><span class="ava" data-pd="bukva">К</span><span data-pd="imya">Катя</span><small>5 сделок</small></span></div></article>
   </div>
 </section>
 
@@ -715,13 +725,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p>За каждую подругу, которая оплатит клуб по твоей ссылке, ты получаешь прокрутку барабана: от 14 дней до года в клубе. Подруга тоже получает прокрутку с теми же шансами</p>
       <div class="card prokr rv"><b class="pr-n">1</b><span><b><span class="pr-sl">прокруток</span> на счету</b><small>Клуб открыт до 2 января 2027</small></span></div>
       <p class="lbl">Твоя ссылка</p>
-      <div class="ssylka"><code>masterskaya.ru/p/ANYA42</code><button type="button" class="btn ch kop" data-copy="https://masterskaya.ru/p/ANYA42">Скопировать</button></div>
+      <div class="ssylka"><code data-pd="ssylka">masterskaya.ru/p/ANYA42</code><button type="button" class="btn ch kop" data-copy="https://masterskaya.ru/p/ANYA42">Скопировать</button></div>
       <div class="card priglas">
         <div class="vkl" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="l"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Лично</button><button type="button" role="tab" aria-selected="false" data-v="g"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>В группу</button></div>
-        <p class="pr-tekst" data-t-l="Привет! Зову тебя в Мастерскую. Там карусели, рилсы и нейрофото без воды: эфиры каждую неделю и девочки, которые делают это прямо сейчас. Думаю, тебе зайдёт.
+        <p class="pr-tekst" data-t-l="Привет! Зову тебя в Мастерскую. Там акварель без спешки: эфиры каждую неделю и девочки, которые рисуют прямо сейчас. Думаю, тебе зайдёт.
 
 Вступай по моей ссылке: после оплаты крутишь барабан и забираешь от 14 дней до года в клубе.
-https://masterskaya.ru/p/ANYA42" data-t-g="Девочки, кто хочет делать контент с нейросетями спокойно и без воды - я занимаюсь в Мастерской. По моей ссылке после оплаты крутите барабан и забираете от 14 дней до года в клубе.
+https://masterskaya.ru/p/ANYA42" data-t-g="Девочки, кто хочет рисовать акварелью спокойно и без спешки - я занимаюсь в Мастерской. По моей ссылке после оплаты крутите барабан и забираете от 14 дней до года в клубе.
 https://masterskaya.ru/p/ANYA42"></p>
         <button type="button" class="btn ch kop pr-kop">Скопировать</button>
       </div>
@@ -745,13 +755,13 @@ https://masterskaya.ru/p/ANYA42"></p>
     <div class="pr-l">
       <div class="card pr-k rv">
         <div class="v"><span class="chip">Видят другие</span><button type="button" class="btn line">Изменить</button></div>
-        <div class="kto"><span class="ava">А</span><span><b>Аня</b><small>участница № 42, в клубе с 2 декабря</small></span></div>
+        <div class="kto"><span class="ava" data-pd="bukva">А</span><span><b data-pd="imya">Аня</b><small>участница № 42, в клубе с 2 декабря</small></span></div>
         <button type="button" class="btn foto">Поставить фото</button>
         <ul class="cifry"><li><b data-do="312">0</b>минут уроков и эфиров</li><li><b data-do="1">0</b>пригласила подруг</li><li><b data-do="9">0</b>карма</li></ul>
       </div>
       <div class="card uv rv">
         <h3 class="h2">Уведомления</h3>
-        <div class="soft"><span><small>Telegram</small><b>@anya_karuseli</b></span><button type="button" class="btn">Подтвердить</button></div>
+        <div class="soft"><span><small>Telegram</small><b data-pd="nik">@anya_akvarel</b></span><button type="button" class="btn">Подтвердить</button></div>
         <div class="soft"><span><b>Ответы мне в общении</b><small>кто-то ответил на твоё сообщение или упомянул тебя</small></span><button type="button" class="flag" role="checkbox" aria-checked="true" aria-label="Ответы мне"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
         <div class="soft"><span><b>Эфиры</b><small>за час до начала и когда выходит запись</small></span><button type="button" class="flag" role="checkbox" aria-checked="true" aria-label="Эфиры"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
         <div class="soft"><span><b>Новое в каталоге</b><small>вышел инструмент или обновление</small></span><button type="button" class="flag" role="checkbox" aria-checked="false" aria-label="Новое в каталоге"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
@@ -761,8 +771,8 @@ https://masterskaya.ru/p/ANYA42"></p>
       <span class="chip">Видишь только ты</span>
       <div class="soft tolko-u"><span><small>Подписка</small><b>оплачена до 2 января 2027</b><span>2 900 ₽ в месяц</span></span></div>
       <div class="soft"><span><small>Твоя цена</small><b>держится, пока продлеваешь</b><span>для новых участниц позже <s>3 900 ₽</s></span></span></div>
-      <div class="soft"><span><small>Почта для входа</small><b>anya@почта.ru</b><span>вход по коду из письма, пароля нет</span></span></div>
-      <div class="soft tolko-u"><span><small>Способ оплаты</small><b>карта •• 4417</b><span>автопродление можно выключить</span></span><button type="button" class="btn">Изменить</button></div>
+      <div class="soft"><span><small>Почта для входа</small><b data-pd="pochta">anya@почта.ru</b><span>вход по коду из письма, пароля нет</span></span></div>
+      <div class="soft tolko-u"><span><small>Способ оплаты</small><b data-pd="karta">карта •• 4417</b><span>автопродление можно выключить</span></span><button type="button" class="btn">Изменить</button></div>
       <div class="soft tolko-g vstupit"><span><small>Ты смотришь как гостья</small><b>2 900 ₽ в месяц</b><span>всё, что выше под замком, откроется сразу после оплаты</span></span><a class="btn sk kr" href="#profil">Вступить</a></div>
     </div>
   </div>
@@ -938,6 +948,55 @@ document.querySelectorAll('.podval .pd-year').forEach(function(y){y.textContent=
   el.addEventListener('click',function(e){
     if(e.target.closest('.ck-ok,.ck-x')){el.hidden=true;try{localStorage.setItem(key,String(Date.now()))}catch(er){}}
   });
+})();
+
+/* Фишка «Демо-режим» (стили 7 и 8). Подменяет текст элементов с data-pd: imya, bukva, nik, pochta, tel, karta, ssylka, foto.
+   Личная ссылка меняется ещё и в кнопках «скопировать» и готовых приглашениях. Имена на 3D-карте (data-imena) - тоже.
+   Настоящее значение хранится в памяти страницы, а не в атрибутах. Включить сразу: ?demo=1. Помнит выбор до закрытия вкладки.
+   ВАЖНО: это прячет от экрана, но не из кода страницы - для публичной ссылки собирать копию сборщиком с флагом --demo */
+(function(){
+var els=[].slice.call(document.querySelectorAll('[data-pd]'));if(!els.length)return;
+var root=document.documentElement,KEY='klub-demo',on=false,orig=new Map(),attrs=new Map(),names={},nn=0,sw=null,NEW='klub.example/p/demo';
+var FOTO='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="#bbb"/></svg>');
+function lab(k,t){
+  if(k==='imya'){t=t.replace(/\s+/g,' ').trim();if(!names[t]){nn++;names[t]='Участница '+(nn<10?'0':'')+nn}return names[t]}
+  return {ssylka:'ссылка скрыта',bukva:'•',nik:'@ник_скрыт',pochta:'почта скрыта',tel:'телефон скрыт',karta:'карта скрыта'}[k]||'скрыто'}
+var links=[];els.forEach(function(e){if(e.getAttribute('data-pd')==='ssylka'){var s=e.textContent.trim();if(s)links.push(s)}});
+var tx=new Map();
+function swapText(v){
+  if(!links.length)return;
+  if(v){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;
+      var t=n.nodeValue,c=false;links.forEach(function(l){if(t.indexOf(l)>-1){t=t.split(l).join(NEW);c=true}});
+      if(c){if(!tx.has(n))tx.set(n,n.nodeValue);n.nodeValue=t}}}
+  else tx.forEach(function(o,n){n.nodeValue=o})}
+function swapAttrs(v){
+  swapText(v);
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){
+    if(e.hasAttribute('data-imena')){
+      if(v){if(!attrs.has(e))attrs.set(e,{'data-imena':e.getAttribute('data-imena')});
+        e.setAttribute('data-imena',attrs.get(e)['data-imena'].split('|').map(function(s,i){return i?lab('imya',s):s}).join('|'))}
+      else if(attrs.has(e)&&attrs.get(e)['data-imena']!=null)e.setAttribute('data-imena',attrs.get(e)['data-imena'])}
+    if(!links.length)return;
+    [].forEach.call(e.attributes,function(a){
+      if(v){var t=a.value,c=false;links.forEach(function(l){if(t.indexOf(l)>-1){t=t.split(l).join(NEW);c=true}});
+        if(c){var o=attrs.get(e)||{};if(!(a.name in o))o[a.name]=a.value;attrs.set(e,o);e.setAttribute(a.name,t)}}
+      else if(attrs.has(e)&&a.name!=='data-imena'&&(a.name in attrs.get(e)))e.setAttribute(a.name,attrs.get(e)[a.name])})})}
+function apply(v){on=!!v;root.classList.toggle('demo-on',on);
+  els.forEach(function(e){var k=e.getAttribute('data-pd');
+    if(k==='foto'){if(on){if(!orig.has(e))orig.set(e,[e.getAttribute('src'),e.getAttribute('alt')]);e.setAttribute('src',FOTO);e.setAttribute('alt','')}
+      else if(orig.has(e)){e.setAttribute('src',orig.get(e)[0]);e.setAttribute('alt',orig.get(e)[1]||'')}return}
+    if(on){if(!orig.has(e))orig.set(e,e.textContent);e.textContent=lab(k,orig.get(e))}
+    else if(orig.has(e))e.textContent=orig.get(e)});
+  swapAttrs(on);
+  if(sw)sw.setAttribute('aria-pressed',on);try{sessionStorage.setItem(KEY,on?'1':'0')}catch(x){}}
+sw=document.querySelector('[data-demo-sw]');
+if(!sw){sw=document.createElement('button');sw.type='button';sw.className='demo-sw';sw.setAttribute('data-demo-sw','');sw.setAttribute('aria-pressed','false');sw.textContent='Демо';document.body.appendChild(sw)}
+var tag=document.createElement('div');tag.className='demo-tag-pd';tag.textContent='ДЕМО';document.body.appendChild(tag);
+sw.addEventListener('click',function(){apply(!on)});
+var Q=location.search+location.hash,s0=false;try{s0=sessionStorage.getItem(KEY)==='1'}catch(x){}
+if(/[?&#]demo=1/.test(Q))s0=true;if(/[?&#]demo=0/.test(Q))s0=false;
+if(s0)apply(true);
 })();
 
 </script>

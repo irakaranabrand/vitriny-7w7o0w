@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастерская, образец · админка платформы</title>
+<meta name="theme-color" content="#0E1424">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<!--STYLE-->
+</head>
+<body>
+<!--
+  КАРКАС стиля «Админка платформы»: что видит ВЛАДЕЛИЦА платформы (деньги, люди, сообщения, источники, дожим, поддержка).
+  Комплект «своя платформа клуба»: стиль 7 продаёт, стиль 8 показывает кабинет участницы, этот стиль - кухню владелицы.
+
+  Как устроено:
+  - в разметке НЕТ ни одного имени, почты или телефона. Всё про людей лежит в window.ADMIN внизу страницы и рисуется
+    скриптом. Поэтому демо-режим (переключатель в шапке) подменяет данные ВЕЗДЕ: списки, карточки, переписку, заметки,
+    вопросы из чата эфира, превью сообщений и выгрузку CSV
+  - имя или телефон внутри текста сообщения пишется меткой: {f:7} имя, {p:7} имя и фамилия, {t:7} телефон,
+    {e:7} почта, {k:7} ник, {m:t1} человек из команды, {vl} владелица. Голым текстом имена в данные не писать:
+    проверка scripts/proverka_adminka.py их найдёт
+  - каждый раздел - <section id="..." class="scr">: по id витрина показывает раздел отдельно (?blok=id), ?demo=1 включает демо
+  - настоящих людей в этот файл не класть никогда: файл пересылают. Это макет. На своей платформе сервер сам отдаёт
+    уже подменённые данные, чтобы настоящих не было даже в коде страницы
+
+  Заполнить поля «впиши» в квадратных скобках ниже (название, владелица, продукты) - из .business/. Люди, суммы и источники - образец,
+  их можно оставить как есть или поменять на правдоподобные для своей ниши. Правила - knowledge/stili/platforma-adminka.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="9" rx="2"/><rect x="13" y="3.5" width="7.5" height="5.5" rx="2"/><rect x="13" y="11" width="7.5" height="9.5" rx="2"/><rect x="3.5" y="14.5" width="7.5" height="6" rx="2"/></symbol>
+  <symbol id="i-puls" viewBox="0 0 24 24"><path d="M3 12.5h4l2.2-5 4.2 10 2.4-5H21"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.5l8 4v9l-8 4-8-4v-9z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.4"/><path d="M3 19.5c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M15.5 5.3a3.3 3.3 0 0 1 0 6.4M17.8 14.2c1.9.7 3 2.4 3.2 5.3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18h6a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h6"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10.5h-8l-4.5 3.5V16h-2.5z"/><path d="M9.8 9.2a2.3 2.3 0 1 1 3 2.2c-.6.2-.8.6-.8 1.1M12 14.2h.01"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17"/><path d="M10 5.8c.6-.2 1.3-.3 2-.3 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7M6.5 7.3A16 16 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5h14M5 11h14M5 15.5h9"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10.3 9.2v5.6l4.6-2.8z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.5 4.5L3.5 11l5.5 2 2 6 3-3.6 4.5 3.1z"/><path d="M9 13l7.5-5.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5.5 4.5h13v15h-13z"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></symbol>
+  <symbol id="i-rcpt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5.5-3v9l-5.5-3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.8"/><path d="M11.8 12h8.7M17.5 12v3M20.5 12v2.2"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+<aside class="side" aria-label="Разделы админки">
+  <a class="logo" href="#panel"><b>М</b><span><strong>Мастерская</strong><small>админка</small></span></a>
+  <nav class="nav">
+    <p class="ng">Сегодня</p>
+    <a href="#panel" data-n="panel"><svg><use href="#i-panel"/></svg><span>Панель</span></a>
+    <a href="#puls" data-n="puls"><svg><use href="#i-puls"/></svg><span>Пульс</span><i class="live-dot"></i></a>
+    <p class="ng">Продажи</p>
+    <a href="#produkty" data-n="produkty"><svg><use href="#i-box"/></svg><span>Продукты и потоки</span></a>
+    <a href="#zakazy" data-n="zakazy"><svg><use href="#i-rcpt"/></svg><span>Заказы</span></a>
+    <a href="#dozhim" data-n="dozhim"><svg><use href="#i-loop"/></svg><span>Дожим</span><em data-cnt="dozhim"></em></a>
+    <p class="ng">Люди</p>
+    <a href="#lyudi" data-n="lyudi"><svg><use href="#i-users"/></svg><span>Люди</span></a>
+    <a href="#podderzhka" data-n="podderzhka"><svg><use href="#i-help"/></svg><span>Поддержка</span><em data-cnt="podderzhka"></em></a>
+    <p class="ng">Связь и рост</p>
+    <a href="#efiry" data-n="efiry"><svg><use href="#i-cam"/></svg><span>Эфиры</span></a>
+    <a href="#soobshcheniya" data-n="soobshcheniya"><svg><use href="#i-send"/></svg><span>Сообщения</span></a>
+    <a href="#istochniki" data-n="istochniki"><svg><use href="#i-route"/></svg><span>Источники</span></a>
+  </nav>
+  <div class="side-f">
+    <div class="owner" data-owner></div>
+    <a class="to-site" href="#panel"><svg><use href="#i-site"/></svg>На сайт</a>
+  </div>
+</aside>
+
+<div class="work">
+  <header class="bar">
+    <label class="find"><svg><use href="#i-search"/></svg><input type="search" placeholder="Человек, почта, заказ" aria-label="Поиск по людям" data-find></label>
+    <span class="bar-sp"></span>
+    <button type="button" class="demo-sw" aria-pressed="false" data-demo-sw title="Демо-режим: клавиша D">
+      <svg class="ic-on"><use href="#i-eyeoff"/></svg><svg class="ic-off"><use href="#i-eye"/></svg>
+      <span>Демо</span><i class="sw"><i></i></i>
+    </button>
+  </header>
+  <div class="demo-strip" role="status"><b>ДЕМО</b> Имена, почты, телефоны, ники и аватарки заменены везде, включая переписку, заметки и выгрузку. Можно показывать на эфире и в записи</div>
+
+  <main class="screens">
+
+<!-- ===== ПАНЕЛЬ: деньги сегодня / вчера / месяц / всё время, под каждой - сколько создали и не оплатили (штриховка),
+  приоритеты на сегодня, состав дохода, регистрации, активные потоки с местами, последние оплаты ===== -->
+<section id="panel" class="scr" data-title="Панель"></section>
+
+<!-- ===== ПУЛЬС: тёмное табло, цифры разгоняются от нуля и светятся, период, лента событий, звук на оплату, автоматизации,
+  продукты, вовлечённость, соцсети за сутки, тренды, активность по часам, рост регистраций за 30 дней ===== -->
+<section id="puls" class="scr" data-title="Пульс"></section>
+
+<!-- ===== ПРОДУКТЫ И ПОТОКИ: продукт, у него потоки с ценой, статусом, местами, регистрациями, оплатами, выручкой;
+  «Клонировать последний», «Закрыть набор» ===== -->
+<section id="produkty" class="scr" data-title="Продукты и потоки"></section>
+
+<!-- ===== ЗАКАЗЫ: все заказы с фильтрами (оплачено, ждут, частями, возврат, отменён), ссылка на оплату, возврат, выгрузка ===== -->
+<section id="zakazy" class="scr" data-title="Заказы"></section>
+
+<!-- ===== ЭФИРЫ: расписание, напоминания за день / 30 / 5 минут по каналам, оценки после эфира 1-10 и NPS, запись ===== -->
+<section id="efiry" class="scr" data-title="Эфиры"></section>
+
+<!-- ===== ЛЮДИ: список с фильтрами и выгрузкой, карточка: откуда пришла, хронология, доступы, заказы, заметки ===== -->
+<section id="lyudi" class="scr" data-title="Люди"></section>
+
+<!-- ===== СООБЩЕНИЯ: шаблоны с переменными и живым превью по каналам, цепочка с задержками ===== -->
+<section id="soobshcheniya" class="scr" data-title="Сообщения"></section>
+
+<!-- ===== ИСТОЧНИКИ: ссылка → заявки → регистрации → оплаты → выручка, сортировка, «₽ с перехода» ===== -->
+<section id="istochniki" class="scr" data-title="Источники"></section>
+
+<!-- ===== ДОЖИМ: схема «30 минут → 1 день → за день до старта» с проверкой оплаты, кто сейчас на каком шаге ===== -->
+<section id="dozhim" class="scr" data-title="Дожим"></section>
+
+<!-- ===== ПОДДЕРЖКА: диалоги, переписка, черновик ответа от ИИ («Отправить», «Поправить», «Не подходит»), профиль рядом ===== -->
+<section id="podderzhka" class="scr" data-title="Поддержка"></section>
+
+  </main>
+</div>
+</div>
+
+<div class="demo-stamp" aria-hidden="true"><b>ДЕМО</b><small>личные данные скрыты</small></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== ДАННЫЕ. Всё, что ниже, - образец. Ключи:
+  vladelica - имя владелицы (в демо «Ведущая»), komanda - кто ещё работает в админке
+  produkty: id, nazv, tip, cena, adres, potoki: [название, старт, статус (nabor / idet / zakryt / chernovik), мест, рег, оплат]
+  lyudi: id, nom (номер для «Участница 027»), imya, pochta, tel, tg, src (id источника), st (paid / wait / none), pokupki: [продукт, поток, сумма, дата, как (oplata / podarok / vruchnuyu)], metki, zametki
+  istochniki: id, nazv, tip, ssylka, pereh, zayav, reg, opl, vyr (за месяц)
+  shablony, cepochka, dozhim, dialogi, efir_voprosy, vovlech, socseti, trendy, zakazy_dop, efiry, rassylki, segmenty, tg_kanal - по образцу ниже -->
+<script>
+window.ADMIN = {
+  platforma: 'Мастерская',
+  sayt: 'masterskaya-primer.ru',
+  segodnya: 'Пятница, 11 декабря',
+  vladelica: 'Вера Орлова',
+  komanda: [
+    {id: 't1', imya: 'Оля Смирнова', rol: 'помощница'},
+    {id: 't2', imya: 'Дина Белова', rol: 'куратор потока'}
+  ],
+  dengi: {
+    segodnya: {sum: 18900, opl: 9, rost: 42, zhdut: 9800, zhdut_n: 4},
+    vchera:   {sum: 13300, opl: 7, rost: -8, zhdut: 14700, zhdut_n: 5},
+    mesyac:   {sum: 486200, opl: 214, rost: 17, zhdut: 61300, zhdut_n: 23},
+    vsyo:     {sum: 3912400, opl: 2106, zhdut: 402900, zhdut_n: 318},
+    nedelya:  {sum: 112400, opl: 51, zhdut: 23400, zhdut_n: 9},
+    plan_mes: 1500000
+  },
+  reg: {segodnya: 31, vchera: 44, nedelya: 287, mesyac: 612, vsyo: 9874, dni: [18, 22, 19, 35, 41, 28, 24, 30, 52, 47, 39, 33, 44, 31],
+        dni30: [14, 17, 12, 21, 26, 19, 15, 18, 22, 31, 64, 38, 24, 20, 16, 18, 22, 19, 35, 41, 28, 24, 30, 52, 47, 39, 33, 44, 31, 29]},
+  produkty: [
+    {id: 'p1', nazv: 'Клуб «Мастерская»', tip: 'Клуб по подписке', cena: 1490, adres: 'klub', vidim: 'виден всем',
+     sostav_mes: 44, sostav_seg: 31,
+     potoki: [['Декабрь 2026', '1 дек, весь месяц', 'idet', 0, 236, 212], ['Январь 2027', '1 янв', 'nabor', 0, 58, 41]]},
+    {id: 'p2', nazv: 'Тренинг «Небо и облака»', tip: 'Поток', cena: 4900, adres: 'nebo', vidim: 'виден всем',
+     sostav_mes: 38, sostav_seg: 52,
+     potoki: [['Поток #4', '15 янв, 19:00', 'nabor', 60, 118, 41], ['Поток #3', '13 ноя, 19:00', 'zakryt', 60, 164, 58], ['Поток #2', '9 окт, 19:00', 'zakryt', 50, 131, 50], ['Поток #1', '11 сен, 19:00', 'zakryt', 40, 97, 36]]},
+    {id: 'p3', nazv: 'Мини-курс «Цветы за вечер»', tip: 'Мини-курс', cena: 490, adres: 'cvety', vidim: 'по ссылке',
+     sostav_mes: 6, sostav_seg: 8,
+     potoki: [['Без потока', 'открыт всегда', 'idet', 0, 402, 188]]},
+    {id: 'p4', nazv: 'Интенсив «Портрет»', tip: 'Интенсив', cena: 2900, adres: 'portret', vidim: 'виден всем',
+     sostav_mes: 12, sostav_seg: 9,
+     potoki: [['Интенсив #2', '14 дек, 12:00', 'nabor', 40, 71, 23], ['Интенсив #1', '2 ноя, 12:00', 'zakryt', 30, 66, 30]]}
+  ],
+  istochniki: [
+    {id: 's1', nazv: 'Ссылка в шапке Instagram', tip: 'шапка', ssylka: 't.me/+Q7shapka', pereh: 3410, zayav: 1120, reg: 488, opl: 61, vyr: 148300},
+    {id: 's2', nazv: 'Закреп в Telegram-канале', tip: 'закреп', ssylka: 't.me/+K2zakrep', pereh: 1960, zayav: 812, reg: 402, opl: 57, vyr: 131900},
+    {id: 's3', nazv: 'Видео «Как не растечётся небо»', tip: 'видео', ssylka: '?utm_source=video&utm_content=nebo', pereh: 2870, zayav: 640, reg: 251, opl: 24, vyr: 58700},
+    {id: 's4', nazv: 'Эфир 4 декабря', tip: 'эфир', ssylka: '?utm_source=efir&utm_campaign=4dec', pereh: 690, zayav: 420, reg: 318, opl: 41, vyr: 98400},
+    {id: 's5', nazv: 'Статья на Дзене', tip: 'статья', ssylka: '?utm_source=dzen&utm_content=nebo', pereh: 1240, zayav: 310, reg: 122, opl: 14, vyr: 39200},
+    {id: 's6', nazv: 'Рассылка по базе', tip: 'рассылка', ssylka: '?utm_source=bot&utm_medium=rassylka', pereh: 1105, zayav: 380, reg: 160, opl: 17, vyr: 9700}
+  ],
+  lyudi: [
+    {id: 1, nom: 14, imya: 'Марина Ковалёва', pochta: 'marina.kov@example.com', tel: '+7 912 448-20-17', tg: '@marina_kov', src: 's2', st: 'paid',
+     pokupki: [['p2', 'Поток #4', 4900, '9 дек', 'oplata'], ['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata'], ['p3', '', 490, '18 ноя', 'oplata']],
+     metki: ['прогрев пройден', 'из слова'], zametki: [['t1', '10 дек', 'Просила счёт на ИП, выставила. {f:1} оплатила в тот же день']]},
+    {id: 2, nom: 27, imya: 'Анастасия Глебова', pochta: 'nastya.gleb@example.com', tel: '+7 903 117-56-02', tg: '@gleb_nastya', src: 's1', st: 'wait',
+     pokupki: [['p2', 'Поток #4', 4900, '11 дек', 'zhdet']], metki: ['дожим: шаг 2'], zametki: []},
+    {id: 3, nom: 31, imya: 'Елена Сорокина', pochta: 'lena.sorokina@example.com', tel: '+7 921 650-33-48', tg: '@sorokina_el', src: 's4', st: 'paid',
+     pokupki: [['p4', 'Интенсив #2', 2900, '6 дек', 'oplata'], ['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata']], metki: ['с эфира'], zametki: [['t2', '7 дек', 'Спрашивала про запись интенсива, ответила в поддержке']]},
+    {id: 4, nom: 42, imya: 'Ксения Дорофеева', pochta: 'ks.dorofeeva@example.com', tel: '+7 985 240-71-90', tg: '@ksu_dor', src: 's3', st: 'none', pokupki: [], metki: ['рег без заказа'], zametki: []},
+    {id: 5, nom: 48, imya: 'Ольга Панина', pochta: 'olga.panina@example.com', tel: '+7 916 302-88-14', tg: '@panina_o', src: 's2', st: 'paid',
+     pokupki: [['p2', 'Поток #3', 4900, '2 ноя', 'oplata'], ['p2', 'Поток #4', 0, '9 дек', 'podarok']], metki: ['выпускница #3'], zametki: [['vl', '9 дек', 'Дала доступ к #4 в подарок за лучший разбор потока']]},
+    {id: 6, nom: 53, imya: 'Виктория Лапина', pochta: 'vika.lapina@example.com', tel: '+7 977 518-04-66', tg: '@lapina_v', src: 's1', st: 'wait',
+     pokupki: [['p4', 'Интенсив #2', 2900, '10 дек', 'zhdet']], metki: ['дожим: шаг 3'], zametki: []},
+    {id: 7, nom: 61, imya: 'Юлия Мартынова', pochta: 'yulia.mart@example.com', tel: '+7 926 705-19-23', tg: '@yulia_mrt', src: 's5', st: 'paid',
+     pokupki: [['p3', '', 490, '28 ноя', 'oplata'], ['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata']], metki: ['из статьи'], zametki: []},
+    {id: 8, nom: 66, imya: 'Дарья Кузнецова', pochta: 'dasha.kuz@example.com', tel: '+7 915 821-45-07', tg: '@dasha_kz', src: 's4', st: 'paid',
+     pokupki: [['p2', 'Поток #4', 4900, '5 дек', 'oplata']], metki: ['с эфира'], zametki: []},
+    {id: 9, nom: 72, imya: 'Алина Фёдорова', pochta: 'alina.fed@example.com', tel: '+7 999 134-62-55', tg: '@fedorova_a', src: 's2', st: 'wait',
+     pokupki: [['p1', 'Январь 2027', 1490, '11 дек', 'zhdet']], metki: ['дожим: шаг 1'], zametki: []},
+    {id: 10, nom: 77, imya: 'Татьяна Белых', pochta: 'tanya.belyh@example.com', tel: '+7 905 460-27-38', tg: '@belyh_t', src: 's6', st: 'paid',
+     pokupki: [['p1', 'Декабрь 2026', 1490, '1 дек', 'oplata'], ['p1', 'Ноябрь 2026', 1490, '1 ноя', 'oplata']], metki: ['продлевает'], zametki: []},
+    {id: 11, nom: 83, imya: 'Екатерина Носова', pochta: 'katya.nosova@example.com', tel: '+7 917 288-91-40', tg: '@nosova_k', src: 's3', st: 'none', pokupki: [], metki: ['рег без заказа'], zametki: []},
+    {id: 12, nom: 88, imya: 'Наталья Котова', pochta: 'nata.kotova@example.com', tel: '+7 929 377-15-62', tg: '@kotova_n', src: 's1', st: 'paid',
+     pokupki: [['p4', 'Интенсив #2', 2900, '8 дек', 'oplata']], metki: [], zametki: []},
+    {id: 13, nom: 94, imya: 'Полина Аксёнова', pochta: 'polina.aks@example.com', tel: '+7 901 643-08-29', tg: '@aksenova_p', src: 's2', st: 'wait',
+     pokupki: [['p2', 'Поток #4', 4900, '9 дек', 'zhdet']], metki: ['дожим: шаг 3', 'спросила про рассрочку'], zametki: [['t1', '10 дек', 'Хочет оплатить частями, предложила две части по 2 450 ₽']]},
+    {id: 14, nom: 102, imya: 'Анна Захарова', pochta: 'anna.zah@example.com', tel: '+7 968 902-41-76', tg: '@zaharova_i', src: 's5', st: 'none', pokupki: [], metki: [], zametki: []},
+    {id: 15, nom: 109, imya: 'Светлана Гусева', pochta: 'sveta.guseva@example.com', tel: '+7 913 556-30-84', tg: '@guseva_sv', src: 's4', st: 'paid',
+     pokupki: [['p2', 'Поток #4', 4900, '4 дек', 'oplata'], ['p4', 'Интенсив #1', 2900, '28 окт', 'oplata']], metki: ['с эфира', 'купила дважды'], zametki: []},
+    {id: 16, nom: 115, imya: 'Вера Морозова', pochta: 'vera.moroz@example.com', tel: '+7 951 237-66-19', tg: '@morozova_v', src: 's1', st: 'paid',
+     pokupki: [['p3', '', 490, '10 дек', 'oplata']], metki: ['мини-курс'], zametki: []}
+  ],
+  shablony: [
+    {id: 'napom_30', papka: 'Поток', nazv: 'Напоминание за 30 минут', kod: 'potok_efir_30min', kanaly: ['TG', 'MAX'], otpr: 412, vkl: 1,
+     tekst: {TG: '{{имя}}, через 30 минут начинаем.\n\n{{поток}}, {{дата_старта}}.\nЗаходи по ссылке: {{ссылка_эфира}}\n\nВопрос можно написать заранее, разберу в начале', MAX: '{{имя}}, через 30 минут эфир {{поток}}.\nСсылка: {{ссылка_эфира}}', Email: 'Тема: Через 30 минут начинаем\n\n{{имя}}, привет!\nЭфир {{поток}} стартует {{дата_старта}}.\nСсылка на эфир: {{ссылка_эфира}}'}},
+    {id: 'oplata_ok', papka: 'Системные', nazv: 'Оплата прошла', kod: 'sys_oplata_ok', kanaly: ['TG', 'Email'], otpr: 2106, vkl: 1,
+     tekst: {TG: '{{имя}}, оплата прошла, спасибо!\n\nДоступ к {{поток}} уже открыт: {{кабинет}}\nСтарт {{дата_старта}}, напомню за день и за 30 минут', MAX: '{{имя}}, оплата прошла. Кабинет: {{кабинет}}', Email: 'Тема: Доступ открыт\n\n{{имя}}, оплата {{цена}} прошла.\nВход в кабинет: {{кабинет}}\nСтарт {{дата_старта}}'}},
+    {id: 'dozhim_1', papka: 'Поток', nazv: 'Дожим: через 30 минут', kod: 'dozhim_30min', kanaly: ['TG', 'Email'], otpr: 318, vkl: 1,
+     tekst: {TG: '{{имя}}, вижу, заказ на {{поток}} создан, а оплата не прошла.\n\nЕсли что-то сломалось на оплате - напиши, помогу.\nСсылка всё ещё работает: {{ссылка_оплаты}}', MAX: '{{имя}}, заказ на {{поток}} ждёт оплаты: {{ссылка_оплаты}}', Email: 'Тема: Заказ ждёт оплаты\n\n{{имя}}, место на {{поток}} за тобой ещё сутки.\nОплатить: {{ссылка_оплаты}}'}},
+    {id: 'dozhim_2', papka: 'Поток', nazv: 'Дожим: через 1 день', kod: 'dozhim_1d', kanaly: ['TG'], otpr: 241, vkl: 1,
+     tekst: {TG: '{{имя}}, принесла короткий разбор участницы прошлого потока: что она сделала за первую неделю.\n\nМесто на {{поток}} ещё держу: {{ссылка_оплаты}}', MAX: '', Email: ''}},
+    {id: 'klub_prodlenie', papka: 'Клуб', nazv: 'Продление через 3 дня', kod: 'klub_prodlenie_3d', kanaly: ['TG', 'Email'], otpr: 688, vkl: 1,
+     tekst: {TG: '{{имя}}, через 3 дня продление клуба. Цена {{цена}} остаётся твоей, пока не прерываешь подписку', MAX: '', Email: 'Тема: Через 3 дня продление\n\n{{имя}}, твоя цена {{цена}} сохраняется'}},
+    {id: 'rassylka_efir', papka: 'Рассылки', nazv: 'Приглашение на открытый эфир', kod: 'rass_efir_dec', kanaly: ['TG', 'MAX', 'Email'], otpr: 1874, vkl: 0,
+     tekst: {TG: '{{имя}}, в четверг открытый эфир: разберу три работы из чата вживую.\nЗапись будет 24 часа', MAX: '{{имя}}, в четверг открытый эфир', Email: 'Тема: Открытый эфир в четверг'}}
+  ],
+  cepochka: {
+    nazv: 'После подписки на канал', kanal: 'Telegram', trigger: 'подписка на канал', proshli: 1284, kupili: 9,
+    shagi: [
+      {zad: 'сразу', tip: 'tekst', tekst: 'Привет! Обещанный гайд «30 идей для сюжетов» - по кнопке. Внутри ещё пример готовой работы', knopka: 'Забрать гайд', ssylka: '?utm_source=telegram&utm_medium=chain&utm_content=gid', dost: 1284, nazh: 902},
+      {zad: '30 мин', tip: 'krug', tekst: 'Кружок 40 секунд: кто я, что тут будет и почему не надо всё читать подряд', knopka: '', ssylka: '', dost: 1270, nazh: 0},
+      {zad: '1 день', tip: 'tekst', tekst: 'История участницы: первое небо за вечер и 212 лайков. Как она выбрала тему', knopka: 'Записаться на тренинг', ssylka: '?utm_source=telegram&utm_medium=chain&utm_content=keis', dost: 1236, nazh: 188},
+      {zad: '3 дня', tip: 'golos', tekst: 'Голосовое 1:20: самая частая ошибка в первом слайде и как её поймать за минуту', knopka: '', ssylka: '', dost: 1201, nazh: 0},
+      {zad: '7 дней', tip: 'tekst', tekst: 'Приглашение в клуб: что внутри, цена месяца и что сделаешь в первый вечер', knopka: 'Вступить в клуб', ssylka: '?utm_source=telegram&utm_medium=chain&utm_content=klub', dost: 1172, nazh: 141}
+    ]
+  },
+  dozhim: {
+    seychas: 23, summa: 61300, vernuli: 18, vernuli_proc: 11, vernuli_sum: 47400,
+    shagi: [
+      {t: 'zakaz', nazv: 'Заказ создан, оплаты нет', n: 23},
+      {t: 'zhdat', nazv: 'Ждать 30 минут', n: 6},
+      {t: 'proverka', nazv: 'Оплатила?', n: 0},
+      {t: 'msg', nazv: 'Сообщение «через 30 минут»', shablon: 'dozhim_1', n: 0, vernul: 9},
+      {t: 'zhdat', nazv: 'Ждать 1 день', n: 11},
+      {t: 'proverka', nazv: 'Оплатила?', n: 0},
+      {t: 'msg', nazv: 'Сообщение «через 1 день»', shablon: 'dozhim_2', n: 0, vernul: 6},
+      {t: 'zhdat', nazv: 'Ждать до дня перед стартом', n: 6},
+      {t: 'proverka', nazv: 'Оплатила?', n: 0},
+      {t: 'msg', nazv: 'Сообщение «завтра старт»', n: 0, vernul: 3}
+    ],
+    scenarii: [
+      ['Дожим неоплаченных: 30 минут → 1 день → день до старта', 'заказ без оплаты', 10, 1],
+      ['Прогрев до старта потока', 'оплата', 4, 0],
+      ['Апсейл в клуб после потока', 'поток закончился', 6, 0],
+      ['Возврат ушедших из клуба', 'подписка не продлена', 3, 0]
+    ]
+  },
+  dialogi: [
+    {id: 'd1', kto: 2, st: 'open', novyh: 2, vremya: '12:40', iz: 'поддержка',
+     soobshch: [['ona', '12:31', 'Здравствуйте! Заказ на поток создала, а оплата картой не проходит, пишет «отказ банка». Что делать?'], ['ona', '12:40', 'Могу перевести по номеру {t:2}, если так можно']],
+     chernovik: '{f:2}, здравствуйте! «Отказ банка» чаще всего бывает из-за лимита на покупки в интернете. Попробуйте, пожалуйста, оплату через СБП по той же ссылке, это 1 минута. Место на потоке за вами держим до завтра. Если не получится, пришлю ссылку на оплату частями'},
+    {id: 'd2', kto: 3, st: 'open', novyh: 1, vremya: '11:05', iz: 'поддержка',
+     soobshch: [['ona', '10:58', 'А запись интенсива будет? Я в субботу на работе'], ['my', '11:02', '{f:3}, запись будет в кабинете в тот же вечер'], ['ona', '11:05', 'Спасибо! А сколько она хранится?']],
+     chernovik: 'Запись интенсива остаётся в кабинете на год с даты эфира. Презентацию и расшифровку тоже можно скачать'},
+    {id: 'd3', kto: 13, st: 'open', novyh: 1, vremya: 'вчера', iz: 'поддержка',
+     soobshch: [['ona', '18:22', 'Можно оплатить тренинг частями? Сейчас не могу всю сумму']],
+     chernovik: '{f:13}, да, можно двумя частями по 2 450 ₽: первая сейчас, вторая через 14 дней. Пришлю ссылку на первую часть, доступ откроется сразу после неё'},
+    {id: 'd4', kto: 7, st: 'done', novyh: 0, vremya: 'вчера', iz: 'поддержка',
+     soobshch: [['ona', '15:10', 'Не вижу клуб в кабинете, хотя оплатила'], ['my', '15:14', '{f:7}, нашла: оплата пришла на почту {e:7}, а вход был с другой. Объединила, проверьте, пожалуйста'], ['ona', '15:20', 'Всё появилось, спасибо!']], chernovik: ''},
+    {id: 'd5', kto: 8, st: 'done', novyh: 0, vremya: '9 дек', iz: 'поддержка',
+     soobshch: [['ona', '19:41', 'Ссылка на эфир не открывается'], ['my', '19:42', 'Обновите страницу кабинета, эфир откроется за 10 минут до начала']], chernovik: ''},
+    {id: 'd6', kto: 16, st: 'open', novyh: 1, vremya: '9:12', iz: 'поддержка',
+     soobshch: [['ona', '9:12', 'Купила мини-курс, где найти шаблоны подписей? Мой ник в телеграме {k:16}, напишите туда, если удобнее']],
+     chernovik: 'Шаблоны лежат во втором уроке мини-курса, кнопка «Скачать» под видео. Если не видно кнопку, пришлите скрин, разберёмся'}
+  ],
+  efir_voprosy: [
+    [4, '19:12', 'А если мало времени, можно рисовать по 20 минут в день?', 'Ответила в эфире, 21:40'],
+    [11, '19:25', 'Можно ли рисовать без наброска карандашом?', 'Ответ в базе знаний'],
+    [15, '19:31', '{f:15} тут! Покажете ещё раз, где брать темы?', 'Ответила в эфире, 34:10'],
+    [9, '19:48', 'Какая бумага подойдёт для первой работы?', 'Ждёт ответа']
+  ],
+  /* Пульс: вовлечённость сегодня, соцсети за сутки [название, ключ, подписчики сегодня, вчера, просмотры сегодня, вчера], тренды за 14 дней */
+  vovlech: {sobytiy: 1840, urokov: 31, zadaniy: 20, voprosov: 4},
+  socseti: [
+    ['Instagram', 'ig', 23, 12, 32732, 16400],
+    ['Telegram-канал', 'tg', 41, 29, 6120, 5480],
+    ['YouTube', 'yt', 9, 14, 3210, 4150],
+    ['ВКонтакте', 'vk', 6, 6, 1840, 2210]
+  ],
+  trendy: {vyr: [9800, 12400, 8900, 15600, 21300, 14200, 11800, 16900, 34200, 27800, 19400, 15200, 13300, 18900],
+           urokov: [12, 18, 15, 22, 29, 41, 26, 19, 24, 33, 38, 27, 25, 31]},
+  /* заказы сверх покупок из карточек людей: [человек, продукт, поток, сумма, дата, статус (rassrochka / vozvrat / otmena), уже получено] */
+  zakazy_dop: [
+    [10, 'p2', 'Поток #4', 4900, '10 дек', 'rassrochka', 2450],
+    [5, 'p4', 'Интенсив #2', 2900, '9 дек', 'rassrochka', 1450],
+    [12, 'p3', '', 490, '7 дек', 'vozvrat', 0],
+    [4, 'p2', 'Поток #4', 4900, '8 дек', 'otmena', 0],
+    [11, 'p4', 'Интенсив #2', 2900, '6 дек', 'otmena', 0]
+  ],
+  /* эфиры: напоминания [когда, каналы, доставлено, включено], оценки: raspr = сколько поставили 1, 2 … 10; komm = [человек, оценка, текст] */
+  efiry: [
+    {id: 'e1', nazv: 'Открытый эфир: 3 работы из чата', prod: '', kogda: '18 дек, 19:00', st: 'skoro', zapis: 214, prishli: 0,
+     napom: [['За 1 день', 'TG · Email', 0, 1], ['За 30 минут', 'TG · MAX', 0, 1], ['За 5 минут', 'TG', 0, 1], ['Начали, заходи', 'TG · MAX', 0, 0]]},
+    {id: 'e2', nazv: 'Интенсив #2, день 1', prod: 'p4', kogda: '14 дек, 12:00', st: 'skoro', zapis: 71, prishli: 0,
+     napom: [['За 1 день', 'TG · Email', 0, 1], ['За 30 минут', 'TG · MAX', 0, 1], ['За 5 минут', 'TG', 0, 1], ['Начали, заходи', 'TG · MAX', 0, 1]]},
+    {id: 'e3', nazv: 'Эфир 4 декабря: разбор работ', prod: '', kogda: '4 дек, 19:00', st: 'proshel', zapis: 412, prishli: 318, dlit: '1:46', zapis_ok: 1, rassh: 1, prez: 1,
+     napom: [['За 1 день', 'TG · Email', 409, 1], ['За 30 минут', 'TG · MAX', 401, 1], ['За 5 минут', 'TG', 398, 1], ['Начали, заходи', 'TG · MAX', 0, 0]],
+     ocenki: {raspr: [0, 0, 1, 1, 2, 4, 9, 21, 38, 52], komm: [[3, 10, '{vl} разобрала мою работу вживую, сразу видно, где теряю цвет'], [8, 9, 'Очень плотно, без записи не успела бы'], [15, 10, 'Лучший эфир, иду на поток'], [9, 6, 'В начале пропадал звук минут на пять']]}},
+    {id: 'e4', nazv: 'Поток #3, финальный эфир', prod: 'p2', kogda: '27 ноя, 19:00', st: 'proshel', zapis: 58, prishli: 49, dlit: '2:05', zapis_ok: 1, rassh: 1, prez: 0,
+     napom: [['За 1 день', 'TG · Email', 58, 1], ['За 30 минут', 'TG · MAX', 57, 1], ['За 5 минут', 'TG', 57, 1], ['Начали, заходи', 'TG · MAX', 55, 1]],
+     ocenki: {raspr: [0, 0, 0, 0, 1, 1, 3, 7, 12, 19], komm: [[5, 10, 'За месяц сделала больше, чем за полгода сама'], [1, 9, 'Спасибо {m:t2} за разборы в чате']]}}
+  ],
+  /* рассылки по базе: [название, каналы, когда, получили, прочитали, нажали, купили]; сегменты: [ключ, кому, сколько человек] */
+  rassylki: [
+    ['Приглашение на эфир 4 декабря', 'TG · Email', '2 дек, 11:00', 1874, 1320, 412, 41],
+    ['Клуб: что будет в декабре', 'TG · MAX', '28 ноя, 18:00', 236, 221, 96, 12],
+    ['Старт продаж потока #4', 'TG', '20 ноя, 12:00', 1650, 1210, 318, 58]
+  ],
+  segmenty: [['vse', 'Все в базе', 9874], ['kupili', 'Купили хоть раз', 2106], ['bez', 'Зарегистрировались, не купили', 7768], ['klub', 'В клубе сейчас', 212], ['ushli', 'Ушли из клуба', 64], ['efir', 'Были на эфире 4 декабря', 318]],
+  /* закрытый Telegram-канал с заявками: подали заявку → приняты → привязали аккаунт на сайте → купили (за месяц) */
+  tg_kanal: {zayavki: 2140, prinyaty: 2088, privyazali: 1284, kupili: 118, vyr: 214600}
+};
+</script>
+<!--MOTION-->
+</body>
+</html>

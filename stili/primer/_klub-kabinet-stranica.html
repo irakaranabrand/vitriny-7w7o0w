@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Fraunces:ital,wght@1,400&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <!--STYLE-->
 </head>
@@ -59,7 +59,7 @@
   <nav aria-label="Разделы клуба"><a href="#glavnaya" data-n="glavnaya">Обучение</a><a href="#katalog" data-n="katalog">Каталог</a><a href="#obschenie" data-n="obschenie">Общение</a><a href="#market" data-n="market">Маркет</a><a href="#druzya" data-n="druzya">Друзья</a></nav>
   <div class="me">
     <div class="rezhim" role="group" aria-label="Как смотреть"><button type="button" data-r="uchastnica" aria-pressed="true">участница</button><button type="button" data-r="gostya" aria-pressed="false">гостья</button></div>
-    <a href="#profil" class="me-a" style="display:flex;align-items:center;gap:10px;text-decoration:none"><span class="ava">А</span><b>Аня</b></a>
+    <a href="#profil" class="me-a" style="display:flex;align-items:center;gap:10px;text-decoration:none"><span class="ava" data-pd="bukva">А</span><b data-pd="imya">Аня</b></a>
   </div>
 </header>
 
@@ -73,8 +73,8 @@
     <div class="efir-d"><b>14</b><span>декабря</span><em class="ruk s" data-efir="2026-12-14T19:00:00+03:00">скоро</em></div>
     <div class="efir-t">
       <small>Понедельник, 19:00 МСК · эфир</small>
-      <h3>Карусель, которую сохраняют: разбираем на твоих темах</h3>
-      <p><b>Тренинг «Карусели»</b> · практика</p>
+      <h3>Небо за 15 минут: разбираем на твоих фото</h3>
+      <p><b>Тренинг «Небо и облака»</b> · практика</p>
     </div>
     <div class="efir-k">
       <button type="button" class="btn sk napom" aria-pressed="false"><span>Напомнить</span></button>
@@ -85,9 +85,9 @@
   <!-- Обложка записи рисуется кодом: плашки, название капсом, рукописная строка, автор.
     .lico - место под фото автора без фона: внутрь можно положить тег img с фото (путь относительный), без фото там буква -->
   <div class="zapisi">
-    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">для начинающих</span><span class="chip zh">рилсы</span></span><span class="nazv">Рилс за 20 минут<i>без съёмки и монтажа</i></span><span class="avt">Вера Орлова<small>эфир 9 декабря · 19:00 мск</small></span><span class="lico">В</span><em class="dl">48:12</em></span><b>Рилс за 20 минут без съёмки: подложка, крючок, подпись</b><small>Тренинг «Рилсы» · 9 декабря</small></a>
-    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">мой разбор</span><span class="chip zh">карусели</span></span><span class="nazv">Карусель недели<i>как я её собрала</i></span><span class="avt">Вера Орлова<small>разбор 8 декабря</small></span><span class="lico">В</span><em class="dl">17:40</em></span><b>Как я делала карусель недели: от темы до 8 слайдов</b><small>Мой разбор · 8 декабря</small></a>
-    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip kr">связка</span></span><span class="nazv">Нейрофото со своим лицом</span><span class="lico">В</span><em class="dl">56:03</em></span><b>Связка · Нейрофото со своим лицом для обложек</b><small>Связки · 4 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">для начинающих</span><span class="chip zh">пейзаж</span></span><span class="nazv">Небо за 20 минут<i>без карандаша</i></span><span class="avt">Вера Орлова<small>эфир 9 декабря · 19:00 мск</small></span><span class="lico">В</span><em class="dl">48:12</em></span><b>Небо за 20 минут без карандаша: вода, пигмент, время</b><small>Тренинг «Небо и облака» · 9 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip">мой разбор</span><span class="chip zh">натюрморт</span></span><span class="nazv">Работа недели<i>как я её писала</i></span><span class="avt">Вера Орлова<small>разбор 8 декабря</small></span><span class="lico">В</span><em class="dl">17:40</em></span><b>Как я писала работу недели: от наброска до последнего слоя</b><small>Мой разбор · 8 декабря</small></a>
+    <a class="zap rv" href="#zapis"><span class="obl"><span class="chips"><span class="chip kr">связка</span></span><span class="nazv">Портрет по фото</span><span class="lico">В</span><em class="dl">56:03</em></span><b>Связка · Портрет по фото за один вечер</b><small>Связки · 4 декабря</small></a>
   </div>
 </section>
 
@@ -96,15 +96,15 @@
 <section class="blok" id="treningi" data-nav="glavnaya">
   <div class="zag"><h2 class="h1">Тренинги</h2><span class="ruk">каждый месяц</span></div>
   <div class="treningi">
-    <article class="card tr rv"><div class="tr-v"><span class="ruk">Декабрь</span><span class="chip">Идёт</span></div><h3>Карусели</h3><p>Карусели, которые сохраняют и пересылают: тема, первый слайд, текст на слайдах и призыв, который приводит подписчиц</p><span class="chip">Навык «карусель за вечер»</span><small>1 декабря - 29 декабря · 5 занятий</small></article>
-    <article class="card tr rv"><div class="tr-v"><span class="ruk">Январь</span><span class="chip zh">Скоро</span></div><h3>Нейровидео</h3><p>Ролики без съёмки и без лица: подложки, голос, монтаж в нейросетях за один вечер</p><span class="chip">Навык «ролик без лица»</span><small>12 января - 2 февраля · 4 занятия</small></article>
-    <article class="card tr rv"><div class="tr-v"><span class="ruk">Февраль</span><span class="chip zh">Скоро</span></div><h3>Воронка без автоворонок</h3><p>Кодовое слово, бот и первое касание: как подписчица доходит до покупки без сложных схем</p><span class="chip">Навык «своя воронка»</span><small>9 февраля - 2 марта · 4 занятия</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Декабрь</span><span class="chip">Идёт</span></div><h3>Небо и облака</h3><p>Небо и облака, которые не растекаются: бумага, вода, три слоя и последний мазок</p><span class="chip">Навык «небо за вечер»</span><small>1 декабря - 29 декабря · 5 занятий</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Январь</span><span class="chip zh">Скоро</span></div><h3>Цветы и листья</h3><p>Цветы и листья в один подход: форма пятном, потом детали, без грязи в цвете</p><span class="chip">Навык «цветок за подход»</span><small>12 января - 2 февраля · 4 занятия</small></article>
+    <article class="card tr rv"><div class="tr-v"><span class="ruk">Февраль</span><span class="chip zh">Скоро</span></div><h3>Портрет</h3><p>Лицо по фото: пропорции, тёплые и холодные тона, глаза без страха</p><span class="chip">Навык «первый портрет»</span><small>9 февраля - 2 марта · 4 занятия</small></article>
   </div>
   <div class="zag"><h2 class="h1">Связки</h2><span class="ruk">каждую неделю</span></div>
-  <p class="pod">Мои рабочие связки: как я сама делаю контент с нейросетями прямо сейчас</p>
+  <p class="pod">Мои рабочие связки: как я сама пишу прямо сейчас, от листа до рамки</p>
   <div class="svyazki">
-    <div class="sv rv"><div class="sv-d"><b>18</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Обложка для рилса из своего фото за 10 минут</b><p>Беру своё фото, делаю из него три обложки в одном стиле и ставлю на рилсы недели. Запись будет только в клубе</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
-    <div class="sv rv"><div class="sv-d"><b>25</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Подпись под пост, которая собирает кодовые слова</b><p>Разбираю подписи участниц вживую: где теряется слово и как сделать одну просьбу вместо трёх</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
+    <div class="sv rv"><div class="sv-d"><b>18</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Рамка и паспарту за 10 минут</b><p>Беру свою работу, подбираю к ней паспарту и рамку и показываю, как она меняется. Запись будет только в клубе</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
+    <div class="sv rv"><div class="sv-d"><b>25</b><small>чт</small></div><div class="sv-t"><span class="chip">Связка</span><b>Как фотографировать свои работы без бликов</b><p>Разбираю фото работ участниц вживую: где блик, где тень и как поставить лист у окна</p><small>19:00 по Москве · 1 ч</small></div><a class="btn" href="#glavnaya">Эфир</a></div>
   </div>
 </section>
 
@@ -116,7 +116,7 @@
   <div class="zg">
     <div>
       <div class="pleer rv" data-dlina="2892">
-        <span class="obl"><span class="chips"><span class="chip">тренинг «рилсы»</span></span><span class="nazv">Рилс за 20 минут<i>без съёмки и монтажа</i></span><span class="lico">В</span></span>
+        <span class="obl"><span class="chips"><span class="chip">тренинг «небо и облака»</span></span><span class="nazv">Небо за 20 минут<i>без карандаша</i></span><span class="lico">В</span></span>
         <button type="button" class="pusk" aria-label="Смотреть"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
         <div class="dor"><i></i></div><span class="vremya">0:00</span>
         <span class="zakryto"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Запись открывается участницам</span>
@@ -124,18 +124,18 @@
       <h3 class="mat-h">Материалы</h3>
       <div class="mats">
         <button type="button" class="mt kop" data-copy=""><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg></span><span><b>Видео</b><small>Смотреть без интернета, файл</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
-        <button type="button" class="mt kop" data-copy="Инструкция урока: 3 шага и промты"><span class="ik zh"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span><b>Инструкция</b><small>От темы до готового рилса: 3 шага и промты</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>Открыть</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
+        <button type="button" class="mt kop" data-copy="Инструкция урока: список материалов и 3 шага"><span class="ik zh"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span><b>Инструкция</b><small>От чистого листа до готового неба: 3 шага</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>Открыть</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
         <button type="button" class="mt kop" data-copy=""><span class="ik kr"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg></span><span><b>Презентация</b><small>24 слайда, PDF</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
         <button type="button" class="mt kop" data-copy=""><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><span><b>Расшифровка</b><small>Текст со временем, файл</small></span><span class="ssyl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Скачать</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></button>
       </div>
       <div class="korotko rv">
         <h3 class="mat-h">Коротко</h3>
-        <p>Берём свой залетевший пост, вынимаем из него фразу-крючок и собираем ролик на пять секунд с этой фразой поверх видео</p>
+        <p>Смачиваем лист, кладём первый слой и ждём ровно столько, чтобы небо не растеклось и не высохло пятнами</p>
         <h3 class="mat-h">Что забрать</h3>
         <ol class="zabrat">
-          <li><span>Крючок берём из своих комментариев: там уже сказано словами твоих людей<button type="button" data-t="214">3:34</button></span></li>
-          <li><span>Текст на экране читают за 4 секунды, всё остальное уходит в подпись<button type="button" data-t="905">15:05</button></span></li>
-          <li><span>Призыв в подписи один: напиши слово в комментарии<button type="button" data-t="1730">28:50</button></span></li>
+          <li><span>Лист мочим кистью, а не губкой: вода ложится ровнее<button type="button" data-t="214">3:34</button></span></li>
+          <li><span>Первый слой кладём за 4 секунды, потом не трогаем<button type="button" data-t="905">15:05</button></span></li>
+          <li><span>Последний мазок один: если сомневаешься, остановись<button type="button" data-t="1730">28:50</button></span></li>
         </ol>
         <div class="ocenka"><span>Как эфир?</span><button type="button" class="btn">Полезно</button><button type="button" class="btn">Много воды</button><small></small></div>
       </div>
@@ -143,17 +143,17 @@
     <aside class="card bok">
       <div class="vkl" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="glavy">Главы</button><button type="button" role="tab" aria-selected="false" data-v="tekst">Текст</button></div>
       <ol class="glavy">
-        <li><button type="button" data-t="0"><em>0:00</em><span>Начало: что соберём за эфир</span></button></li>
-        <li><button type="button" data-t="214"><em>3:34</em><span>Где взять крючок: свои комментарии</span></button></li>
-        <li><button type="button" data-t="640"><em>10:40</em><span>Подложка на 5 секунд: где брать и как резать</span></button></li>
-        <li><button type="button" data-t="905"><em>15:05</em><span>Текст на экране: сколько слов читают</span></button></li>
-        <li><button type="button" data-t="1641"><em>27:21</em><span>Подпись под рилсом и одна просьба</span></button></li>
+        <li><button type="button" data-t="0"><em>0:00</em><span>Начало: что напишем за эфир</span></button></li>
+        <li><button type="button" data-t="214"><em>3:34</em><span>Бумага и вода: как смочить лист</span></button></li>
+        <li><button type="button" data-t="640"><em>10:40</em><span>Первый слой: цвет и время</span></button></li>
+        <li><button type="button" data-t="905"><em>15:05</em><span>Облака: как оставить белое</span></button></li>
+        <li><button type="button" data-t="1641"><em>27:21</em><span>Последний мазок и когда остановиться</span></button></li>
         <li><button type="button" data-t="2310"><em>38:30</em><span>Ответы на вопросы участниц</span></button></li>
       </ol>
       <div class="tekst" hidden>
-        <p><em>0:00</em>Девочки, привет. Сегодня за сорок минут соберём рилс, на который не нужно снимать себя</p>
-        <p><em>3:34</em>Открываем свои комментарии под самым живым постом и ищем фразу, которую повторяют несколько человек</p>
-        <p><em>10:40</em>Подложка - это пять секунд спокойного видео, на которое удобно положить текст</p>
+        <p><em>0:00</em>Девочки, привет. Сегодня за сорок минут напишем небо, которое не нужно исправлять</p>
+        <p><em>3:34</em>Берём лист, смачиваем его чистой водой и смотрим, как блестит поверхность</p>
+        <p><em>10:40</em>Первый слой - это пять секунд спокойного цвета, на который потом лягут облака</p>
       </div>
     </aside>
   </div>
@@ -167,22 +167,22 @@
   <div class="filtr"><button type="button" class="pill on" data-f="">Всё</button><button type="button" class="pill" data-f="agent">Агенты</button><button type="button" class="pill" data-f="skill">Скиллы</button></div>
   <div class="agenty">
     <article class="ag free rv" data-tip="agent">
-      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Заголовки для рилса</h4><p>30 крючков под твою тему за минуту</p><div class="tegi"><span>твоя тема</span><span>до 7 слов</span></div>
-        <div class="list l1"><small>крючок · готов</small><b>«Почему твои карусели не сохраняют»</b></div><div class="list l2"><small>Проверки</small><i></i>до 7 слов на экране<br><i class="kr"></i>без слов-запретов</div></div>
-      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Заголовки для рилса</h3><p>Даёт 30 заголовков для рилса под твою тему, каждый до 7 слов, сразу на экран</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
-        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Дай 30 заголовков для рилса на тему: ">Открыть</button></div></div>
+      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Палитра под тему</h4><p>5 сочетаний цвета под твою тему за минуту</p><div class="tegi"><span>твоя тема</span><span>до 5 красок</span></div>
+        <div class="list l1"><small>палитра · готова</small><b>«Закат: охра, розовый, сине-серый»</b></div><div class="list l2"><small>Проверки</small><i></i>не больше 5 красок<br><i class="kr"></i>без грязных смесей</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Палитра под тему</h3><p>Даёт 5 сочетаний красок под твою тему, в каждом до 5 красок и порядок смешивания</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Дай 5 палитр для акварели на тему: ">Открыть</button></div></div>
     </article>
     <article class="ag rv" data-tip="agent">
-      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Конструктор карусели</h4><p>Свой пост превращается в 8 слайдов</p><div class="tegi"><span>8 слайдов</span><span>призыв в конце</span></div>
-        <div class="list l1"><small>слайд 1 из 8</small><b>«3 ошибки в первом слайде»</b></div><div class="list l2"><small>Проверки</small><i></i>одна мысль на слайд<br><i class="kr"></i>кодовое слово в конце</div></div>
-      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Конструктор карусели</h3><p>Готовые тексты на 8 слайдов из одного твоего поста: обложка, польза, призыв</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
-        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Собери из моего поста карусель на 8 слайдов: ">Открыть</button></div></div>
+      <div class="ag-obl"><span class="metka">Агент клуба</span><h4>Список материалов</h4><p>Твой бюджет превращается в список покупок</p><div class="tegi"><span>3 уровня</span><span>до 3 000 ₽</span></div>
+        <div class="list l1"><small>пункт 1 из 8</small><b>«Кисть №8 вместо трёх разных»</b></div><div class="list l2"><small>Проверки</small><i></i>без лишнего<br><i class="kr"></i>где купить</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Агент</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Список материалов</h3><p>Список из 8 пунктов под твой бюджет: бумага, краски, кисти и что можно не покупать</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Собери список материалов для акварели на бюджет: ">Открыть</button></div></div>
     </article>
     <article class="ag rv" data-tip="skill">
-      <div class="ag-obl"><span class="metka">Скилл клуба</span><h4>Нейрофото для обложек</h4><p>20 образов со своим лицом</p><div class="tegi"><span>3 своих фото</span><span>20 образов</span></div>
-        <div class="list l1"><small>образ · готов</small><b>Ты в студии, тёплый свет</b></div><div class="list l2"><small>Проверки</small><i></i>лицо узнаётся<br><i class="kr"></i>без чужих логотипов</div></div>
-      <div class="ag-t"><div class="ag-m"><span class="chip">Скилл</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Нейрофото для обложек</h3><p>Набор из 20 образов: обложки рилсов и аватарка в одном стиле по трём своим фото</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
-        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Сделай моё фото для обложки: ">Открыть</button></div></div>
+      <div class="ag-obl"><span class="metka">Скилл клуба</span><h4>Разбор работы</h4><p>Что поправить в работе</p><div class="tegi"><span>фото работы</span><span>3 совета</span></div>
+        <div class="list l1"><small>разбор · готов</small><b>Небо: слишком много воды внизу</b></div><div class="list l2"><small>Проверки</small><i></i>один главный совет<br><i class="kr"></i>без обидного</div></div>
+      <div class="ag-t"><div class="ag-m"><span class="chip">Скилл</span><span class="klub"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Клуб</span></div><h3>Разбор работы</h3><p>Три совета по фото твоей работы: что уже хорошо, что поправить и что попробовать дальше</p><span class="avtor"><span class="ava">В</span>Вера Орлова</span>
+        <div class="ag-f"><span class="otkryto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Открыто тебе</span><span class="zamok-n"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Только участницам</span><button type="button" class="btn line kop" data-copy="Разбери мою акварель по фото: ">Открыть</button></div></div>
     </article>
   </div>
 </section>
@@ -196,19 +196,19 @@
       <b>Общение</b>
       <div class="chat-f"><button type="button" class="on">Все</button><button type="button">Темы</button><button type="button">Личные</button><button type="button">Ветки</button></div>
       <div class="komnaty">
-        <button type="button" class="on" data-k="1" data-o="урезали охваты или ограничили аккаунт"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>Охваты и блокировки</b><small>урезали охваты или ограничили аккаунт</small></span><em>12</em></button>
+        <button type="button" class="on" data-k="1" data-o="бумага, краски, кисти"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>Материалы</b><small>бумага, краски, кисти</small></span><em>12</em></button>
         <button type="button" data-k="2" data-o="покажи и спроси совета"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Покажи свою работу</b><small>покажи и спроси совета</small></span><em>7</em></button>
-        <button type="button" data-k="3" data-o="чем и как платить за сервисы"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>Оплата нейросетей</b><small>чем и как платить за сервисы</small></span></button>
+        <button type="button" data-k="3" data-o="где купить и что не брать"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>Где покупать</b><small>где купить и что не брать</small></span></button>
         <button type="button" data-k="4" data-o="новости и правила клуба"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Объявления</b><small>новости и правила клуба</small></span></button>
       </div>
     </div>
     <div class="chat-r">
-      <div class="chat-h"><b class="k-n">Охваты и блокировки</b><small class="k-o">урезали охваты или ограничили аккаунт</small><button type="button" class="btn line">Новая ветка</button></div>
+      <div class="chat-h"><b class="k-n">Материалы</b><small class="k-o">бумага, краски, кисти</small><button type="button" class="btn line">Новая ветка</button></div>
       <div class="lenta" data-k="1">
-        <div class="sms"><span class="ava">М</span><div><b>Маша<small>вчера, 21:14</small></b><p>Образец сообщения: после трёх просьб в подписи охваты просели, что убрать первым?</p></div></div>
-        <div class="sms"><span class="ava vd">В</span><div><b>Вера Орлова<small>вчера, 22:03</small></b><p>Образец ответа: оставь одну просьбу - слово в комментарии. Остальное убираем из подписи, через неделю сверим охваты</p><button type="button" class="karma" data-n="9">Помогла</button></div></div>
+        <div class="sms"><span class="ava" data-pd="bukva">М</span><div><b><span data-pd="imya">Маша</span><small>вчера, 21:14</small></b><p>Образец сообщения: бумага вздулась после второго слоя, что я делаю не так?</p></div></div>
+        <div class="sms"><span class="ava vd">В</span><div><b>Вера Орлова<small>вчера, 22:03</small></b><p>Образец ответа: возьми бумагу плотнее, 300 г, и закрепи лист скотчем по краям. Через неделю покажи, что получилось</p><button type="button" class="karma" data-n="9">Помогла</button></div></div>
       </div>
-      <div class="lenta" data-k="2" hidden><div class="sms"><span class="ava">Л</span><div><b>Лена<small>сегодня, 10:20</small></b><p>Образец сообщения: вот моя первая карусель, подскажите по обложке</p></div></div></div>
+      <div class="lenta" data-k="2" hidden><div class="sms"><span class="ava" data-pd="bukva">Л</span><div><b><span data-pd="imya">Лена</span><small>сегодня, 10:20</small></b><p>Образец сообщения: вот моё первое небо, подскажите по облакам</p></div></div></div>
       <div class="lenta" data-k="3" hidden></div>
       <div class="lenta" data-k="4" hidden></div>
       <div class="vvod"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>Сообщение</span><button type="button" class="otpr" aria-label="Отправить"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></div>
@@ -222,19 +222,19 @@
   <div class="zag"><h2 class="h1">Маркет</h2><span class="ruk">свои продают своим</span><a class="btn sk kr vpravo" href="#market"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Разместить своё</a></div>
   <label class="poisk"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Найти во всём маркете" aria-label="Поиск по маркету"></label>
   <div class="razdely">
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span><b>Боты и воронки</b><small>4</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><b>Сайты и страницы</b><small>2</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Тексты и посты</b><small>5</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><b>Монтаж</b><small>3</small></a>
-    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><b>Разборы и наставничество</b><small>1</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span><b>Открытки</b><small>4</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><b>Уроки 1:1</b><small>2</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Наборы красок</b><small>5</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span><b>Рамки и паспарту</b><small>3</small></a>
+    <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><b>Разборы работ</b><small>1</small></a>
     <a class="rz rv" href="#market"><span class="ik"><svg class="i" aria-hidden="true"><use href="#i-dots"/></svg></span><b>Другое</b><small>2</small></a>
   </div>
   <div class="zag"><h2 class="h2">Чаще берут</h2><span class="ruk s">на этой неделе</span></div>
   <div class="tovary">
-    <article class="tv rv"><div class="tv-obl"><b>Бот под ключ</b><small>кодовое слово и цепочка</small></div><div class="tv-t"><small>Боты и воронки</small><b>Соберу бота на кодовое слово с цепочкой из 3 сообщений</b><p class="cena">6 000 ₽<small>разово</small></p><span class="prod"><span class="ava">О</span>Оля<small>3 сделки</small></span></div></article>
-    <article class="tv rv"><div class="tv-obl"><b>Монтаж рилсов</b><small>10 роликов в неделю</small></div><div class="tv-t"><small>Монтаж</small><b>Смонтирую 10 рилсов из твоих подложек и текстов</b><p class="cena">от 4 500 ₽<small>за 10 шт</small></p><span class="prod"><span class="ava">Д</span>Даша<small>1 сделка</small></span></div></article>
-    <article class="tv rv"><div class="tv-obl"><b>Страница записи</b><small>на конструкторе</small></div><div class="tv-t"><small>Сайты и страницы</small><b>Сделаю страницу записи на эфир с формой и окном cookie</b><p class="cena">8 000 ₽<small>под ключ</small></p><span class="prod"><span class="ava">Н</span>Наташа<small>сделок пока нет</small></span></div></article>
-    <article class="tv rv"><div class="tv-obl"><b>Разбор профиля</b><small>созвон 40 минут</small></div><div class="tv-t"><small>Разборы и наставничество</small><b>Разберу шапку, закреп и первые 9 постов профиля</b><p class="cena">2 500 ₽<small>созвон</small></p><span class="prod"><span class="ava">К</span>Катя<small>5 сделок</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Открытка на заказ</b><small>А6, акварель</small></div><div class="tv-t"><small>Открытки</small><b>Нарисую открытку А6 по твоей фотографии или теме</b><p class="cena">1 200 ₽<small>разово</small></p><span class="prod"><span class="ava" data-pd="bukva">О</span><span data-pd="imya">Оля</span><small>3 сделки</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Рамка под ключ</b><small>для работы А4</small></div><div class="tv-t"><small>Рамки и паспарту</small><b>Подберу и оформлю рамку с паспарту для твоей работы А4</b><p class="cena">от 1 500 ₽<small>за работу</small></p><span class="prod"><span class="ava" data-pd="bukva">Д</span><span data-pd="imya">Даша</span><small>1 сделка</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Урок 1:1</b><small>онлайн 60 минут</small></div><div class="tv-t"><small>Уроки 1:1</small><b>Проведу урок 1:1: покажу, как положить первый слой, на твоей работе</b><p class="cena">2 000 ₽<small>за час</small></p><span class="prod"><span class="ava" data-pd="bukva">Н</span><span data-pd="imya">Наташа</span><small>сделок пока нет</small></span></div></article>
+    <article class="tv rv"><div class="tv-obl"><b>Разбор работы</b><small>видео 15 минут</small></div><div class="tv-t"><small>Разборы работ</small><b>Разберу твою работу по фото: что хорошо и что поправить</b><p class="cena">700 ₽<small>видео</small></p><span class="prod"><span class="ava" data-pd="bukva">К</span><span data-pd="imya">Катя</span><small>5 сделок</small></span></div></article>
   </div>
 </section>
 
@@ -248,13 +248,13 @@
       <p>За каждую подругу, которая оплатит клуб по твоей ссылке, ты получаешь прокрутку барабана: от 14 дней до года в клубе. Подруга тоже получает прокрутку с теми же шансами</p>
       <div class="card prokr rv"><b class="pr-n">1</b><span><b><span class="pr-sl">прокруток</span> на счету</b><small>Клуб открыт до 2 января 2027</small></span></div>
       <p class="lbl">Твоя ссылка</p>
-      <div class="ssylka"><code>masterskaya.ru/p/ANYA42</code><button type="button" class="btn ch kop" data-copy="https://masterskaya.ru/p/ANYA42">Скопировать</button></div>
+      <div class="ssylka"><code data-pd="ssylka">masterskaya.ru/p/ANYA42</code><button type="button" class="btn ch kop" data-copy="https://masterskaya.ru/p/ANYA42">Скопировать</button></div>
       <div class="card priglas">
         <div class="vkl" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="l"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Лично</button><button type="button" role="tab" aria-selected="false" data-v="g"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>В группу</button></div>
-        <p class="pr-tekst" data-t-l="Привет! Зову тебя в Мастерскую. Там карусели, рилсы и нейрофото без воды: эфиры каждую неделю и девочки, которые делают это прямо сейчас. Думаю, тебе зайдёт.
+        <p class="pr-tekst" data-t-l="Привет! Зову тебя в Мастерскую. Там акварель без спешки: эфиры каждую неделю и девочки, которые рисуют прямо сейчас. Думаю, тебе зайдёт.
 
 Вступай по моей ссылке: после оплаты крутишь барабан и забираешь от 14 дней до года в клубе.
-https://masterskaya.ru/p/ANYA42" data-t-g="Девочки, кто хочет делать контент с нейросетями спокойно и без воды - я занимаюсь в Мастерской. По моей ссылке после оплаты крутите барабан и забираете от 14 дней до года в клубе.
+https://masterskaya.ru/p/ANYA42" data-t-g="Девочки, кто хочет рисовать акварелью спокойно и без спешки - я занимаюсь в Мастерской. По моей ссылке после оплаты крутите барабан и забираете от 14 дней до года в клубе.
 https://masterskaya.ru/p/ANYA42"></p>
         <button type="button" class="btn ch kop pr-kop">Скопировать</button>
       </div>
@@ -278,13 +278,13 @@ https://masterskaya.ru/p/ANYA42"></p>
     <div class="pr-l">
       <div class="card pr-k rv">
         <div class="v"><span class="chip">Видят другие</span><button type="button" class="btn line">Изменить</button></div>
-        <div class="kto"><span class="ava">А</span><span><b>Аня</b><small>участница № 42, в клубе с 2 декабря</small></span></div>
+        <div class="kto"><span class="ava" data-pd="bukva">А</span><span><b data-pd="imya">Аня</b><small>участница № 42, в клубе с 2 декабря</small></span></div>
         <button type="button" class="btn foto">Поставить фото</button>
         <ul class="cifry"><li><b data-do="312">0</b>минут уроков и эфиров</li><li><b data-do="1">0</b>пригласила подруг</li><li><b data-do="9">0</b>карма</li></ul>
       </div>
       <div class="card uv rv">
         <h3 class="h2">Уведомления</h3>
-        <div class="soft"><span><small>Telegram</small><b>@anya_karuseli</b></span><button type="button" class="btn">Подтвердить</button></div>
+        <div class="soft"><span><small>Telegram</small><b data-pd="nik">@anya_akvarel</b></span><button type="button" class="btn">Подтвердить</button></div>
         <div class="soft"><span><b>Ответы мне в общении</b><small>кто-то ответил на твоё сообщение или упомянул тебя</small></span><button type="button" class="flag" role="checkbox" aria-checked="true" aria-label="Ответы мне"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
         <div class="soft"><span><b>Эфиры</b><small>за час до начала и когда выходит запись</small></span><button type="button" class="flag" role="checkbox" aria-checked="true" aria-label="Эфиры"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
         <div class="soft"><span><b>Новое в каталоге</b><small>вышел инструмент или обновление</small></span><button type="button" class="flag" role="checkbox" aria-checked="false" aria-label="Новое в каталоге"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
@@ -294,8 +294,8 @@ https://masterskaya.ru/p/ANYA42"></p>
       <span class="chip">Видишь только ты</span>
       <div class="soft tolko-u"><span><small>Подписка</small><b>оплачена до 2 января 2027</b><span>2 900 ₽ в месяц</span></span></div>
       <div class="soft"><span><small>Твоя цена</small><b>держится, пока продлеваешь</b><span>для новых участниц позже <s>3 900 ₽</s></span></span></div>
-      <div class="soft"><span><small>Почта для входа</small><b>anya@почта.ru</b><span>вход по коду из письма, пароля нет</span></span></div>
-      <div class="soft tolko-u"><span><small>Способ оплаты</small><b>карта •• 4417</b><span>автопродление можно выключить</span></span><button type="button" class="btn">Изменить</button></div>
+      <div class="soft"><span><small>Почта для входа</small><b data-pd="pochta">anya@почта.ru</b><span>вход по коду из письма, пароля нет</span></span></div>
+      <div class="soft tolko-u"><span><small>Способ оплаты</small><b data-pd="karta">карта •• 4417</b><span>автопродление можно выключить</span></span><button type="button" class="btn">Изменить</button></div>
       <div class="soft tolko-g vstupit"><span><small>Ты смотришь как гостья</small><b>2 900 ₽ в месяц</b><span>всё, что выше под замком, откроется сразу после оплаты</span></span><a class="btn sk kr" href="#profil">Вступить</a></div>
     </div>
   </div>
