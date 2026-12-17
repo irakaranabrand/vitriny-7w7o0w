@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ночь без будильника - 8 шагов к спокойному сну (образец)</title>
+<meta name="description" content="Образец стиля «Лунные фазы»: условная школа сна, 8 шагов за 8 месяцев">
+<meta name="theme-color" content="#24232B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Стиль 12 «Лунные фазы». Цвета только через переменные сборщика sobrat.py */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a,button{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;font-optical-sizing:auto}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.w{width:min(calc(100% - 40px),1180px);margin-inline:auto}
+.sek{padding-block:clamp(64px,8vw,120px)}
+.vst{color:var(--ins)}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.noch{background:var(--dark);color:var(--on-dark)}
+.noch .vst,.noch h1 em,.noch h2 em{color:var(--acc-l)}
+.metka{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ins)}
+.noch .metka{color:var(--acc-l)}
+.metka::before{content:"";width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 65% 40%,currentColor 0 45%,transparent 47%);box-shadow:inset -3px 0 0 currentColor;opacity:.9}
+.zv{display:block;width:22px;height:22px;margin:0 auto 18px;color:var(--acc)}
+.noch .zv{color:var(--acc-l)}
+
+/* полоса прогресса страницы: тонкая орбита сверху */
+.orbita{position:fixed;inset:0 0 auto;height:2px;z-index:60;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--acc) 30%,var(--acc-l))}
+
+/* кнопки: светящаяся пилюля */
+.kn{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:6px 8px 6px 28px;border-radius:999px;border:0;
+  background:var(--acc);color:var(--ink);text-decoration:none;font:700 14px/1.2 "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgb(var(--acc-rgb) / .5),0 10px 40px -10px rgb(var(--acc-rgb) / .7);transition:transform .2s,box-shadow .25s}
+.kn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgb(var(--acc-rgb) / .6),0 14px 50px -8px rgb(var(--acc-rgb) / .9)}
+.kn:active{transform:scale(.97)}
+.kn-s{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--acc);transition:transform .3s}
+.kn:hover .kn-s{transform:rotate(-30deg)}
+.kn2{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 24px;border-radius:999px;border:1px solid currentColor;
+  color:inherit;text-decoration:none;font:600 14px/1.2 "Manrope",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85;transition:opacity .2s,background .2s}
+.kn2:hover{opacity:1;background:rgb(var(--acc-rgb) / .12)}
+
+/* луна: svg рисует motion.js по data-k (доля освещённости 0..1) */
+.luna{position:relative;aspect-ratio:1}
+.luna svg{display:block;width:100%;height:100%;overflow:visible}
+.luna .l-telo{fill:color-mix(in srgb,var(--dark2),var(--bg2) var(--den,0%));stroke:color-mix(in srgb,var(--dark-line),var(--line) var(--den,0%));stroke-width:.8}
+
+.luna .l-krater{fill:var(--dark);opacity:.09}
+.luna-m{display:inline-block;width:22px;height:22px;flex:none;vertical-align:middle}
+.luna-m svg{display:block;width:100%;height:100%}
+.luna-m .l-telo{fill:none;stroke:currentColor;stroke-width:6;opacity:.45}
+.luna-m .l-svet{fill:currentColor}
+.luna-m .l-krater{display:none}
+
+/* ===== ШАПКА (не липкая, лежит поверх ночного первого экрана) ===== */
+.shapka{position:absolute;inset:0 0 auto;z-index:5;color:var(--on-dark)}
+.shapka .w{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:400 22px/1 "Fraunces",serif;letter-spacing:-.02em}
+.logo .luna-m{width:26px;height:26px;color:var(--acc-l)}
+.menu{display:flex;gap:28px}
+.menu a{text-decoration:none;font-size:14px;opacity:.75;transition:opacity .2s}
+.menu a:hover{opacity:1}
+.shapka-kn{text-decoration:none;font:600 13px/1 "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:13px 20px;border-radius:999px;border:1px solid rgb(var(--acc-rgb) / .55);transition:background .2s}
+.shapka-kn:hover{background:rgb(var(--acc-rgb) / .15)}
+@media(max-width:860px){.menu{display:none}}
+
+/* ===== ПЕРВЫЙ ЭКРАН: ночь, луна набирает фазу при загрузке ===== */
+.pe{position:relative;overflow:hidden;min-height:min(100svh,940px);display:flex;align-items:center;padding:120px 0 80px;isolation:isolate;
+  background:radial-gradient(ellipse 50% 70% at 72% 45%,var(--dark2),transparent 75%),var(--dark)}
+.pe .w{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.pe h1{font-size:clamp(46px,6.6vw,104px);margin:22px 0 24px}
+.pe h1 em{display:block;color:var(--acc-l)}
+.pe-lid{max-width:520px;font-size:clamp(17px,1.35vw,20px);color:var(--on-dark-2)}
+.pe-lid b{color:var(--on-dark);font-weight:600}
+.pe-podarok{display:flex;gap:14px;align-items:flex-start;max-width:500px;margin:30px 0 34px;padding:16px 0;border-block:1px solid var(--dark-line);font-size:15px;color:var(--on-dark-mute)}
+.pe-podarok b{display:block;color:var(--acc-l);font:600 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.pe-podarok .i{width:24px;height:24px;color:var(--acc-l);margin-top:2px}
+.pe-kn{display:flex;flex-wrap:wrap;gap:14px}
+.pe-prim{margin-top:18px;font-size:13px;color:var(--on-dark-mute)}
+.pe-nebo{position:relative;justify-self:center;width:min(100%,560px)}
+.pe .luna{width:72%;margin:14%}
+.pe-gal{position:absolute;inset:-2%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgb(var(--acc-rgb) / .28),rgb(var(--acc-rgb) / .08) 55%,transparent 72%);animation:dyh 7s ease-in-out infinite}
+@keyframes dyh{50%{transform:scale(1.06);opacity:.75}}
+.pe-kolco{position:absolute;inset:0;animation:krug 140s linear infinite}
+.pe-kolco svg{width:100%;height:100%;overflow:visible}
+@keyframes krug{to{transform:rotate(360deg)}}
+.kolco-l{fill:none;stroke:var(--dark-line);stroke-width:.6}
+.kolco-t{fill:none;stroke:var(--acc-l);stroke-width:.5;opacity:.6;stroke-dasharray:.6 3.2}
+.kolco-z{fill:var(--acc-l)}
+.pe-sputnik{position:absolute;inset:0;animation:krug 38s linear infinite reverse}
+.pe-sputnik i{position:absolute;left:50%;top:1.5%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--acc-l);box-shadow:0 0 14px 3px rgb(var(--acc-rgb) / .8)}
+@media(max-width:860px){
+  .pe{padding-top:100px;min-height:auto}
+  .pe .w{grid-template-columns:1fr}
+  .pe-nebo{order:-1;width:min(78vw,380px);margin-bottom:-10px}
+}
+
+/* звёзды: три слоя точек, мерцают по очереди */
+.zvezdy,.zvezdy::before,.zvezdy::after{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.zvezdy{background:
+  radial-gradient(1px 1px at 12% 18%,var(--on-dark) 50%,transparent),radial-gradient(1px 1px at 33% 72%,var(--on-dark) 50%,transparent),
+  radial-gradient(1.5px 1.5px at 58% 12%,var(--acc-l) 50%,transparent),radial-gradient(1px 1px at 81% 64%,var(--on-dark) 50%,transparent),
+  radial-gradient(1px 1px at 92% 22%,var(--on-dark) 50%,transparent),radial-gradient(1px 1px at 7% 88%,var(--on-dark) 50%,transparent);
+  background-size:520px 520px;opacity:.55}
+.zvezdy::before{content:"";background:
+  radial-gradient(1.5px 1.5px at 24% 40%,var(--on-dark) 50%,transparent),radial-gradient(1px 1px at 66% 84%,var(--acc-l) 50%,transparent),
+  radial-gradient(1px 1px at 47% 30%,var(--on-dark) 50%,transparent),radial-gradient(1.5px 1.5px at 88% 46%,var(--on-dark) 50%,transparent);
+  background-size:380px 380px;animation:mig 5s ease-in-out infinite}
+.zvezdy::after{content:"";background:
+  radial-gradient(2px 2px at 16% 60%,var(--acc-l) 50%,transparent),radial-gradient(1.5px 1.5px at 72% 24%,var(--on-dark) 50%,transparent),
+  radial-gradient(1px 1px at 40% 92%,var(--on-dark) 50%,transparent);
+  background-size:640px 640px;animation:mig 7s 2.5s ease-in-out infinite}
+@keyframes mig{0%,100%{opacity:.15}50%{opacity:.9}}
+
+/* ===== ЦИКЛ: липкое небо с луной слева, шаги справа ===== */
+.cikl{position:relative;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;background:var(--dark);--cap:0px}
+.cikl>*{grid-area:1/1;min-width:0}
+.nebo-fon{position:sticky;top:0;align-self:start;height:100vh;height:100lvh;pointer-events:none;overflow:hidden;
+  background:radial-gradient(ellipse 48% 75% at 26% 48%,var(--dark2),transparent 85%),var(--dark)}
+.nebo-fon::after,.nebo::after{content:"";position:absolute;inset:0;opacity:var(--on,0);-webkit-mask-image:var(--wash,none);mask-image:var(--wash,none);
+  background:radial-gradient(ellipse 46% 72% at 26% 46%,var(--paper),var(--bg) 70%),var(--bg)}
+.nebo-fon .zvezdy{z-index:0}
+.nebo{position:sticky;top:0;align-self:start;height:100vh;height:100svh;width:50%;pointer-events:none;z-index:2;color:var(--on-dark)}
+.nebo::after{display:none}
+.nebo-kart{position:absolute;inset:0;z-index:1}
+.nebo-luna{position:absolute;top:46%;left:50%;width:min(40vw,74svh);aspect-ratio:1;transform:translate(-50%,-50%)}
+.nebo-luna .luna{position:absolute;inset:17%}
+.nebo-gal{position:absolute;inset:4%;border-radius:50%;
+  background:radial-gradient(closest-side,rgb(var(--acc-rgb) / .5),rgb(var(--acc-rgb) / .16) 52%,transparent 74%);opacity:calc(.25 + var(--polnaya,0) * .75);transform:scale(calc(.85 + var(--polnaya,0) * .25))}
+.nebo-cifer{position:absolute;inset:0;will-change:transform}
+.nebo-cifer svg{width:100%;height:100%;overflow:visible}
+.cifer-l{fill:none;stroke:color-mix(in srgb,var(--dark-line),var(--line) var(--den,0%));stroke-width:.5}
+.cifer-t{fill:none;stroke:color-mix(in srgb,var(--acc-l),var(--ins) var(--den,0%));stroke-width:.45;stroke-dasharray:.5 2.6;opacity:.7}
+.cifer-tochka{fill:color-mix(in srgb,var(--dark-line),var(--line) var(--den,0%));transition:fill .3s,r .3s}
+.cifer-tochka.on{fill:color-mix(in srgb,var(--acc-l),var(--ins) var(--den,0%))}
+.nebo-strelka{position:absolute;left:50%;top:-1.5%;width:12px;height:12px;margin-left:-6px;color:color-mix(in srgb,var(--acc-l),var(--ins) var(--den,0%))}
+.nebo-foto{position:absolute;inset:17%;border-radius:50%;overflow:hidden;opacity:0}
+.nebo-foto img{width:100%;height:100%;object-fit:cover}
+.nebo-foto::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(var(--acc-rgb) / .6),inset 0 0 30px rgb(0 0 0 / .15)}
+.fazy{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);display:flex;gap:clamp(4px,.7vw,12px);pointer-events:auto}
+.faza{position:relative;display:grid;place-items:center;width:clamp(36px,3.2vw,48px);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:none;
+  color:color-mix(in srgb,var(--acc-l),var(--ins) var(--den,0%))}
+.faza .luna-m{width:44%;height:44%}
+.faza::after{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid currentColor;opacity:0;transition:opacity .25s}
+.faza[aria-current="step"]::after{opacity:1}
+.faza:hover::after{opacity:.5}
+.faza:active{transform:scale(.94)}
+
+.glavy{pointer-events:none;position:relative;z-index:1}
+.shag,.rassvet{display:flex;align-items:center;min-height:100vh;min-height:100svh;pointer-events:none}
+.shag-in,.rassvet-in{width:min(42%,640px);margin:0 auto 0 53%;padding:clamp(48px,8vh,110px) 0;pointer-events:auto}
+.shag-vrh{display:flex;align-items:center;gap:14px;margin-bottom:22px;font:600 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.shag-vrh .luna-m{width:18px;height:18px}
+.shag-vrh .d{flex:1;height:1px;background:linear-gradient(90deg,currentColor,transparent);opacity:.35}
+.shag-vrh small{font-size:12px;letter-spacing:.04em;text-transform:none;font-weight:500;opacity:.8}
+.shag h3{font-size:clamp(40px,4.4vw,72px);margin-bottom:28px}
+.shag h3 em{display:block}
+.shag-fokus>p{font-weight:700;margin-bottom:10px}
+.shag-fokus li,.rassvet-in li{position:relative;padding-left:22px;margin-top:6px}
+.shag-fokus li::before,.rassvet-in li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;box-shadow:inset -3px 0 0 currentColor;opacity:.8}
+.shag b,.rassvet-in b{font-weight:700}
+.skladki{margin-top:30px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.skladka{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.skl-kn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border:0;background:none;text-align:left;font-weight:600}
+.skl-kn::after{content:"";flex:none;width:16px;height:16px;transition:transform .3s;
+  background:linear-gradient(currentColor,currentColor) center/100% 1.4px no-repeat,linear-gradient(currentColor,currentColor) center/1.4px 100% no-repeat}
+.skl-kn[aria-expanded="true"]::after{transform:rotate(135deg)}
+.skl-ya{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.2,.8,.25,1),opacity .3s}
+.skl-ya.on{grid-template-rows:1fr;opacity:1}
+.skl-ya>div{min-height:0;overflow:hidden}
+.skl-ya>div>*:last-child{margin-bottom:18px}
+.skl-ya p{margin-bottom:10px}
+.rassvet-in h2{font-size:clamp(40px,4.4vw,72px);margin:4px 0 22px}
+.rassvet-in h2 em{display:block}
+.rassvet-in .podz{font:italic 400 clamp(21px,1.8vw,28px)/1.25 "Fraunces",serif;margin-bottom:22px}
+.rassvet-in p+p{margin-top:12px}
+.rassvet-foto{display:none}
+
+/* цвет текста в цикле ставит motion.js: ночь - светлый, рассвет - тёмный, на краю волны - пополам */
+.cikl .glavy{color:var(--on-dark)}
+.cikl .tk{transition:color .25s}
+.cikl .tk.akc{color:var(--acc-l)}
+.cikl .tk.dn{color:var(--ink)}
+.cikl .tk.dn.akc{color:var(--ins)}
+.cikl .tk.kr{color:transparent!important;-webkit-text-fill-color:transparent;background:var(--kr);-webkit-background-clip:text;background-clip:text;transition:none}
+.cikl .tk.kr *{color:transparent!important;-webkit-text-fill-color:transparent}
+
+@media(max-width:1100px){.nebo-luna{width:min(46vw,70svh)}.shag-in,.rassvet-in{width:46%;margin-left:51%}}
+@media(max-width:800px) and (orientation:portrait),(max-width:680px){
+  .cikl{--cap:min(42svh,86vw)}
+  .nebo{width:100%;height:var(--cap);overflow:hidden;background:radial-gradient(ellipse 60% 90% at 50% 45%,var(--dark2),transparent),var(--dark)}
+  .nebo::after{display:block;background:radial-gradient(ellipse 70% 90% at 50% 45%,var(--paper),var(--bg) 70%),var(--bg)}
+  .nebo::before{content:"";position:absolute;inset:auto 0 0;height:1px;background:rgb(var(--acc-rgb) / .35);z-index:1}
+  .nebo-luna{width:min(32svh,68vw);top:44%}
+  .fazy{bottom:8px;gap:2px}
+  .faza{width:min(10vw,38px)}
+  .glavy>:first-child{margin-top:var(--cap)}
+  .shag,.rassvet{min-height:calc(100svh - var(--cap));scroll-margin-top:var(--cap)}
+  .shag-in,.rassvet-in{width:min(calc(100% - 40px),560px);margin:0 auto;padding:30px 0 44px}
+  .shag h3,.rassvet-in h2{font-size:clamp(34px,10vw,52px)}
+}
+@media(prefers-reduced-motion:reduce){.cikl *,.pe *{animation:none!important;transition:none!important}}
+
+/* ===== ДЛЯ КОГО: карточки с луной, фазы идут по порядку ===== */
+.svet{background:var(--bg)}
+.zag{text-align:center;max-width:760px;margin:0 auto clamp(40px,5vw,64px)}
+.zag h2{font-size:clamp(38px,4.6vw,70px)}
+.zag h2 em{color:var(--ins)}
+.noch .zag h2 em{color:var(--acc-l)}
+.zag p{margin-top:16px;color:var(--muted);font-size:18px}
+.noch .zag p{color:var(--on-dark-mute)}
+.komu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,44px) clamp(22px,3vw,48px)}
+.komu-k{padding-top:20px;border-top:1px solid color-mix(in srgb,var(--acc-d) 45%,transparent)}
+.komu-n{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--acc-d)}
+.komu-n b{font:italic 400 34px/1 "Fraunces",serif;color:var(--ins)}
+.komu-n .d{flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc-d) 45%,transparent),transparent)}
+.komu-k h3{font:700 17px/1.4 "Manrope",sans-serif;letter-spacing:0;margin-bottom:6px}
+.komu-k p{color:var(--ink2);font-size:16px}
+@media(max-width:900px){.komu{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.komu{grid-template-columns:1fr}}
+
+/* ===== ТАРИФЫ: фаза луны растёт со сроком ===== */
+.tarify{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 70% 60% at 50% 0%,var(--dark2),transparent 70%),var(--dark)}
+.tar{display:grid;grid-template-columns:repeat(3,1fr);border-inline:1px solid var(--dark-line)}
+.tar-k{position:relative;display:flex;flex-direction:column;padding:34px clamp(20px,2.4vw,36px) 32px;text-align:center}
+.tar-k+.tar-k{border-left:1px solid var(--dark-line)}
+.tar-k.hit{background:linear-gradient(180deg,rgb(var(--acc-rgb) / .1),transparent 60%)}
+.tar-yarl{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);padding:5px 14px;border-radius:999px;background:var(--acc);color:var(--ink);font:700 11px/1.2 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.tar-k .luna-m{width:46px;height:46px;margin:0 auto 14px;color:var(--acc-l);filter:drop-shadow(0 0 12px rgb(var(--acc-rgb) / .55))}
+.tar-k .tar-pod{font-size:14px;color:var(--on-dark-mute)}
+.tar-k h3{font-size:clamp(28px,2.6vw,40px);margin:4px 0 22px;color:var(--acc-l)}
+.tar-k ul{text-align:left;font-size:15.5px;color:var(--on-dark-2)}
+.tar-k li{position:relative;padding-left:20px;margin-top:8px}
+.tar-k li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--acc-l);opacity:.8}
+.tar-k li b{color:var(--on-dark)}
+.tar-niz{margin-top:auto;padding-top:26px}
+.tar-cena{font:400 clamp(38px,3.4vw,52px)/1 "Fraunces",serif;letter-spacing:-.03em;margin:8px 0 4px;color:var(--on-dark)}
+.tar-mes{font-size:13px;color:var(--on-dark-mute);margin-bottom:20px}
+.tar-k .kn{width:100%;justify-content:space-between}
+.tar-prim{margin-top:28px;text-align:center;font-size:14px;color:var(--on-dark-mute)}
+@media(max-width:900px){.tar{grid-template-columns:1fr;border:0;gap:34px}.tar-k{border:1px solid var(--dark-line)!important;border-radius:22px}}
+
+/* ===== АВТОР: фото в круге с орбитой ===== */
+.avtor{overflow:hidden}
+.avtor .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.avtor-f{position:relative;width:min(100%,460px);justify-self:center;aspect-ratio:1}
+.avtor-f img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border-radius:50%}
+.avtor-orb{position:absolute;inset:0;animation:krug 90s linear infinite}
+.avtor-orb svg{width:100%;height:100%;overflow:visible}
+.avtor-orb .kolco-l{stroke:color-mix(in srgb,var(--acc-d) 55%,transparent)}
+.avtor-orb .kolco-z{fill:var(--acc-d)}
+.avtor h2{font-size:clamp(38px,4.4vw,64px);margin:14px 0 18px}
+.avtor h2 em{color:var(--ins)}
+.avtor-t{color:var(--ink2);max-width:560px}
+.avtor-c{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.avtor-c b{display:block;font:400 clamp(34px,3vw,46px)/1 "Fraunces",serif;color:var(--ins)}
+.avtor-c span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.avtor .w{grid-template-columns:1fr}.avtor-c{grid-template-columns:1fr 1fr 1fr}}
+
+/* ===== ВОПРОСЫ ===== */
+.voprosy .w{max-width:860px}
+.vop{border-bottom:1px solid var(--line)}
+.vop:first-child{border-top:1px solid var(--line)}
+.vop .skl-kn{padding:22px 0;font-size:18px}
+.vop .skl-kn::after{color:var(--acc-d)}
+.vop .skl-ya p{color:var(--ink2)}
+
+/* ===== ФИНАЛ: полная луна восходит ===== */
+.final{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding-block:clamp(90px,12vw,160px) clamp(70px,9vw,120px)}
+.final-luna{position:relative;width:min(300px,62vw);margin:0 auto 34px;transform:translateY(40%);opacity:.3;transition:transform 1.8s cubic-bezier(.2,.8,.2,1),opacity 1.8s}
+.final.vid .final-luna{transform:none;opacity:1}
+.final-luna .pe-gal{inset:-30%}
+.final h2{font-size:clamp(40px,5vw,78px);max-width:880px;margin:0 auto 18px}
+.final h2 em{color:var(--acc-l)}
+.final>.w>p{max-width:600px;margin:0 auto 30px;color:var(--on-dark-2)}
+.tajmer{display:flex;justify-content:center;gap:clamp(10px,2vw,22px);margin:0 auto 34px}
+.tajmer div{min-width:72px}
+.tajmer b{display:block;font:500 clamp(30px,3.4vw,46px)/1 "JetBrains Mono",monospace;color:var(--on-dark)}
+.tajmer span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-mute)}
+.ogovorka{margin-top:44px;font-size:13px;color:var(--on-dark-mute)}
+
+/* появление при прокрутке */
+.js .poyav{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .poyav.vid{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .poyav{opacity:1;transform:none;transition:none}.final-luna{transform:none;opacity:1}}
+
+/* Фишка «Подвал с документами» · скилл sayt-stili. Подходит к любому стилю.
+   Светлый блок помощи (оплата, кабинет, приписка про Meta) + тёмный тесный подвал с документами и реквизитами.
+   Цвета только через переменные сборщика */
+.podval,.podval *{box-sizing:border-box}
+.podval{font-family:var(--fb,'Manrope',system-ui,sans-serif);-webkit-font-smoothing:antialiased}
+.podval p,.podval nav{margin:0}
+.podval .pd-w{max-width:1100px;margin:0 auto;padding:0 16px}
+.podval .pd-svet{background:var(--bg);color:var(--ink);padding:44px 0 34px}
+.podval .pd-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:0 auto;max-width:820px;text-align:center;font-weight:600;font-size:16px;line-height:1.5;background:var(--paper);border:1px dashed var(--acc-d);border-radius:14px;padding:18px 22px}
+.podval .pd-tg{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--acc);border-radius:100px;padding:8px 16px}
+.podval .pd-tg svg{width:18px;height:18px}
+.podval .pd-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:22px auto 0;text-align:center;font-weight:600;font-size:16px}
+.podval .pd-cab a{display:inline-flex;align-items:center;gap:.5em;background:var(--acc);color:var(--ink);font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.02em;font-size:15px;padding:.8em 1.4em;border-radius:12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.podval .pd-cab a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.podval .pd-note{margin:24px auto 0;max-width:820px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+.podval .pd-ft{background:var(--dark);color:var(--on-dark-mute);font-size:13px;line-height:1.55;text-align:center;padding:20px 0 18px}
+.podval .pd-docs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:10px}
+.podval .pd-docs a{color:var(--on-dark);text-decoration:none;border-bottom:1px solid rgb(var(--acc-rgb) / .6)}
+.podval .pd-docs a:hover{color:var(--acc)}
+.podval .pd-ft p{margin-top:4px}
+
+/* Фишка «Окно согласия на cookie» · скилл sayt-stili. Обязательна на каждом сайте (152-ФЗ: cookie - персональные данные).
+   Карточка справа внизу, на телефоне полоса во всю ширину снизу. Цвета только через переменные сборщика */
+.cookie{position:fixed;right:30px;bottom:30px;z-index:100001;max-width:340px;font-family:var(--fb,'Manrope',system-ui,sans-serif)}
+.cookie[hidden]{display:none!important}
+.cookie .ck-in{position:relative;background:var(--card);color:var(--ink);border-radius:16px;padding:20px 26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.28);border:1px solid var(--line);text-align:center;animation:ck-up .5s cubic-bezier(.2,.7,.2,1) both}
+.cookie .ck-t{font-weight:600;font-size:14px;line-height:1.5;margin:0 0 14px}
+.cookie .ck-t a{color:var(--ins);text-decoration:none;border-bottom:1px solid currentColor}
+.cookie .ck-ok{display:inline-block;font:800 13px/1 var(--fb,'Manrope',system-ui,sans-serif);text-transform:uppercase;letter-spacing:.03em;background:var(--acc);color:var(--ink);border:0;border-radius:30px;padding:12px 20px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cookie .ck-ok:hover{transform:translateY(-1px);box-shadow:0 6px 18px -6px var(--acc)}
+.cookie .ck-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:transparent;cursor:pointer;color:var(--ink);opacity:.55;font-size:18px;line-height:1}
+.cookie .ck-x:hover{opacity:1}
+@keyframes ck-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (max-width:960px){
+  .cookie{left:0;right:0;bottom:0;max-width:100%}
+  .cookie .ck-in{border-radius:16px 16px 0 0;padding:16px 14px 18px}
+  .cookie .ck-x{display:none}
+}
+/* в витрине (?blok=cookie) окно стоит на месте, а не прилипает к углу */
+.cookie.ck-static{position:static;max-width:380px;margin:40px auto}
+@media (prefers-reduced-motion:reduce){.cookie .ck-in{animation:none}}
+
+:root{--bg:#F4F0EA;--bg2:#EAE7E1;--paper:#FBF9F7;--card:#FFFFFF;--ink:#1F1E24;--ink2:#39373C;--muted:#787677;--line:#D8D5D0;--acc:#8EB6FF;--acc-l:#B6D0FF;--acc-d:#7495D1;--acc-ink:#405273;--acc-50:#F0F6FF;--acc-rgb:142 182 255;--spark-h:219;--ins:#2F55D4;--dark:#24232B;--dark2:#33323A;--dark3:#19181E;--dark-line:#45444B;--on-dark:#F4F0EA;--on-dark-mute:#ABA8A7;--on-dark-2:#D7D3CF;}
+</style>
+<script>/*sobrat-blok*/(function(){var m=/[?&#]blok=([\w-]+)/.exec(location.search+location.hash);if(!m)return;
+var id=m[1],d=document.documentElement;d.classList.add('blok-mode');
+var s=document.createElement('style');s.textContent='html.blok-mode,html.blok-mode body{overflow:hidden!important;height:auto!important;min-height:0!important;scroll-behavior:auto!important}html.blok-mode .blok-skryt{display:none!important}html.blok-mode #'+id+'{margin-top:0!important;margin-bottom:0!important}';
+document.head.appendChild(s);
+function go(){var el=document.getElementById(id);if(!el)return;
+var n=el;while(n&&n!==document.body){var p=n.parentElement;if(!p)break;
+for(var i=0;i<p.children.length;i++){var c=p.children[i];if(c!==n&&!/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(c.tagName))c.classList.add('blok-skryt')}
+if(p!==document.body){p.style.padding='0';p.style.margin='0'}n=p}
+function h(){var r=Math.ceil(el.getBoundingClientRect().height);try{parent.postMessage({blok:id,blokH:r},'*')}catch(e){}}
+h();addEventListener('load',h);setTimeout(h,600);setTimeout(h,2000);
+if(window.ResizeObserver)new ResizeObserver(h).observe(el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script>
+</head>
+<body>
+<!-- Образец стиля «Лунные фазы». Школа сна условная, все тексты, цифры и цены - образец, в свою страницу не переносить -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-str" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-zv" viewBox="0 0 24 24"><path d="M12 2c.6 5 2 7.5 10 10-8 2.5-9.4 5-10 10-.6-5-2-7.5-10-10 8-2.5 9.4-5 10-10z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-podarok" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-4-6-4.5-6-2s4.5 2 6 2c1.5 0 6 .5 6-2s-4.5-2-6 2"/></symbol>
+</svg>
+
+<header class="shapka" id="shapka">
+  <div class="w">
+    <a class="logo" href="#pervyy-ekran"><span class="luna-m" data-k="0.35"></span>Ночь без будильника</a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#cikl">Программа</a>
+      <a href="#dlya-kogo">Для кого</a>
+      <a href="#tarify">Стоимость</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="shapka-kn" href="#tarify">Вступить</a>
+  </div>
+</header>
+
+<main>
+<section class="pe noch" id="pervyy-ekran">
+  <div class="zvezdy" aria-hidden="true"></div>
+  <div class="w">
+    <div class="poyav">
+      <span class="metka">Школа сна · образец</span>
+      <h1>Засыпать за 20 минут <em>без таблеток</em></h1>
+      <p class="pe-lid">Восемь шагов, по одному в месяц. <b>15 минут вечером</b> и никаких подъёмов в 6 утра «через силу»</p>
+      <div class="pe-podarok"><svg class="i"><use href="#i-podarok"/></svg><div><b>Подарок: аудио «Тихий вечер»</b>Семь коротких практик на первую неделю, пока втягиваешься</div></div>
+      <div class="pe-kn">
+        <a class="kn" href="#tarify"><span>Вступить в школу</span><span class="kn-s"><svg class="i"><use href="#i-str"/></svg></span></a>
+        <a class="kn2" href="#cikl">Как устроена программа</a>
+      </div>
+      <p class="pe-prim">Доступ сразу после оплаты · образец</p>
+    </div>
+    <div class="pe-nebo" aria-hidden="true">
+      <div class="pe-gal"></div>
+      <div class="pe-kolco" data-kolco="12"></div>
+      <div class="pe-sputnik"><i></i></div>
+      <div class="luna" data-k="0.62"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cikl" id="cikl">
+  <div class="nebo-fon" aria-hidden="true"><div class="zvezdy"></div></div>
+  <div class="nebo">
+    <div class="nebo-kart">
+      <div class="nebo-luna" aria-hidden="true">
+        <div class="nebo-gal"></div>
+        <div class="nebo-cifer"></div>
+        <svg class="nebo-strelka" viewBox="0 0 12 12"><path d="M6 12 1 3h10z" fill="currentColor"/></svg>
+        <div class="luna"></div>
+      </div>
+      <nav class="fazy" aria-label="Шаги программы"></nav>
+    </div>
+  </div>
+  <div class="glavy">
+
+    <section class="shag" id="shag-1"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 1<span class="d"></span><small>1 месяц</small></div>
+      <h3>Дневник сна <em>и честный замер</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li><b>временем засыпания</b>: сколько уходит на самом деле</li>
+          <li>ночными <b>пробуждениями</b> и их причинами</li>
+          <li>тем, как ты себя чувствуешь <b>утром</b></li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>Шаблон дневника на 14 ночей, урок «как читать свой сон», разбор дневника куратором в чате (образец)</p></div></div></div>
+        <div class="skladka"><button class="skl-kn" type="button">Результат шага</button><div class="skl-ya"><div><p>Видишь свою картину сна цифрами и знаешь, с чего начинать именно тебе</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="shag" id="shag-2"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 2<span class="d"></span><small>1 месяц</small></div>
+      <h3>Вечерний ритуал <em>за 40 минут до сна</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li><b>экранами</b> вечером без запретов «всё выключить»</li>
+          <li>коротким <b>расслаблением</b> тела</li>
+          <li>одним и тем же <b>временем отбоя</b></li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>Три варианта ритуала на 10, 20 и 40 минут, аудио-практики, чек-лист спальни (образец)</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="shag" id="shag-3"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 3<span class="d"></span><small>1 месяц</small></div>
+      <h3>Свет и темнота <em>в течение дня</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li><b>утренним светом</b> в первые полчаса</li>
+          <li>освещением дома <b>после заката</b></li>
+          <li>сном в <b>выходные</b> без «отсыпания»</li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>Урок про внутренние часы, план света на неделю, эфир с вопросами (образец)</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="rassvet" id="rassvet-1"><div class="rassvet-in">
+      <svg class="zv" style="margin:0 0 14px"><use href="#i-zv"/></svg>
+      <h2>Середина пути: <em>утро без будильника</em></h2>
+      <p class="podz">К этому месту многие впервые просыпаются сами</p>
+      <p>После третьего шага открывается бонусный модуль для тех, у кого маленькие дети и сон рваный не по своей вине (образец)</p>
+      <ul>
+        <li>как спать урывками и не разваливаться</li>
+        <li>как вернуть свой режим, когда ребёнок подрос</li>
+      </ul>
+      <div class="rassvet-foto"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Im4iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNEQ0U2RjciLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI0Y3RTdENiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Y0RjBFQSIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJzIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRjZFNCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNGRkUyQjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkUyQjgiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ1cmwoI24pIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMzgwIiByPSIxNTAiIGZpbGw9InVybCgjcykiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzODAiIHI9IjU2IiBmaWxsPSIjRkZGM0RBIi8+PHBhdGggZD0iTTAgNDIwYzkwLTQwIDE3MC01MCAyNjAtMjBzMTkwIDMwIDM0MC0zMHYyMzBIMHoiIGZpbGw9IiNCOUM3REUiLz48cGF0aCBkPSJNMCA0NzBjMTIwLTMwIDIyMC0yMCAzMjAgMTBzMTgwIDIwIDI4MC0xMHYxMzBIMHoiIGZpbGw9IiM4RUEzQzYiLz48cGF0aCBkPSJNMCA1MjBjMTQwLTIwIDI2MC0xMCAzNjAgMTVzMTcwIDEwIDI0MC01djcwSDB6IiBmaWxsPSIjNUU2RjkyIi8+PHRleHQgeD0iMzAwIiB5PSIxNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSIjNUU2RjkyIiBvcGFjaXR5PSIuNyI+0L7QsdGA0LDQt9C10YY8L3RleHQ+PC9zdmc+Cg==" alt=""></div>
+    </div></section>
+
+    <section class="shag" id="shag-4"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 4<span class="d"></span><small>1 месяц</small></div>
+      <h3>Тело перед сном <em>и дыхание</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li><b>напряжением</b> в шее и челюсти</li>
+          <li><b>дыханием</b>, которое замедляет сердце</li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>Пять комплексов по 7 минут, две дыхательные практики, видео в записи (образец)</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="shag" id="shag-5"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 5<span class="d"></span><small>1 месяц</small></div>
+      <h3>Еда и кофе <em>по часам</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li><b>кофе</b>: до какого часа он не мешает</li>
+          <li><b>ужином</b>, после которого спится</li>
+          <li>водой и <b>ночными походами</b></li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>Лекция, таблица «что и когда», разбор твоего дня в чате (образец)</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="shag" id="shag-6"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 6<span class="d"></span><small>1 месяц</small></div>
+      <h3>Тревожные мысли <em>и пробуждения в 4 утра</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li>мыслями, которые <b>крутятся</b> перед сном</li>
+          <li>тем, что делать, если <b>проснулась ночью</b></li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>Практика «записать и отпустить», план на ночное пробуждение, групповая встреча (образец)</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="rassvet" id="rassvet-2"><div class="rassvet-in">
+      <svg class="zv" style="margin:0 0 14px"><use href="#i-zv"/></svg>
+      <h2>Второй сезон <em>для тех, кто дошёл</em></h2>
+      <p class="podz">Сон наладился, дальше его надо удержать</p>
+      <p>Последние два шага про жизнь, которая ломает режим: поездки, болезни, праздники. И про то, как вернуться без нового «старта с понедельника» (образец)</p>
+      <div class="rassvet-foto"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0VERTZEQiIvPjxyZWN0IHg9IjE1MCIgeT0iOTAiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzYwIiByeD0iMTUwIiBmaWxsPSIjMjczMDNGIi8+PHJlY3QgeD0iMTY4IiB5PSIxMDgiIHdpZHRoPSIyNjQiIGhlaWdodD0iMzI0IiByeD0iMTMyIiBmaWxsPSIjM0E0NjYwIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iMjEwIiByPSIzOCIgZmlsbD0iI0RERTdGOSIvPjxjaXJjbGUgY3g9IjMyNiIgY3k9IjIwMCIgcj0iMzgiIGZpbGw9IiMzQTQ2NjAiLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSIxNzAiIHI9IjIuNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3MCIgY3k9IjI5MCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjM4MCIgY3k9IjMzMCIgcj0iMi41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMzYwIiByPSIxLjgiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzAwIDEwOHYzMjRNMTY4IDI3MGgyNjQiIHN0cm9rZT0iI0VERTZEQiIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxyZWN0IHg9IjExMCIgeT0iNDUwIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjIyIiByeD0iMTEiIGZpbGw9IiNEMkM2QjQiLz48cGF0aCBkPSJNMTIwIDUyMGM2MC0zMCAzMDAtMzAgMzYwIDB2ODBIMTIweiIgZmlsbD0iI0M5RDZFRSIvPjxwYXRoIGQ9Ik0xNzAgNTIwYzAtMjQgNDAtMzQgNzAtMzBzNDAgMjAgMzAgMzJ6IiBmaWxsPSIjRjdGM0VDIi8+PHRleHQgeD0iMzAwIiB5PSI1NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSIjM0E0NjYwIiBvcGFjaXR5PSIuNyI+0L7QsdGA0LDQt9C10YY8L3RleHQ+PC9zdmc+Cg==" alt=""></div>
+    </div></section>
+
+    <section class="shag" id="shag-7"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 7<span class="d"></span><small>1 месяц</small></div>
+      <h3>Сон в дороге <em>и смена поясов</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li>сном в <b>поезде и самолёте</b></li>
+          <li>первыми днями <b>после перелёта</b></li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>План на поездку за три дня до неё, набор в дорогу, эфир (образец)</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="shag" id="shag-8"><div class="shag-in">
+      <div class="shag-vrh"><span class="luna-m"></span>Шаг 8<span class="d"></span><small>1 месяц</small></div>
+      <h3>Свой режим <em>на годы вперёд</em></h3>
+      <div class="shag-fokus">
+        <p>Работаем с:</p>
+        <ul>
+          <li><b>картой своего сна</b>: что работает именно у тебя</li>
+          <li>планом на <b>срывы</b> и праздники</li>
+        </ul>
+      </div>
+      <div class="skladki">
+        <div class="skladka"><button class="skl-kn" type="button">Что внутри</button><div class="skl-ya"><div><p>Итоговый разбор дневника «было и стало», личная карта сна, выпускной эфир (образец)</p></div></div></div>
+        <div class="skladka"><button class="skl-kn" type="button">Результат шага</button><div class="skl-ya"><div><p>Ты знаешь свой режим и умеешь вернуть сон после любого сбоя сама</p></div></div></div>
+      </div>
+    </div></section>
+
+  </div>
+</section>
+
+<section class="sek svet" id="dlya-kogo">
+  <div class="w">
+    <div class="zag poyav"><svg class="zv"><use href="#i-zv"/></svg><h2>Для кого <em>эта школа</em></h2><p>Узнала себя хотя бы в одной карточке - тебе к нам (образец)</p></div>
+    <div class="komu" data-fazy>
+      <div class="komu-k poyav"><div class="komu-n"><b>01</b><span class="luna-m"></span><span class="d"></span></div><h3>Засыпаешь по часу</h3><p>Лежишь, считаешь, сколько осталось до будильника</p></div>
+      <div class="komu-k poyav"><div class="komu-n"><b>02</b><span class="luna-m"></span><span class="d"></span></div><h3>Просыпаешься в 4 утра</h3><p>И дальше только смотришь в потолок</p></div>
+      <div class="komu-k poyav"><div class="komu-n"><b>03</b><span class="luna-m"></span><span class="d"></span></div><h3>Спишь 8 часов, но разбитая</h3><p>Утро начинается с третьей чашки кофе</p></div>
+      <div class="komu-k poyav"><div class="komu-n"><b>04</b><span class="luna-m"></span><span class="d"></span></div><h3>Молодая мама</h3><p>Сон урывками, и хочется вернуть хоть какой-то режим</p></div>
+      <div class="komu-k poyav"><div class="komu-n"><b>05</b><span class="luna-m"></span><span class="d"></span></div><h3>Часто в дороге</h3><p>Перелёты и смены поясов ломают всё</p></div>
+      <div class="komu-k poyav"><div class="komu-n"><b>06</b><span class="luna-m"></span><span class="d"></span></div><h3>Не хочешь таблеток</h3><p>Ищешь способ уснуть своими силами</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek tarify noch" id="tarify">
+  <div class="zvezdy" aria-hidden="true"></div>
+  <div class="w">
+    <div class="zag poyav"><svg class="zv"><use href="#i-zv"/></svg><h2>Стоимость <em>участия</em></h2><p>Цены - образец</p></div>
+    <div class="tar poyav">
+      <div class="tar-k">
+        <span class="luna-m" data-k="0.3"></span><span class="tar-pod">Тариф</span><h3>3 месяца</h3>
+        <ul><li>Шаги 1-3</li><li>Чат участниц</li><li>Аудио «Тихий вечер»</li></ul>
+        <div class="tar-niz"><div class="tar-cena">6 900 ₽</div><div class="tar-mes">разовая оплата</div>
+        <a class="kn" href="#final"><span>Вступить</span><span class="kn-s"><svg class="i"><use href="#i-str"/></svg></span></a></div>
+      </div>
+      <div class="tar-k hit">
+        <span class="tar-yarl">Выбирают чаще</span>
+        <span class="luna-m" data-k="0.6"></span><span class="tar-pod">Тариф</span><h3>6 месяцев</h3>
+        <ul><li>Шаги 1-6</li><li>Чат участниц</li><li><b>Разбор дневника куратором</b></li></ul>
+        <div class="tar-niz"><div class="tar-cena">11 900 ₽</div><div class="tar-mes">или 1 983 ₽ в месяц в рассрочку</div>
+        <a class="kn" href="#final"><span>Вступить</span><span class="kn-s"><svg class="i"><use href="#i-str"/></svg></span></a></div>
+      </div>
+      <div class="tar-k">
+        <span class="luna-m" data-k="1"></span><span class="tar-pod">Тариф</span><h3>Весь цикл</h3>
+        <ul><li>Все 8 шагов</li><li>Чат и групповые встречи</li><li><b>Личная карта сна на выпуске</b></li></ul>
+        <div class="tar-niz"><div class="tar-cena">15 900 ₽</div><div class="tar-mes">или 1 988 ₽ в месяц в рассрочку</div>
+        <a class="kn" href="#final"><span>Вступить</span><span class="kn-s"><svg class="i"><use href="#i-str"/></svg></span></a></div>
+      </div>
+    </div>
+    <p class="tar-prim">Рассрочка без процентов · образец</p>
+  </div>
+</section>
+
+<section class="sek svet avtor" id="avtor">
+  <div class="w">
+    <div class="avtor-f poyav"><div class="avtor-orb" data-kolco="8"></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNFNEVCRjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNEVBREYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiKSIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjI0NSIgcj0iOTIiIGZpbGw9IiM0QTU1NjgiLz48cGF0aCBkPSJNMjE1IDIyMGMwLTcwIDQwLTExMCA5MC0xMTBzOTIgMzggOTIgMTA4Yy0zMC0zMC03MC00NC0xMTAtNDAtMzAgMy01MiAxOC03MiA0MnoiIGZpbGw9IiMyQjMyNDAiLz48cGF0aCBkPSJNMTEwIDYwMGMxMC0xMzAgOTAtMjAwIDE5MC0yMDBzMTgwIDcwIDE5MCAyMDB6IiBmaWxsPSIjNEE1NTY4Ii8+PHBhdGggZD0iTTI1MCA0MDBoMTAwbC01MCA3MHoiIGZpbGw9IiM4RUI2RkYiLz48dGV4dCB4PSIzMDAiIHk9IjU2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiNGNEYwRUEiPtGE0L7RgtC+INCw0LLRgtC+0YDQsCDCtyDQvtCx0YDQsNC30LXRhjwvdGV4dD48L3N2Zz4K" alt="Автор школы (образец)"></div>
+    <div class="poyav">
+      <span class="metka">Автор программы · образец</span>
+      <h2>Анна <em>Образцова</em></h2>
+      <p class="avtor-t">Условный автор образца. Здесь 2-3 предложения об опыте: сколько лет в теме, что сделала сама, почему ей можно доверять</p>
+      <div class="avtor-c">
+        <div><b>9</b><span>лет в теме (образец)</span></div>
+        <div><b>1 200</b><span>выпускниц (образец)</span></div>
+        <div><b>8</b><span>шагов программы</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek svet voprosy" id="voprosy">
+  <div class="w">
+    <div class="zag poyav"><svg class="zv"><use href="#i-zv"/></svg><h2>Частые <em>вопросы</em></h2></div>
+    <div class="poyav">
+      <div class="vop"><button class="skl-kn" type="button">Когда откроется доступ?</button><div class="skl-ya"><div><p>Сразу после оплаты, письмом на почту (образец)</p></div></div></div>
+      <div class="vop"><button class="skl-kn" type="button">Сколько времени нужно в день?</button><div class="skl-ya"><div><p>15 минут вечером и пара минут утром на дневник (образец)</p></div></div></div>
+      <div class="vop"><button class="skl-kn" type="button">Это заменяет врача?</button><div class="skl-ya"><div><p>Нет. При бессоннице дольше трёх месяцев сначала к врачу, школа помогает с привычками (образец)</p></div></div></div>
+      <div class="vop"><button class="skl-kn" type="button">Можно начать с любого шага?</button><div class="skl-ya"><div><p>Лучше по порядку: каждый шаг опирается на дневник из первого (образец)</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final noch" id="final">
+  <div class="zvezdy" aria-hidden="true"></div>
+  <div class="w">
+    <div class="final-luna" aria-hidden="true"><div class="pe-gal"></div><div class="luna" data-k="1"></div></div>
+    <h2>Первая спокойная ночь <em>ближе, чем кажется</em></h2>
+    <p>Начни с первого шага сегодня вечером. Набор открыт до конца месяца (образец)</p>
+    <div class="tajmer" data-konec="2026-12-31T23:59:00+03:00">
+      <div><b>00</b><span>дней</span></div><div><b>00</b><span>часов</span></div><div><b>00</b><span>минут</span></div><div><b>00</b><span>секунд</span></div>
+    </div>
+    <a class="kn" href="#tarify"><span>Выбрать тариф</span><span class="kn-s"><svg class="i"><use href="#i-str"/></svg></span></a>
+    <p class="ogovorka">Результат зависит от регулярности практик. Школа не заменяет лечение (образец)</p>
+  </div>
+</section>
+</main>
+
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#podval">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="#podval"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@nik_obrazec</a>
+    </div>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#podval">Публичная оферта</a>
+      <a href="#podval">Политика в отношении обработки персональных данных</a>
+      <a href="#podval">Согласие на обработку персональных данных</a>
+      <a href="#podval">Согласие на рекламную и информационную рассылку</a>
+    </nav>
+    <p>&#169; ИП Образцова Анна (образец) · ИНН 000000000000 · e-mail obrazec@example.ru</p>
+    <p>2024-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+
+<script>
+/* Стиль 12 «Лунные фазы»: луна набирает фазу по прокрутке шагов, на вставках «рассвет» из центра луны
+   раскрывается светлая волна, буквы перекрашиваются ровно по её краю. Плюс луны в карточках и тарифах,
+   складки, появление, таймер, полоса прогресса */
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  var clamp = function(x){ return Math.min(1, Math.max(0, x)) };
+  var smooth = function(x){ var y = clamp(x); return y * y * (3 - 2 * y) };
+  var fit = function(x, a, b){ return smooth((x - a) / (b - a)) };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)) };
+
+  /* ---------- луна: настоящая фаза через линию терминатора ---------- */
+  var R = 80;
+  function lunaD(k){
+    if (k <= .004) return '';
+    if (k >= .996) return 'M0,-' + R + 'A' + R + ',' + R + ' 0 1 1 0,' + R + 'A' + R + ',' + R + ' 0 1 1 0,-' + R + 'Z';
+    var rx = (R * Math.abs(1 - 2 * k)).toFixed(2);
+    return 'M0,-' + R + 'A' + R + ',' + R + ' 0 0 1 0,' + R + 'A' + rx + ',' + R + ' 0 0 ' + (k < .5 ? 0 : 1) + ' 0,-' + R + 'Z';
+  }
+  var KRATERY = '<g class="l-krater"><circle cx="26" cy="-22" r="14"/><circle cx="42" cy="24" r="9"/><circle cx="-8" cy="36" r="11"/><circle cx="-36" cy="-28" r="8"/><circle cx="8" cy="-52" r="7"/><circle cx="58" cy="-4" r="5"/></g>';
+  /* градиент света - внутри каждой луны: общий в отдельном svg пропадает, когда витрина прячет всё, кроме блока */
+  var gradN = 0;
+  function lunaSVG(k){
+    var id = 'l-grad-' + (++gradN);
+    return '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs><radialGradient id="' + id + '" gradientUnits="userSpaceOnUse" cx="-30" cy="-34" r="140"><stop offset="0" style="stop-color:var(--paper)"/><stop offset=".5" style="stop-color:var(--acc-l)"/><stop offset="1" style="stop-color:var(--acc)"/></radialGradient></defs>' +
+      '<circle class="l-telo" r="' + R + '"/><path class="l-svet" fill="url(#' + id + ')" d="' + lunaD(k) + '"/>' + KRATERY + '</svg>';
+  }
+  function narisovat(el, k){
+    if (!el.firstElementChild) el.innerHTML = lunaSVG(k);
+    else if (Math.abs((el._k || 0) - k) > .0015) el.querySelector('.l-svet').setAttribute('d', lunaD(k));
+    el._k = k;
+  }
+  /* кольцо-циферблат с точками */
+  function kolcoSVG(n, cls){
+    var s = '<svg viewBox="-100 -100 200 200" aria-hidden="true"><circle class="' + cls + '-l" r="97"/><circle class="' + cls + '-t" r="91"/><circle class="' + cls + '-l" r="86" style="opacity:.5"/>';
+    for (var i = 0; i < n; i++){
+      var a = (i / n) * Math.PI * 2 - Math.PI / 2;
+      s += '<circle class="' + (cls === 'cifer' ? 'cifer-tochka' : 'kolco-z') + '" data-i="' + i + '" cx="' + (97 * Math.cos(a)).toFixed(2) + '" cy="' + (97 * Math.sin(a)).toFixed(2) + '" r="' + (cls === 'cifer' ? 2.2 : 1.4) + '"/>';
+    }
+    return s + '</svg>';
+  }
+  $$('[data-kolco]').forEach(function(el){ el.innerHTML = kolcoSVG(+el.getAttribute('data-kolco') || 12, 'kolco') });
+
+  /* луны с заданной фазой: data-k="0.5"; в списке с data-fazy фаза растёт по порядку */
+  $$('[data-fazy]').forEach(function(box){
+    var m = $$('.luna-m', box), n = m.length;
+    m.forEach(function(el, i){ if (!el.hasAttribute('data-k')) el.setAttribute('data-k', (.08 + .92 * (n > 1 ? i / (n - 1) : 1)).toFixed(3)) });
+  });
+  $$('.luna-m[data-k], .luna[data-k]').forEach(function(el){
+    var k = parseFloat(el.getAttribute('data-k')) || 0;
+    if (el.closest('.pe') && el.classList.contains('luna') && !reduced.matches){
+      narisovat(el, .02);
+      var t0 = null;
+      var shag = function(t){
+        if (!t0) t0 = t;
+        var x = Math.min(1, (t - t0) / 2600), e = 1 - Math.pow(1 - x, 3);
+        narisovat(el, .02 + (k - .02) * e);
+        if (x < 1) requestAnimationFrame(shag);
+      };
+      setTimeout(function(){ requestAnimationFrame(shag) }, 350);
+    } else narisovat(el, k);
+  });
+
+  /* ---------- складки (программа шага, вопросы) ---------- */
+  $$('.skl-kn').forEach(function(btn){
+    var ya = btn.nextElementSibling;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(on));
+      ya.classList.toggle('on', on);
+      plan();
+    });
+  });
+
+  /* ---------- цикл: небо, луна, фазы, рассвет ---------- */
+  var root = document.querySelector('.cikl');
+  var plan = function(){};
+  if (root){
+    var fon = root.querySelector('.nebo-fon'), nebo = root.querySelector('.nebo'), glavy = root.querySelector('.glavy');
+    var lunaBox = nebo.querySelector('.nebo-luna'), luna = lunaBox.querySelector('.luna');
+    var cifer = nebo.querySelector('.nebo-cifer'), fazy = nebo.querySelector('.fazy');
+    var shagi = $$('.shag', glavy), scenes = $$('.rassvet', glavy), vse = Array.prototype.slice.call(glavy.children);
+    var N = Math.max(1, shagi.length);
+    var kOf = function(p){ return N > 1 ? .06 + .94 * p / (N - 1) : 1 };
+    var mobile = matchMedia('(max-width:800px) and (orientation:portrait), (max-width:680px)');
+    narisovat(luna, kOf(0));
+    cifer.innerHTML = kolcoSVG(N, 'cifer');
+    var tochki = $$('.cifer-tochka', cifer);
+
+    var inset = function(){ return mobile.matches ? nebo.offsetHeight : 0 };
+    var knopki = shagi.map(function(s, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'faza';
+      var h = s.querySelector('h3');
+      b.setAttribute('aria-label', 'Шаг ' + (i + 1) + ': ' + (h ? h.textContent.replace(/\s+/g, ' ').trim() : ''));
+      b.innerHTML = '<span class="luna-m"></span>';
+      narisovat(b.firstChild, kOf(i));
+      b.addEventListener('click', function(){
+        var cap = inset(), box = s.getBoundingClientRect(), view = innerHeight - cap;
+        var y = box.top + scrollY - cap - Math.max(0, view - box.height) / 2;
+        window.scrollTo({ top: y, behavior: reduced.matches ? 'auto' : 'smooth' });
+      });
+      fazy.appendChild(b);
+      var m = s.querySelector('.shag-vrh .luna-m');
+      if (m) narisovat(m, kOf(i));
+      return b;
+    });
+
+    /* фото в луне на вставках «рассвет» */
+    scenes.forEach(function(sc){
+      var img = sc.querySelector('.rassvet-foto img');
+      if (!img) return;
+      var f = document.createElement('div');
+      f.className = 'nebo-foto';
+      f.appendChild(img);
+      lunaBox.appendChild(f);
+      sc._foto = f;
+    });
+
+    /* текст, который перекрашивается */
+    var teksty = $$('h2, h3, p, li, .skl-kn, .shag-vrh, h2 em, h3 em, .podz', glavy);
+    teksty.forEach(function(el){
+      el.classList.add('tk');
+      if (el.matches('em, .shag-vrh, .podz, .metka')) el.classList.add('akc');
+      el._st = '';
+    });
+    var cveta = {};
+    var cvetaRead = function(){
+      var cs = getComputedStyle(root);
+      ['ink', 'ins', 'on-dark', 'acc-l'].forEach(function(k){ cveta[k] = cs.getPropertyValue('--' + k).trim() });
+    };
+    cvetaRead();
+    var set = function(el, k, v){ if (el.style.getPropertyValue(k) !== String(v)) el.style.setProperty(k, v) };
+    var sost = function(el, st, kr){
+      if (el._st !== st){
+        el.classList.toggle('dn', st === 'dn');
+        el.classList.toggle('kr', st === 'kr');
+        el._st = st;
+      }
+      if (st === 'kr') el.style.setProperty('--kr', kr);
+    };
+
+    var raf = 0, last = -1;
+    var render = function(){
+      raf = 0;
+      var wr = root.getBoundingClientRect();
+      if (wr.bottom < 0 || wr.top > innerHeight) return;
+      var H = innerHeight, sticky = inset(), view = H - sticky;
+      var lr = luna.getBoundingClientRect();
+      var cx = lr.left + lr.width / 2, cy = lr.top + lr.height / 2, radius = lr.width * .4;
+      var limit = Math.max(Math.hypot(cx, cy), Math.hypot(innerWidth - cx, cy), Math.hypot(cx, H - cy), Math.hypot(innerWidth - cx, H - cy));
+
+      /* волна рассвета */
+      var rejim = 'noch', r = 0, vnutriDen = true, svet = 0, feather = 0;
+      scenes.forEach(function(sc){
+        var b = sc.getBoundingClientRect();
+        var range = Math.min(view, (view + b.height) / 2);
+        var vhod = (H - b.top) / range, vyhod = (b.bottom - sticky) / range;
+        var pres = clamp(Math.min(vhod, vyhod));
+        var reveal = reduced.matches ? Number(pres >= .5) : fit(pres, .19, .5);
+        if (sc._foto) set(sc._foto, 'opacity', reveal.toFixed(3));
+        if (pres <= 0) return;
+        var enter = vhod <= vyhod;
+        var time = enter ? pres : 1 - pres;
+        var pulse = reduced.matches ? Number(time >= .5) : fit(time, .17, .83);
+        feather = Math.min(limit * .1, radius * .7);
+        if (pulse >= 1){ rejim = enter ? 'den' : 'noch'; svet = enter ? 1 : 0; return }
+        if (pulse <= 0){ rejim = enter ? 'noch' : 'den'; svet = enter ? 0 : 1; return }
+        rejim = 'volna'; vnutriDen = enter;
+        r = (radius - feather) * (1 - pulse) + (limit + feather) * pulse;
+        var v = clamp((r - radius) / (limit - radius));
+        svet = enter ? v : 1 - v;
+      });
+
+      var maska = function(el){
+        var b = el.getBoundingClientRect(), x = (cx - b.left).toFixed(1), y = (cy - b.top).toFixed(1);
+        var a = vnutriDen ? '#000' : 'transparent', c = vnutriDen ? 'transparent' : '#000';
+        return 'radial-gradient(circle at ' + x + 'px ' + y + 'px,' + a + ' ' + Math.max(0, r - feather).toFixed(1) + 'px,' + c + ' ' + (r + feather).toFixed(1) + 'px)';
+      };
+      [fon].concat(mobile.matches ? [nebo] : []).forEach(function(el){
+        set(el, '--on', rejim === 'noch' ? 0 : 1);
+        set(el, '--wash', rejim === 'volna' ? maska(el) : 'none');
+      });
+      if (!mobile.matches){ set(nebo, '--on', 0); set(nebo, '--wash', 'none') }
+      set(root, '--den', (svet * 100).toFixed(1) + '%');
+
+      /* буквы: целиком в светлом, целиком в тёмном или пополам по краю волны */
+      teksty.forEach(function(el){
+        var a = el.getBoundingClientRect();
+        if (!a.height || a.bottom < sticky - 20 || a.top > H + 20) return;
+        if (rejim !== 'volna'){ sost(el, rejim === 'den' ? 'dn' : ''); return }
+        var lo = Math.hypot(Math.max(0, a.left - cx, cx - a.right), Math.max(0, a.top - cy, cy - a.bottom));
+        var hi = Math.hypot(Math.max(Math.abs(a.left - cx), Math.abs(a.right - cx)), Math.max(Math.abs(a.top - cy), Math.abs(a.bottom - cy)));
+        var akc = el.classList.contains('akc');
+        var den = akc ? cveta['ins'] : cveta['ink'], noch = akc ? cveta['acc-l'] : cveta['on-dark'];
+        if (hi < r){ sost(el, vnutriDen ? 'dn' : ''); return }
+        if (lo > r){ sost(el, vnutriDen ? '' : 'dn'); return }
+        var vin = vnutriDen ? den : noch, vout = vnutriDen ? noch : den;
+        sost(el, 'kr', 'radial-gradient(circle at ' + (cx - a.left).toFixed(1) + 'px ' + (cy - a.top).toFixed(1) + 'px,' + vin + ' ' + r.toFixed(1) + 'px,' + vout + ' ' + (r + 1.5).toFixed(1) + 'px)');
+      });
+
+      /* фаза по шагам: держится, пока читаешь шаг, и плавно растёт между шагами */
+      var ref = sticky + view / 2, p = 0;
+      var c = shagi.map(function(s){ var b = s.getBoundingClientRect(); return b.top + b.height / 2 });
+      if (N > 1){
+        if (ref >= c[N - 1]) p = N - 1;
+        else for (var i = 0; i < N - 1; i++){
+          if (ref >= c[i] && ref < c[i + 1]){ p = i + (reduced.matches ? Number((ref - c[i]) / (c[i + 1] - c[i]) >= .5) : fit((ref - c[i]) / (c[i + 1] - c[i]), .3, .7)); break }
+        }
+      }
+      narisovat(luna, kOf(p));
+      set(lunaBox, '--polnaya', fit(p, N - 1.6, N - 1).toFixed(3));
+      set(cifer, 'transform', 'rotate(' + (-p * 360 / N).toFixed(2) + 'deg)');
+      var nom = Math.round(p);
+      if (nom !== last){
+        knopki.forEach(function(b, j){ b.setAttribute('aria-current', j === nom ? 'step' : 'false') });
+        tochki.forEach(function(t, j){ t.classList.toggle('on', j === nom) });
+        last = nom;
+      }
+    };
+    plan = function(){ if (!raf) raf = requestAnimationFrame(render) };
+    addEventListener('scroll', plan, { passive: true });
+    addEventListener('resize', function(){ cvetaRead(); plan() });
+    addEventListener('load', plan);
+    if (window.ResizeObserver){ var ro = new ResizeObserver(plan); vse.forEach(function(el){ ro.observe(el) }) }
+    render();
+  }
+
+  /* ---------- полоса прогресса страницы ---------- */
+  var orb = document.createElement('div');
+  orb.className = 'orbita'; orb.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(orb);
+  var orbRaf = 0;
+  var orbita = function(){
+    orbRaf = 0;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    orb.style.transform = 'scaleX(' + clamp(scrollY / Math.max(1, max)).toFixed(4) + ')';
+  };
+  addEventListener('scroll', function(){ if (!orbRaf) orbRaf = requestAnimationFrame(orbita) }, { passive: true });
+  orbita();
+
+  /* ---------- появление ---------- */
+  var poyav = $$('.poyav, .final');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('vid'); io.unobserve(e.target) } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: .12 });
+    poyav.forEach(function(el){ io.observe(el) });
+  } else poyav.forEach(function(el){ el.classList.add('vid') });
+
+  /* ---------- таймер ---------- */
+  $$('.tajmer[data-konec]').forEach(function(t){
+    var end = Date.parse(t.getAttribute('data-konec')), b = $$('b', t);
+    if (isNaN(end)){ t.hidden = true; return }
+    var tik = function(){
+      var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach(function(v, i){ if (b[i]) b[i].textContent = String(v).padStart(2, '0') });
+    };
+    tik(); setInterval(tik, 1000);
+  });
+})();
+
+/* Фишка «Подвал с документами»: год всегда текущий, руками не обновлять */
+document.querySelectorAll('.podval .pd-year').forEach(function(y){y.textContent=String(new Date().getFullYear())});
+
+/* Фишка «Окно согласия на cookie»: показываем, пока человек не нажал «Хорошо» или крестик, ответ помним в браузере */
+(function(){
+  var el=document.querySelector('.cookie');if(!el)return;
+  var key='cookie-ok-'+location.hostname, q=location.search+location.hash, m=/[?&#]blok=([\w-]+)/.exec(q);
+  if(m){ if(m[1]==='cookie'){el.classList.add('ck-static');el.hidden=false} else el.hidden=true; return }
+  var ok=null;try{ok=localStorage.getItem(key)}catch(e){}
+  if(ok)return;
+  setTimeout(function(){el.hidden=false},1200);
+  el.addEventListener('click',function(e){
+    if(e.target.closest('.ck-ok,.ck-x')){el.hidden=true;try{localStorage.setItem(key,String(Date.now()))}catch(er){}}
+  });
+})();
+
+</script>
+</body>
+</html>
