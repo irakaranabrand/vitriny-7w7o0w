@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Зимняя распродажа - Школа домашней выпечки «Корица» (образец)</title>
+<meta name="description" content="Образец стиля «Праздничная витрина»: зимняя распродажа мастер-классов и наборов с фильтрами, поиском и окнами программы">
+<meta name="theme-color" content="#3A1420">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Стиль «Праздничная витрина» - все цвета из переменных sobrat.py */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--dark);color:var(--on-dark);font:16px/1.6 'Onest',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{width:min(1220px,100% - 32px);margin-inline:auto}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* полоса прогресса сверху */
+.progr{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc-l));z-index:60;pointer-events:none;box-shadow:0 0 10px rgb(var(--acc-rgb)/.6)}
+
+/* типографика */
+h1,h2,.ob-nazv{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--acc);font-weight:600}
+.svet h2 em{color:var(--ins)}
+.metka{display:inline-flex;align-items:center;gap:9px;font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.metka::before{content:"";width:18px;height:1.5px;background:currentColor}
+.svet .metka{color:var(--ins)}
+
+/* шапка (не липкая) */
+.shapka{background:color-mix(in srgb,var(--dark3) 82%,var(--dark));border-bottom:1px solid var(--dark-line);position:relative;z-index:10}
+.shapka .w{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--on-dark)}
+.logo-zn{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,var(--dark2));border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc);font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700}
+.menu{display:flex;gap:28px;font-size:14.5px;color:var(--on-dark-mute)}
+.menu a{transition:color .2s}
+.menu a:hover{color:var(--on-dark)}
+.shapka-kn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 50%,var(--dark-line));font-size:14px;font-weight:600;color:var(--on-dark);transition:background .2s,border-color .2s}
+.shapka-kn:hover{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:var(--acc)}
+
+/* живая гирлянда (дуга + огоньки) */
+.girlyanda{position:absolute;top:0;left:0;right:0;height:66px;pointer-events:none;z-index:4;overflow:visible}
+.girlyanda svg.gir-provod{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.girlyanda .gir-vetka{fill:none;stroke:color-mix(in srgb,var(--on-dark) 26%,var(--dark));stroke-width:2.2;stroke-linecap:round}
+.girlyanda .gir-nit{fill:none;stroke:color-mix(in srgb,var(--acc) 45%,var(--on-dark));stroke-width:1.1;stroke-dasharray:2 3}
+.gir-og{position:absolute;width:10px;height:14px;margin-left:-5px;border-radius:4px 4px 50% 50%;background:var(--og-c,var(--acc));box-shadow:0 2px 12px 2px var(--og-c,var(--acc));transform:translateY(-2px)}
+.gir-og::before{content:"";position:absolute;top:-4px;left:2.5px;width:5px;height:4px;border-radius:1.5px;background:color-mix(in srgb,var(--on-dark) 40%,var(--dark3))}
+.gir-og::after{content:"";position:absolute;inset:2px 3px 6px 2px;border-radius:50%;background:rgba(255,255,255,.7)}
+.gir-og.t1{--og-c:var(--acc)}
+.gir-og.t2{--og-c:var(--acc-l)}
+.gir-og.t3{--og-c:var(--bg)}
+.gir-og.t4{--og-c:color-mix(in srgb,var(--ins) 65%,#ffffff)}
+@keyframes ogon{0%{opacity:.42;filter:brightness(.85)}100%{opacity:1;filter:brightness(1.22)}}
+.girlyanda.zhiva .gir-og{animation:ogon 2.8s ease-in-out var(--d,0s) infinite alternate}
+
+/* первый экран */
+.pe{position:relative;padding:94px 0 80px;background:radial-gradient(ellipse 75% 65% at 82% 28%,color-mix(in srgb,var(--ins) 34%,transparent),transparent 70%),radial-gradient(ellipse 60% 55% at 15% 85%,rgb(var(--acc-rgb)/.14),transparent 70%),linear-gradient(165deg,var(--dark3) 0%,var(--dark) 56%,color-mix(in srgb,var(--dark) 88%,var(--ins)) 100%);overflow:hidden}
+.pe-iskry{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 14% 24%,rgba(255,255,255,.55) 50%,transparent 100%),radial-gradient(1.3px 1.3px at 38% 68%,rgb(var(--acc-rgb)/.6) 50%,transparent 100%),radial-gradient(2px 2px at 66% 18%,rgba(255,255,255,.45) 50%,transparent 100%),radial-gradient(1.5px 1.5px at 84% 58%,rgb(var(--acc-rgb)/.5) 50%,transparent 100%),radial-gradient(1.2px 1.2px at 92% 28%,rgba(255,255,255,.5) 50%,transparent 100%),radial-gradient(1.4px 1.4px at 52% 84%,rgba(255,255,255,.4) 50%,transparent 100%);opacity:.75}
+.pe-setka{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:48px;align-items:center}
+.pe h1{font-size:clamp(44px,6.2vw,82px);line-height:.98;margin-top:18px;color:var(--on-dark)}
+.pe-god{display:inline-block;margin-left:10px;padding:4px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);font:600 18px/1.1 'JetBrains Mono',monospace;color:var(--acc);vertical-align:middle;transform:translateY(-6px)}
+.pe-lid{margin-top:22px;max-width:540px;font-size:18px;line-height:1.62;color:var(--on-dark-2)}
+.pe-lid b{color:var(--on-dark);font-weight:700}
+
+/* таймер акции */
+.tajmer-wrap{margin-top:26px;display:inline-flex;flex-direction:column;gap:10px;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--dark3) 68%,transparent);border:1px solid var(--dark-line);backdrop-filter:blur(6px)}
+.tajmer-podp{font:600 11.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-mute)}
+.tajmer{display:flex;gap:10px;align-items:center}
+.tajmer>div{min-width:58px;text-align:center;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--dark2) 90%,transparent);border:1px solid color-mix(in srgb,var(--acc) 26%,var(--dark-line))}
+.tajmer b{display:block;font:700 22px/1.1 'JetBrains Mono',monospace;color:var(--acc)}
+.tajmer span{display:block;margin-top:3px;font-size:11px;color:var(--on-dark-mute)}
+.tajmer-konec{font-size:14px;font-weight:600;color:var(--acc)}
+
+/* кнопки */
+.pe-kn{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}
+.kn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:14px 28px;border-radius:16px;background:var(--acc);color:var(--ink);font-weight:700;font-size:15.5px;box-shadow:0 12px 30px -10px rgb(var(--acc-rgb)/.65),inset 0 1.5px 0 rgba(255,255,255,.65);transition:transform .2s cubic-bezier(.23,1,.32,1),background .2s,box-shadow .2s}
+.kn:hover{transform:translateY(-2px);background:var(--acc-l);box-shadow:0 16px 34px -10px rgb(var(--acc-rgb)/.85),inset 0 1.5px 0 rgba(255,255,255,.8)}
+.kn:active{transform:translateY(0) scale(.98)}
+.kn2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 4px;font-weight:600;font-size:15px;color:var(--on-dark);border-bottom:1.5px solid color-mix(in srgb,var(--acc) 60%,transparent);transition:color .2s,border-color .2s}
+.kn2:hover{color:var(--acc);border-color:var(--acc)}
+
+/* правая сцена первого экрана: витрина-арка с тремя подвесками */
+.pe-scena{position:relative;border-radius:28px;padding:28px 24px 36px;background:linear-gradient(180deg,color-mix(in srgb,var(--ins) 36%,var(--dark3)),color-mix(in srgb,var(--dark2) 92%,var(--dark)));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--dark-line));box-shadow:0 28px 60px -24px rgba(0,0,0,.55);overflow:hidden;min-height:430px;display:flex;flex-direction:column;justify-content:space-between}
+.pe-scena-verh{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;font:600 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-mute)}
+.pe-scena-skidka{padding:6px 12px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:700}
+.pe-podvesy{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start;margin:26px 0 18px;padding-top:14px}
+.pe-podves-kol{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.pe-podves-kol:nth-child(2){margin-top:26px}
+.pe-podves-kol .podves-nit{width:1.5px;height:30px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 45%,transparent))}
+.pe-podves-kol:nth-child(2) .podves-nit{height:44px}
+.pe-podves-kol svg{width:106px;height:116px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.38))}
+.pe-scena-niz{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--on-dark) 14%,transparent)}
+.pe-scena-niz div b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;line-height:1;color:var(--acc)}
+.pe-scena-niz div span{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--on-dark-mute)}
+.pe-sugrob{position:absolute;left:-2%;right:-2%;bottom:-1px;height:38px;pointer-events:none;z-index:2;opacity:.14}
+
+/* бегущая лента */
+.lenta{background:var(--ins);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent);overflow:hidden;padding:13px 0}
+.lenta-doroga{display:flex;width:max-content;animation:lenta 32s linear infinite}
+.lenta-doroga>span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font:600 12.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.lenta-doroga svg{width:15px;height:15px;fill:currentColor;stroke:none;opacity:.85}
+@keyframes lenta{to{transform:translateX(-50%)}}
+
+/* каталог: заголовок, фильтры, поиск */
+.sek{padding:86px 0}
+.sek.svet{background:var(--bg);color:var(--ink)}
+.kat-shapka{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+.kat-shapka h2{font-size:clamp(34px,4.5vw,56px);line-height:1.03;margin-top:12px}
+.kat-opis{max-width:380px;font-size:16px;color:var(--on-dark-mute)}
+
+.panel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 28px;border-bottom:1px solid var(--dark-line);margin-bottom:36px}
+.filtry{display:flex;flex-wrap:wrap;gap:9px}
+.filtr{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--dark-line);background:color-mix(in srgb,var(--dark2) 70%,transparent);color:var(--on-dark-2);font-size:14.5px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.filtr:hover{border-color:var(--acc);color:var(--on-dark)}
+.filtr[aria-pressed="true"]{background:var(--bg);color:var(--ink);border-color:var(--bg);font-weight:700}
+.filtr .sch{font:600 12px/1 'JetBrains Mono',monospace;padding:3px 7px;border-radius:999px;background:color-mix(in srgb,var(--on-dark) 12%,transparent);color:inherit}
+.filtr[aria-pressed="true"] .sch{background:color-mix(in srgb,var(--ins) 14%,transparent);color:var(--ins)}
+
+.poisk{position:relative;width:min(320px,100%);display:flex;align-items:center}
+.poisk svg{position:absolute;left:14px;width:17px;height:17px;color:var(--on-dark-mute);pointer-events:none}
+.poisk input{width:100%;min-height:44px;padding:10px 38px 10px 42px;border-radius:999px;background:color-mix(in srgb,var(--dark3) 55%,var(--dark2));border:1px solid var(--dark-line);color:var(--on-dark);font-size:14.5px;transition:border-color .2s,background .2s}
+.poisk input::placeholder{color:var(--on-dark-mute)}
+.poisk input:focus{border-color:var(--acc);background:var(--dark3);outline:none}
+.poisk-sbros{position:absolute;right:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--on-dark-mute);font-size:18px;line-height:1}
+.poisk-sbros:hover{color:var(--on-dark);background:rgba(255,255,255,.08)}
+
+.gruppa-zag{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin:10px 0 24px}
+.gruppa-zag h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;color:var(--on-dark)}
+.gruppa-zag span{font-size:14.5px;color:var(--on-dark-mute)}
+
+/* сетка карточек */
+.setka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.setka-pakety{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+
+/* карточка товара и пакета */
+.karta{background:var(--dark2);border:1px solid var(--dark-line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.23,1,.32,1),border-color .28s,box-shadow .28s}
+.karta:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 55%,var(--dark-line));box-shadow:0 24px 48px -26px rgba(0,0,0,.65)}
+.karta[hidden]{display:none!important}
+.karta.soldout{opacity:.88}
+.karta.karta-polnaya{grid-column:1/-1;display:grid;grid-template-columns:minmax(340px,.88fr) minmax(0,1.12fr)}
+.karta.karta-polnaya .ob{height:auto;min-height:360px}
+.karta.karta-polnaya .podves{top:128px}
+.karta.karta-polnaya .pk-spisok{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+
+/* обложка карточки с гирляндой, подвеской и сугробом */
+.ob{position:relative;height:316px;padding:20px 22px 0;overflow:hidden;display:flex;flex-direction:column;background:var(--ob-bg,var(--dark3));color:var(--ob-ink,var(--on-dark))}
+.ob[data-ton="1"]{--ob-bg:linear-gradient(155deg,color-mix(in srgb,var(--ins) 82%,var(--dark3)),color-mix(in srgb,var(--dark3) 82%,var(--ins)));--ob-ink:var(--on-dark)}
+.ob[data-ton="2"]{--ob-bg:linear-gradient(155deg,color-mix(in srgb,var(--dark3) 65%,#1f3b68),color-mix(in srgb,var(--dark) 75%,#172c4d));--ob-ink:var(--on-dark)}
+.ob[data-ton="3"]{--ob-bg:linear-gradient(155deg,color-mix(in srgb,var(--dark) 70%,#1f5a4a),color-mix(in srgb,var(--dark3) 78%,#163c32));--ob-ink:var(--on-dark)}
+.ob[data-ton="4"]{--ob-bg:linear-gradient(155deg,var(--bg),color-mix(in srgb,var(--bg) 78%,var(--acc-50)));--ob-ink:var(--ink)}
+
+.ob-verh{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ob-nazv{font-size:clamp(21px,1.9vw,24px);line-height:1.06;max-width:78%;color:var(--ob-ink);text-transform:uppercase;letter-spacing:.01em}
+.ob-skidka{flex:none;padding:5px 10px;border-radius:999px;font:700 12px/1 'JetBrains Mono',monospace;background:var(--acc);color:var(--ink)}
+.ob[data-ton="4"] .ob-skidka{background:var(--ins);color:var(--bg)}
+.karta.soldout .ob-skidka{background:color-mix(in srgb,var(--dark3) 75%,transparent);color:var(--on-dark);border:1px solid var(--dark-line)}
+
+.ob .girlyanda{top:88px;height:46px}
+.ob[data-ton="4"] .gir-vetka{stroke:color-mix(in srgb,var(--ink) 28%,transparent)}
+.ob[data-ton="4"] .gir-nit{stroke:color-mix(in srgb,var(--ins) 45%,transparent)}
+
+/* подвеска-медальон на шнурке */
+.podves{position:absolute;left:50%;top:112px;transform:translateX(-50%);transform-origin:50% 0;z-index:3;display:flex;flex-direction:column;align-items:center}
+.podves-nit{width:1.5px;height:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 85%,#fff),color-mix(in srgb,var(--acc) 35%,transparent))}
+.ob[data-ton="4"] .podves-nit{background:linear-gradient(180deg,var(--ins),color-mix(in srgb,var(--ins) 35%,transparent))}
+.podves-telo{width:136px;height:146px;display:grid;place-items:center;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35));transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.podves-telo svg,.podves-img{width:100%;height:100%;object-fit:contain}
+@keyframes kach{0%{transform:translateX(-50%) rotate(-2.6deg)}100%{transform:translateX(-50%) rotate(2.6deg)}}
+.ob.zhiva .podves{animation:kach var(--sd,5.8s) ease-in-out var(--dl,0s) infinite alternate}
+.karta:hover .podves-telo{transform:scale(1.06) translateY(-2px)}
+
+/* волна-сугроб внизу обложки */
+.ob-volna{position:absolute;left:-2px;right:-2px;bottom:-1px;width:calc(100% + 4px);height:30px;z-index:4;pointer-events:none}
+.ob-volna path{fill:var(--bg);opacity:.92}
+.ob[data-ton="4"] .ob-volna path{fill:#ffffff;opacity:1}
+
+/* тело карточки */
+.kt-telo{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:12px}
+.kt-tip{font:600 11.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.kt-telo h4{font-size:20px;line-height:1.25;font-weight:700;color:var(--on-dark)}
+.kt-opis{font-size:15px;line-height:1.55;color:var(--on-dark-mute)}
+
+/* список в пакетах */
+.pk-spisok{list-style:none;display:grid;gap:7px;margin-top:4px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--on-dark) 12%,transparent)}
+.pk-spisok li{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.45;color:var(--on-dark-2)}
+.pk-spisok li::before{content:"";width:16px;height:16px;flex:none;margin-top:2px;border-radius:50%;background:color-mix(in srgb,var(--acc) 20%,transparent);border:1.5px solid var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4'/%3E%3C/svg%3E");background-size:12px 12px;background-repeat:no-repeat;background-position:center}
+
+/* цена и экономия */
+.kt-niz{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.ceny{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px}
+.cena-nov{font-size:28px;line-height:1;font-weight:800;color:var(--on-dark)}
+.cena-star{font-size:16px;color:var(--on-dark-mute);text-decoration:line-through}
+.cena-net{font-size:22px;font-weight:700;color:var(--on-dark-2)}
+
+.ekonom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--dark3) 68%,var(--dark));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--dark-line))}
+.ekonom span{font-size:13px;line-height:1.35;color:var(--on-dark-mute)}
+.ekonom span b{display:block;font-size:14px;color:var(--on-dark);font-weight:600}
+.ekonom strong{font:700 22px/1 'JetBrains Mono',monospace;color:var(--acc);white-space:nowrap}
+
+/* кнопки внутри карточки */
+.kt-deystv{display:flex;align-items:center;gap:12px}
+.kt-kupit{flex:1;min-height:48px;padding:12px 18px;border-radius:14px;font-size:15px}
+.kt-net{flex:1;min-height:48px;padding:12px 18px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--on-dark) 10%,transparent);color:var(--on-dark-mute);font-weight:600;font-size:14.5px;cursor:default}
+.kt-progr{min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--dark-line);display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--on-dark-2);white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.kt-progr:hover{border-color:var(--acc);color:var(--on-dark);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+
+/* пустой результат поиска */
+.pusto{text-align:center;padding:54px 24px;border-radius:24px;border:1px dashed var(--dark-line);background:color-mix(in srgb,var(--dark2) 55%,transparent)}
+.pusto p{font-size:17px;color:var(--on-dark-2);margin-bottom:18px}
+.pusto .kn{min-height:46px;padding:10px 22px;font-size:14.5px}
+
+/* пакеты: шапка секции */
+.sek-pakety{padding-top:24px}
+.pak-shapka{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:32px}
+.pak-shapka h2{font-size:clamp(34px,4.2vw,52px);line-height:1.05;margin-top:10px}
+.pak-shapka p{max-width:460px;color:var(--on-dark-mute);font-size:16px}
+
+/* светлая плашка «Не знаете, с чего начать?» */
+.pomoshch-sek{padding:36px 0 80px}
+.pomoshch{background:var(--bg);color:var(--ink);border-radius:28px;padding:44px 48px;display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,.85fr);gap:32px;align-items:center;box-shadow:0 24px 54px -26px rgba(0,0,0,.45)}
+.pomoshch h2{font-size:clamp(30px,3.8vw,46px);line-height:1.05;color:var(--ink)}
+.pomoshch h2 em{color:var(--ins)}
+.pomoshch p{margin-top:12px;font-size:16.5px;color:var(--muted);max-width:420px}
+.pomoshch-zn{width:116px;height:124px;display:grid;place-items:center}
+.pomoshch-zn svg{width:100%;height:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.15))}
+.pomoshch-kn{justify-self:end;display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:16px;background:var(--dark);color:var(--on-dark);font-weight:600;font-size:15.5px;transition:transform .2s,background .2s}
+.pomoshch-kn:hover{transform:translateY(-2px);background:var(--ins)}
+
+/* вопросы «Перед покупкой» (светлая секция) */
+.vop-setka{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:48px;align-items:start}
+.vop-levo h2{font-size:clamp(34px,4vw,50px);line-height:1.05;margin-top:12px;color:var(--ink)}
+.vop-levo p{margin-top:14px;font-size:16px;color:var(--muted)}
+.vop-kn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:13px 22px;border-radius:14px;background:var(--dark);color:var(--on-dark);font-weight:600;font-size:14.5px;transition:background .2s}
+.vop-kn:hover{background:var(--ins)}
+
+.vop-spisok{border-top:1px solid var(--line)}
+.vop{border-bottom:1px solid var(--line)}
+.vop-knopka{width:100%;padding:22px 4px;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;font-size:18px;font-weight:600;color:var(--ink);transition:color .2s}
+.vop-knopka:hover{color:var(--ins)}
+.vop-plus{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative;transition:transform .3s,background .2s,border-color .2s}
+.vop-plus::before,.vop-plus::after{content:"";position:absolute;width:12px;height:1.8px;background:var(--ink);border-radius:2px;transition:transform .3s,background .2s}
+.vop-plus::after{transform:rotate(90deg)}
+.vop.otkr .vop-plus{background:var(--ins);border-color:var(--ins)}
+.vop.otkr .vop-plus::before,.vop.otkr .vop-plus::after{background:var(--bg)}
+.vop.otkr .vop-plus::after{transform:rotate(0deg);opacity:0}
+.vop-ya{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.23,1,.32,1)}
+.vop.otkr .vop-ya{grid-template-rows:1fr}
+.vop-ya>div{overflow:hidden}
+.vop-ya p{padding:0 4px 22px;font-size:16px;line-height:1.62;color:var(--muted);max-width:660px}
+
+/* финальный баннер */
+.final{position:relative;padding:96px 0 88px;background:radial-gradient(ellipse 65% 60% at 85% 50%,rgb(var(--acc-rgb)/.18),transparent 70%),linear-gradient(155deg,var(--dark3),color-mix(in srgb,var(--ins) 34%,var(--dark)));overflow:hidden}
+.final-setka{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px}
+.final h2{font-size:clamp(38px,5.4vw,68px);line-height:1;color:var(--on-dark);max-width:680px}
+.final p{margin-top:16px;font-size:17px;color:var(--on-dark-mute);max-width:520px}
+.final-strelka{width:84px;height:84px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--acc) 60%,var(--dark-line));background:color-mix(in srgb,var(--acc) 14%,transparent);display:grid;place-items:center;color:var(--acc);flex:none;transition:transform .25s,background .25s,color .25s}
+.final-strelka svg{width:30px;height:30px}
+.final-strelka:hover{transform:translateY(-4px) scale(1.05);background:var(--acc);color:var(--ink)}
+
+/* модальное окно «Программа / Состав» */
+dialog.okno{margin:auto;width:min(620px,calc(100% - 24px));max-height:min(86vh,760px);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--dark-line));border-radius:24px;padding:0;background:var(--dark2);color:var(--on-dark);box-shadow:0 32px 70px -20px rgba(0,0,0,.75);overflow:hidden}
+dialog.okno::backdrop{background:rgba(10,6,10,.72);backdrop-filter:blur(6px)}
+dialog.okno[open]{display:flex;flex-direction:column;animation:okno-v .24s cubic-bezier(.23,1,.32,1) both}
+@keyframes okno-v{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.okno-shapka{padding:24px 26px 18px;border-bottom:1px solid var(--dark-line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:color-mix(in srgb,var(--dark3) 50%,var(--dark2))}
+.okno-shapka h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.05;margin-top:6px;color:var(--on-dark)}
+.okno-x{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--dark-line);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--on-dark-mute);transition:border-color .2s,color .2s}
+.okno-x:hover{border-color:var(--acc);color:var(--on-dark)}
+.okno-telo{padding:22px 26px;overflow-y:auto;display:grid;gap:16px}
+.okno-telo h4{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.okno-spisok{list-style:none;display:grid;gap:10px}
+.okno-spisok li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.5;color:var(--on-dark-2)}
+.okno-spisok li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.okno-rez{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--dark3) 65%,transparent);border-left:3px solid var(--acc);font-size:15px;color:var(--on-dark)}
+.okno-niz{padding:18px 26px 22px;border-top:1px solid var(--dark-line);background:color-mix(in srgb,var(--dark3) 45%,var(--dark2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.okno-niz .kn{min-height:48px;padding:12px 26px}
+
+/* плавное появление блоков */
+html.js .poyav{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
+html.js .poyav.vidno{opacity:1;transform:none}
+
+/* адаптив */
+@media(max-width:1020px){
+  .pe-setka{grid-template-columns:1fr;gap:34px}
+  .pe-scena{min-height:360px}
+  .setka{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .karta.karta-polnaya{grid-template-columns:1fr}
+  .karta.karta-polnaya .ob{min-height:300px}
+  .karta.karta-polnaya .podves{top:112px}
+  .karta.karta-polnaya .pk-spisok{grid-template-columns:1fr}
+  .pomoshch{grid-template-columns:1fr;padding:34px 28px;text-align:left}
+  .pomoshch-zn{display:none}
+  .pomoshch-kn{justify-self:start}
+  .vop-setka{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:680px){
+  .menu{display:none}
+  .pe{padding:76px 0 58px}
+  .pe h1{font-size:42px}
+  .pe-god{display:inline-block;margin:8px 0 0;font-size:15px;transform:none}
+  .pe-lid{font-size:16.5px}
+  .tajmer{gap:7px}
+  .tajmer>div{min-width:54px;padding:7px 6px}
+  .tajmer b{font-size:19px}
+  .pe-scena{padding:22px 18px 26px;min-height:320px}
+  .pe-podves-kol svg{width:84px;height:94px}
+  .pe-scena-niz{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .pe-scena-niz div b{font-size:22px}
+  .sek{padding:60px 0}
+  .setka,.setka-pakety{grid-template-columns:1fr;gap:20px}
+  .ob{height:300px}
+  .ob-nazv{font-size:22px}
+  .kt-deystv{flex-wrap:wrap}
+  .kt-kupit{min-width:160px}
+  .pomoshch{padding:28px 22px}
+  .vop-knopka{font-size:16.5px;padding:18px 2px}
+  .final{padding:72px 0 64px}
+  .final-strelka{width:66px;height:66px}
+  .okno-shapka,.okno-telo,.okno-niz{padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .girlyanda.zhiva .gir-og,.ob.zhiva .podves,.lenta-doroga{animation:none!important}
+  html.js .poyav{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* Фишка «Подвал с документами» · скилл sayt-stili. Подходит к любому стилю.
+   Светлый блок помощи (оплата, кабинет, приписка про Meta) + тёмный тесный подвал с документами и реквизитами.
+   Цвета только через переменные сборщика */
+.podval,.podval *{box-sizing:border-box}
+.podval{font-family:var(--fb,'Manrope',system-ui,sans-serif);-webkit-font-smoothing:antialiased}
+.podval p,.podval nav{margin:0}
+.podval .pd-w{max-width:1100px;margin:0 auto;padding:0 16px}
+.podval .pd-svet{background:var(--bg);color:var(--ink);padding:44px 0 34px}
+.podval .pd-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:0 auto;max-width:820px;text-align:center;font-weight:600;font-size:16px;line-height:1.5;background:var(--paper);border:1px dashed var(--acc-d);border-radius:14px;padding:18px 22px}
+.podval .pd-tg{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--acc);border-radius:100px;padding:8px 16px}
+.podval .pd-tg svg{width:18px;height:18px}
+.podval .pd-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:22px auto 0;text-align:center;font-weight:600;font-size:16px}
+.podval .pd-cab a{display:inline-flex;align-items:center;gap:.5em;background:var(--acc);color:var(--ink);font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.02em;font-size:15px;padding:.8em 1.4em;border-radius:12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.podval .pd-cab a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.podval .pd-note{margin:24px auto 0;max-width:820px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+.podval .pd-ft{background:var(--dark);color:var(--on-dark-mute);font-size:13px;line-height:1.55;text-align:center;padding:20px 0 18px}
+.podval .pd-docs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:10px}
+.podval .pd-docs a{color:var(--on-dark);text-decoration:none;border-bottom:1px solid rgb(var(--acc-rgb) / .6)}
+.podval .pd-docs a:hover{color:var(--acc)}
+.podval .pd-ft p{margin-top:4px}
+
+/* Фишка «Окно согласия на cookie» · скилл sayt-stili. Обязательна на каждом сайте (152-ФЗ: cookie - персональные данные).
+   Карточка справа внизу, на телефоне полоса во всю ширину снизу. Цвета только через переменные сборщика */
+.cookie{position:fixed;right:30px;bottom:30px;z-index:100001;max-width:340px;font-family:var(--fb,'Manrope',system-ui,sans-serif)}
+.cookie[hidden]{display:none!important}
+.cookie .ck-in{position:relative;background:var(--card);color:var(--ink);border-radius:16px;padding:20px 26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.28);border:1px solid var(--line);text-align:center;animation:ck-up .5s cubic-bezier(.2,.7,.2,1) both}
+.cookie .ck-t{font-weight:600;font-size:14px;line-height:1.5;margin:0 0 14px}
+.cookie .ck-t a{color:var(--ins);text-decoration:none;border-bottom:1px solid currentColor}
+.cookie .ck-ok{display:inline-block;font:800 13px/1 var(--fb,'Manrope',system-ui,sans-serif);text-transform:uppercase;letter-spacing:.03em;background:var(--acc);color:var(--ink);border:0;border-radius:30px;padding:12px 20px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cookie .ck-ok:hover{transform:translateY(-1px);box-shadow:0 6px 18px -6px var(--acc)}
+.cookie .ck-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:transparent;cursor:pointer;color:var(--ink);opacity:.55;font-size:18px;line-height:1}
+.cookie .ck-x:hover{opacity:1}
+@keyframes ck-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (max-width:960px){
+  .cookie{left:0;right:0;bottom:0;max-width:100%}
+  .cookie .ck-in{border-radius:16px 16px 0 0;padding:16px 14px 18px}
+  .cookie .ck-x{display:none}
+}
+/* в витрине (?blok=cookie) окно стоит на месте, а не прилипает к углу */
+.cookie.ck-static{position:static;max-width:380px;margin:40px auto}
+@media (prefers-reduced-motion:reduce){.cookie .ck-in{animation:none}}
+
+:root{--bg:#F7EFEF;--bg2:#EEE5E6;--paper:#FCF9F9;--card:#FFFFFF;--ink:#2A1A1E;--ink2:#433437;--muted:#807376;--line:#DCD3D4;--acc:#F28DB2;--acc-l:#F7B5CD;--acc-d:#C67492;--acc-ink:#6D3F50;--acc-50:#FDF0F5;--acc-rgb:242 141 178;--spark-h:338;--ins:#A3214E;--dark:#3A1420;--dark2:#482430;--dark3:#290E16;--dark-line:#583741;--on-dark:#F7EFEF;--on-dark-mute:#B5A2A7;--on-dark-2:#DDD0D2;}
+</style>
+<script>/*sobrat-blok*/(function(){var m=/[?&#]blok=([\w-]+)/.exec(location.search+location.hash);if(!m)return;
+var id=m[1],d=document.documentElement;d.classList.add('blok-mode');
+var s=document.createElement('style');s.textContent='html.blok-mode,html.blok-mode body{overflow:hidden!important;height:auto!important;min-height:0!important;scroll-behavior:auto!important}html.blok-mode .blok-skryt{display:none!important}html.blok-mode #'+id+'{margin-top:0!important;margin-bottom:0!important}';
+document.head.appendChild(s);
+function go(){var el=document.getElementById(id);if(!el)return;
+var n=el;while(n&&n!==document.body){var p=n.parentElement;if(!p)break;
+for(var i=0;i<p.children.length;i++){var c=p.children[i];if(c!==n&&!/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(c.tagName))c.classList.add('blok-skryt')}
+if(p!==document.body){p.style.padding='0';p.style.margin='0'}n=p}
+function h(){var r=Math.ceil(el.getBoundingClientRect().height);try{parent.postMessage({blok:id,blokH:r},'*')}catch(e){}}
+h();addEventListener('load',h);setTimeout(h,600);setTimeout(h,2000);
+if(window.ResizeObserver)new ResizeObserver(h).observe(el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-str" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-vverh" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+  <symbol id="i-zv" viewBox="0 0 24 24"><path d="M12 2c.7 5.2 2.2 7.6 10 10-7.8 2.4-9.3 4.8-10 10-.7-5.2-2.2-7.6-10-10 7.8-2.4 9.3-4.8 10-10z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<div class="progr" aria-hidden="true"></div>
+
+<header class="shapka" id="shapka">
+  <div class="w">
+    <a class="logo" href="#pervyy-ekran"><span class="logo-zn">К</span><span>Школа «Корица» · образец</span></a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#katalog">Мастер-классы</a>
+      <a href="#pakety">Пакеты</a>
+      <a href="#voprosy">Вопросы</a>
+      <a href="#pomoshch">Поддержка</a>
+    </nav>
+    <a class="shapka-kn" href="#katalog">Каталог <svg class="i"><use href="#i-str"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="pe" id="pervyy-ekran">
+  <div class="girlyanda" data-ogni="13" aria-hidden="true"></div>
+  <div class="pe-iskry" aria-hidden="true"></div>
+  <div class="w pe-setka">
+    <div class="poyav">
+      <span class="metka">Зимняя витрина · образец стиля 13</span>
+      <h1>Праздничная <em>распродажа</em> <span class="pe-god">2027</span></h1>
+      <p class="pe-lid">Мастер-классы и наборы по <b>домашней выпечке, десертам и зимней сервировке</b>. Выбери отдельные уроки или забери коллекцию целиком по праздничной цене (условные тексты и цены для образца)</p>
+      <div class="tajmer-wrap">
+        <span class="tajmer-podp">Праздничные цены действуют ещё</span>
+        <div class="tajmer" data-konec="+72">
+          <div><b>03</b><span>дней</span></div><div><b>00</b><span>часов</span></div><div><b>00</b><span>минут</span></div><div><b>00</b><span>секунд</span></div>
+        </div>
+      </div>
+      <div class="pe-kn">
+        <a class="kn" href="#katalog"><span>Выбрать мастер-класс</span><svg class="i"><use href="#i-str"/></svg></a>
+        <a class="kn2" href="#pakety">Смотреть пакеты <svg class="i"><use href="#i-vverh"/></svg></a>
+      </div>
+    </div>
+
+    <div class="pe-scena poyav">
+      <div class="girlyanda" data-ogni="8" aria-hidden="true" style="top:54px;height:40px"></div>
+      <div class="pe-scena-verh">
+        <span>Витрина мастер-классов</span>
+        <span class="pe-scena-skidka">до -62%</span>
+      </div>
+      <div class="pe-podvesy" aria-hidden="true">
+        <div class="pe-podves-kol"><span class="podves-nit"></span><div data-znak="tort"></div></div>
+        <div class="pe-podves-kol"><span class="podves-nit"></span><div data-znak="korobka" data-forma="paket"></div></div>
+        <div class="pe-podves-kol"><span class="podves-nit"></span><div data-znak="svecha"></div></div>
+      </div>
+      <div class="pe-scena-niz">
+        <div><b>6</b><span>отдельных уроков</span></div>
+        <div><b>3</b><span>набора со скидкой</span></div>
+        <div><b>1 год</b><span>доступ к записям</span></div>
+      </div>
+      <svg class="pe-sugrob" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q150 4 300 22 T600 18 L600 40 L0 40 Z" fill="var(--bg)"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="lenta" aria-hidden="true">
+  <div class="lenta-doroga">
+    <span>Зимние скидки <svg><use href="#i-zv"/></svg> Доступ сразу после оплаты <svg><use href="#i-zv"/></svg> Пакеты выгоднее до 75% <svg><use href="#i-zv"/></svg> Проверенные рецепты (образец) <svg><use href="#i-zv"/></svg></span>
+    <span>Зимние скидки <svg><use href="#i-zv"/></svg> Доступ сразу после оплаты <svg><use href="#i-zv"/></svg> Пакеты выгоднее до 75% <svg><use href="#i-zv"/></svg> Проверенные рецепты (образец) <svg><use href="#i-zv"/></svg></span>
+  </div>
+</div>
+
+<section class="sek" id="katalog">
+  <div class="w">
+    <div class="kat-shapka poyav">
+      <div>
+        <span class="metka">Каталог распродажи</span>
+        <h2>Тёплые планы. <em>Особые цены</em></h2>
+      </div>
+      <p class="kat-opis">Выбери категорию или введи тему в поиск - останутся только нужные мастер-классы и наборы</p>
+    </div>
+
+    <div class="panel">
+      <div class="filtry" role="group" aria-label="Категории мастер-классов">
+        <button class="filtr" type="button" data-kat="vse" aria-pressed="true">Все продукты <span class="sch">9</span></button>
+        <button class="filtr" type="button" data-kat="vypechka" aria-pressed="false">Выпечка <span class="sch">2</span></button>
+        <button class="filtr" type="button" data-kat="deserty" aria-pressed="false">Десерты <span class="sch">2</span></button>
+        <button class="filtr" type="button" data-kat="servis" aria-pressed="false">Сервировка <span class="sch">2</span></button>
+        <button class="filtr" type="button" data-kat="pakety" aria-pressed="false">Пакеты <span class="sch">3</span></button>
+      </div>
+      <label class="poisk">
+        <svg class="i"><use href="#i-lupa"/></svg>
+        <input type="search" placeholder="Найти рецепт, торт, стол…" aria-label="Поиск по каталогу">
+        <button type="button" class="poisk-sbros" aria-label="Очистить поиск" hidden>&times;</button>
+      </label>
+    </div>
+
+    <div data-gruppa="kursy">
+      <div class="gruppa-zag">
+        <h3>Отдельные мастер-классы</h3>
+        <span>Нажми «Программа», чтобы открыть список уроков прямо поверх страницы</span>
+      </div>
+      <div class="setka">
+        <article class="karta poyav" data-kat="vypechka" data-poisk="тарты пироги тесто хрустящая основа выпечка">
+          <div class="ob" data-ton="1">
+            <div class="ob-verh">
+              <div class="ob-nazv">Тарты и зимние пироги</div>
+              <span class="ob-skidka">-62%</span>
+            </div>
+            <div class="girlyanda" data-ogni="7" aria-hidden="true"></div>
+            <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="tort"></div></div>
+            <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q100 4 200 18 T400 14 L400 30 L0 30 Z"/></svg>
+          </div>
+          <div class="kt-telo">
+            <span class="kt-tip">Курс · 6 уроков</span>
+            <h4>Тарты и пироги с хрустящей основой</h4>
+            <p class="kt-opis">Песочное тесто, которое не размокает от ягод и крема, плюс 5 праздничных начинок (образец)</p>
+            <div class="kt-niz">
+              <div class="ceny">
+                <span class="cena-nov">1 490 ₽</span>
+                <span class="cena-star">3 900 ₽</span>
+              </div>
+              <div class="kt-deystv">
+                <a class="kn kt-kupit" href="#final">Забрать <svg class="i"><use href="#i-vverh"/></svg></a>
+                <button class="kt-progr" type="button" data-okno="okno-1">Программа <svg class="i"><use href="#i-str"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="karta poyav" data-kat="vypechka" data-poisk="бриошь сдоба булочки корица тесто выпечка">
+          <div class="ob" data-ton="2">
+            <div class="ob-verh">
+              <div class="ob-nazv">Бриошь и сдоба без миксера</div>
+              <span class="ob-skidka">-58%</span>
+            </div>
+            <div class="girlyanda" data-ogni="7" aria-hidden="true"></div>
+            <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="venchik"></div></div>
+            <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q120 6 240 20 T400 12 L400 30 L0 30 Z"/></svg>
+          </div>
+          <div class="kt-telo">
+            <span class="kt-tip">Практикум · 4 урока</span>
+            <h4>Домашняя бриошь и булочки с корицей</h4>
+            <p class="kt-opis">Ночная расстойка в холодильнике: утром достала из духовки мягкую сдобу без спешки (образец)</p>
+            <div class="kt-niz">
+              <div class="ceny">
+                <span class="cena-nov">1 190 ₽</span>
+                <span class="cena-star">2 800 ₽</span>
+              </div>
+              <div class="kt-deystv">
+                <a class="kn kt-kupit" href="#final">Забрать <svg class="i"><use href="#i-vverh"/></svg></a>
+                <button class="kt-progr" type="button" data-okno="okno-2">Программа <svg class="i"><use href="#i-str"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="karta soldout poyav" data-kat="servis" data-poisk="личный разбор меню пекарня индивидуальная работа">
+          <div class="ob" data-ton="3">
+            <div class="ob-verh">
+              <div class="ob-nazv">Личный разбор меню</div>
+              <span class="ob-skidka">Мест нет</span>
+            </div>
+            <div class="girlyanda" data-ogni="7" aria-hidden="true"></div>
+            <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="korona"></div></div>
+            <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q110 8 230 19 T400 14 L400 30 L0 30 Z"/></svg>
+          </div>
+          <div class="kt-telo">
+            <span class="kt-tip">Личная работа · 1 месяц</span>
+            <h4>Личный разбор меню и витрины</h4>
+            <p class="kt-opis">Индивидуальная сборка сезонного меню, расчёт себестоимости и оформление заказов (образец)</p>
+            <div class="kt-niz">
+              <div class="ceny">
+                <span class="cena-net">Мест нет</span>
+                <span class="cena-star">45 000 ₽</span>
+              </div>
+              <div class="kt-deystv">
+                <span class="kt-net" aria-disabled="true">Запись закрыта</span>
+                <button class="kt-progr" type="button" data-okno="okno-3">Программа <svg class="i"><use href="#i-str"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="karta poyav" data-kat="deserty" data-poisk="торты без форм крем десерты бисквит">
+          <div class="ob" data-ton="4">
+            <div class="ob-verh">
+              <div class="ob-nazv">Торты без сложных форм</div>
+              <span class="ob-skidka">-61%</span>
+            </div>
+            <div class="girlyanda" data-ogni="7" aria-hidden="true"></div>
+            <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="zvezda"></div></div>
+            <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 Q105 5 215 19 T400 15 L400 30 L0 30 Z"/></svg>
+          </div>
+          <div class="kt-telo">
+            <span class="kt-tip">Курс · 5 уроков</span>
+            <h4>Домашние торты без мастики и сложных форм</h4>
+            <p class="kt-opis">Три базовых бисквита, стабильный крем и аккуратный живой декор из ягод и орехов (образец)</p>
+            <div class="kt-niz">
+              <div class="ceny">
+                <span class="cena-nov">1 890 ₽</span>
+                <span class="cena-star">4 900 ₽</span>
+              </div>
+              <div class="kt-deystv">
+                <a class="kn kt-kupit" href="#final">Забрать <svg class="i"><use href="#i-vverh"/></svg></a>
+                <button class="kt-progr" type="button" data-okno="okno-4">Программа <svg class="i"><use href="#i-str"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="karta poyav" data-kat="deserty" data-poisk="сладкие подарки зефир трюфели печенье коробки десерты">
+          <div class="ob" data-ton="1">
+            <div class="ob-verh">
+              <div class="ob-nazv">Сладкие подарки в коробках</div>
+              <span class="ob-skidka">-62%</span>
+            </div>
+            <div class="girlyanda" data-ogni="7" aria-hidden="true"></div>
+            <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="korobka"></div></div>
+            <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 19 Q120 4 235 18 T400 13 L400 30 L0 30 Z"/></svg>
+          </div>
+          <div class="kt-telo">
+            <span class="kt-tip">Сборник · 8 рецептов</span>
+            <h4>Зефир, трюфели и пряное печенье</h4>
+            <p class="kt-opis">Сладкие наборы, которые хранятся до 14 дней и красиво смотрятся в подарочной коробке (образец)</p>
+            <div class="kt-niz">
+              <div class="ceny">
+                <span class="cena-nov">1 290 ₽</span>
+                <span class="cena-star">3 400 ₽</span>
+              </div>
+              <div class="kt-deystv">
+                <a class="kn kt-kupit" href="#final">Забрать <svg class="i"><use href="#i-vverh"/></svg></a>
+                <button class="kt-progr" type="button" data-okno="okno-5">Программа <svg class="i"><use href="#i-str"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="karta poyav" data-kat="servis" data-poisk="зимний стол сервировка свечи текстиль декор">
+          <div class="ob" data-ton="2">
+            <div class="ob-verh">
+              <div class="ob-nazv">Зимний стол и сервировка</div>
+              <span class="ob-skidka">-62%</span>
+            </div>
+            <div class="girlyanda" data-ogni="7" aria-hidden="true"></div>
+            <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="svecha"></div></div>
+            <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q95 7 210 18 T400 14 L400 30 L0 30 Z"/></svg>
+          </div>
+          <div class="kt-telo">
+            <span class="kt-tip">Урок + чек-лист</span>
+            <h4>Зимний стол: сервировка, свет и текстиль</h4>
+            <p class="kt-opis">Как собрать нарядный стол из обычной посуды, свечей и хвойных веток за 30 минут (образец)</p>
+            <div class="kt-niz">
+              <div class="ceny">
+                <span class="cena-nov">990 ₽</span>
+                <span class="cena-star">2 600 ₽</span>
+              </div>
+              <div class="kt-deystv">
+                <a class="kn kt-kupit" href="#final">Забрать <svg class="i"><use href="#i-vverh"/></svg></a>
+                <button class="kt-progr" type="button" data-okno="okno-6">Программа <svg class="i"><use href="#i-str"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pusto" hidden>
+      <p>По этому запросу ничего не нашлось. Попробуй другое слово или сбрось фильтр</p>
+      <button class="kn" type="button" data-sbros>Показать все продукты</button>
+    </div>
+  </div>
+</section>
+
+<section class="sek sek-pakety" id="pakety" data-gruppa="pakety">
+  <div class="w">
+    <div class="pak-shapka poyav">
+      <div>
+        <span class="metka">Вместе выгоднее</span>
+        <h2>Пакеты под <em>твою задачу</em></h2>
+      </div>
+      <p>Несколько мастер-классов в одном наборе - дешевле даже суммы акционных цен (образец расчёта)</p>
+    </div>
+    <div class="setka-pakety">
+      <article class="karta poyav" data-kat="pakety" data-poisk="пакет уютная кухня тарты бриошь сервировка стол">
+        <div class="ob" data-ton="3">
+          <div class="ob-verh">
+            <div class="ob-nazv">Уютная кухня</div>
+            <span class="ob-skidka">3 курса</span>
+          </div>
+          <div class="girlyanda" data-ogni="8" aria-hidden="true"></div>
+          <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="chashka" data-forma="paket"></div></div>
+          <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q110 5 220 18 T400 13 L400 30 L0 30 Z"/></svg>
+        </div>
+        <div class="kt-telo">
+          <span class="kt-tip">Пакет · 3 мастер-класса</span>
+          <h4>Набор «Уютная кухня»</h4>
+          <p class="kt-opis">Тёплая выпечка к чаю и красивая подача стола на праздники и выходные (образец)</p>
+          <ul class="pk-spisok">
+            <li>Тарты и пироги с хрустящей основой</li>
+            <li>Домашняя бриошь и булочки с корицей</li>
+            <li>Зимний стол: сервировка, свет и текстиль</li>
+          </ul>
+          <div class="kt-niz">
+            <div class="ceny">
+              <span class="cena-nov">2 490 ₽</span>
+              <span class="cena-star">9 300 ₽</span>
+            </div>
+            <div class="ekonom" data-cena="2490" data-staraya="9300">
+              <span><b>Ваша экономия</b>от суммы обычных цен продуктов</span>
+              <strong>6 810 ₽</strong>
+            </div>
+            <div class="kt-deystv">
+              <a class="kn kt-kupit" href="#final">Забрать пакет <svg class="i"><use href="#i-vverh"/></svg></a>
+              <button class="kt-progr" type="button" data-okno="okno-pak-1">Состав <svg class="i"><use href="#i-str"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="karta poyav" data-kat="pakety" data-poisk="пакет праздничная кондитерская торты сладкие подарки">
+        <div class="ob" data-ton="1">
+          <div class="ob-verh">
+            <div class="ob-nazv">Праздничный стол</div>
+            <span class="ob-skidka">2 курса</span>
+          </div>
+          <div class="girlyanda" data-ogni="8" aria-hidden="true"></div>
+          <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="paket" data-forma="paket"></div></div>
+          <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q125 6 245 19 T400 12 L400 30 L0 30 Z"/></svg>
+        </div>
+        <div class="kt-telo">
+          <span class="kt-tip">Пакет · 2 мастер-класса</span>
+          <h4>Набор «Праздничные десерты»</h4>
+          <p class="kt-opis">Главный торт к столу и подарочные коробки для близких и первых заказов (образец)</p>
+          <ul class="pk-spisok">
+            <li>Домашние торты без мастики и сложных форм</li>
+            <li>Зефир, трюфели и пряное печенье</li>
+          </ul>
+          <div class="kt-niz">
+            <div class="ceny">
+              <span class="cena-nov">2 290 ₽</span>
+              <span class="cena-star">8 300 ₽</span>
+            </div>
+            <div class="ekonom" data-cena="2290" data-staraya="8300">
+              <span><b>Ваша экономия</b>от суммы обычных цен продуктов</span>
+              <strong>6 010 ₽</strong>
+            </div>
+            <div class="kt-deystv">
+              <a class="kn kt-kupit" href="#final">Забрать пакет <svg class="i"><use href="#i-vverh"/></svg></a>
+              <button class="kt-progr" type="button" data-okno="okno-pak-2">Состав <svg class="i"><use href="#i-str"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="karta karta-polnaya poyav" data-kat="pakety" data-poisk="пакет вся коллекция корицы все курсы максимум">
+        <div class="ob" data-ton="4">
+          <div class="ob-verh">
+            <div class="ob-nazv">Вся коллекция 2027</div>
+            <span class="ob-skidka">5 курсов</span>
+          </div>
+          <div class="girlyanda" data-ogni="8" aria-hidden="true"></div>
+          <div class="podves" aria-hidden="true"><span class="podves-nit"></span><div class="podves-telo" data-znak="kniga" data-forma="paket"></div></div>
+          <svg class="ob-volna" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q110 5 220 18 T400 13 L400 30 L0 30 Z"/></svg>
+        </div>
+        <div class="kt-telo">
+          <span class="kt-tip">Главный пакет · 5 мастер-классов</span>
+          <h4>Пакет «Вся коллекция «Корицы»»</h4>
+          <p class="kt-opis">Все пять доступных программ распродажи в одном кабинете с доступом на целый год (без личного разбора)</p>
+          <ul class="pk-spisok">
+            <li>Тарты и пироги с хрустящей основой</li>
+            <li>Домашняя бриошь и булочки с корицей</li>
+            <li>Домашние торты без мастики</li>
+            <li>Зефир, трюфели и пряное печенье</li>
+            <li>Зимний стол: сервировка, свет и текстиль</li>
+          </ul>
+          <div class="kt-niz">
+            <div class="ceny">
+              <span class="cena-nov">4 490 ₽</span>
+              <span class="cena-star">17 600 ₽</span>
+            </div>
+            <div class="ekonom" data-cena="4490" data-staraya="17600">
+              <span><b>Ваша экономия</b>от суммы обычных цен всех пяти курсов</span>
+              <strong>13 110 ₽</strong>
+            </div>
+            <div class="kt-deystv">
+              <a class="kn kt-kupit" href="#final">Забрать всю коллекцию <svg class="i"><use href="#i-vverh"/></svg></a>
+              <button class="kt-progr" type="button" data-okno="okno-pak-3">Состав <svg class="i"><use href="#i-str"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pomoshch-sek" id="pomoshch">
+  <div class="w">
+    <div class="pomoshch poyav">
+      <div>
+        <h2>Не знаете, <em>с чего начать?</em></h2>
+        <p>Напишите пару строк о вашем опыте и задаче - поможем выбрать один-два подходящих мастер-класса без лишнего</p>
+      </div>
+      <div class="pomoshch-zn" data-znak="kompas" aria-hidden="true"></div>
+      <a class="pomoshch-kn" href="https://t.me/primer_school" target="_blank" rel="noopener">
+        <span>Обсудить в Telegram</span>
+        <svg class="i"><use href="#i-vverh"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sek svet" id="voprosy">
+  <div class="w vop-setka">
+    <div class="vop-levo poyav">
+      <span class="metka">Перед покупкой</span>
+      <h2>Частые <em>вопросы</em></h2>
+      <p>Коротко про доступ к урокам, оплату и выбор нескольких программ сразу</p>
+      <a class="vop-kn" href="#katalog">Перейти к продуктам <svg class="i"><use href="#i-str"/></svg></a>
+    </div>
+    <div class="vop-spisok poyav">
+      <div class="vop">
+        <button class="vop-knopka" type="button" aria-expanded="false"><span>Как посмотреть программу до оплаты?</span><span class="vop-plus" aria-hidden="true"></span></button>
+        <div class="vop-ya"><div><p>В каждой карточке есть кнопка «Программа» или «Состав». Нажмите на неё - откроется окно со списком уроков и результатом, не уходя со страницы каталога</p></div></div>
+      </div>
+      <div class="vop">
+        <button class="vop-knopka" type="button" aria-expanded="false"><span>Когда откроется доступ после оплаты?</span><span class="vop-plus" aria-hidden="true"></span></button>
+        <div class="vop-ya"><div><p>Сразу после оплаты на почту приходит письмо со ссылкой на личный кабинет. Записи и техкарты доступны целый год (условия образца)</p></div></div>
+      </div>
+      <div class="vop">
+        <button class="vop-knopka" type="button" aria-expanded="false"><span>Можно ли взять сразу несколько мастер-классов?</span><span class="vop-plus" aria-hidden="true"></span></button>
+        <div class="vop-ya"><div><p>Да, можно оплатить нужные курсы по отдельности или выбрать готовый пакет в разделе «Вместе выгоднее» - он дешевле суммы отдельных акционных цен</p></div></div>
+      </div>
+      <div class="vop">
+        <button class="vop-knopka" type="button" aria-expanded="false"><span>Подойдут ли уроки, если дома обычная духовка?</span><span class="vop-plus" aria-hidden="true"></span></button>
+        <div class="vop-ya"><div><p>Да, все рецепты в образце рассчитаны на обычную домашнюю духовку и базовый инвентарь без дорогой профессиональной техники</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="girlyanda" data-ogni="13" aria-hidden="true"></div>
+  <div class="w final-setka poyav">
+    <div>
+      <h2>Тёплая зима. <em>Вкусные планы</em></h2>
+      <p>Образец стиля 13 «Праздничная витрина» в гамме «Пудра и вино». Выбери свой стиль и гамму - твой сайт соберётся с твоими продуктами и цветами</p>
+    </div>
+    <a class="final-strelka" href="#katalog" aria-label="Вернуться к каталогу"><svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</section>
+</main>
+
+<!-- Модальные окна «Программа / Состав» -->
+<dialog class="okno" id="okno-1" aria-labelledby="okno-1-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Курс · 6 уроков</span><h3 id="okno-1-zag">Тарты и пироги с хрустящей основой</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Что внутри</h4>
+    <ul class="okno-spisok">
+      <li>Урок 1: два вида песочного теста (классическое и шоколадное), чтобы стенки не сползали</li>
+      <li>Урок 2: ягодный тарт с заварным кремом и лёгкой кислинкой</li>
+      <li>Урок 3: грушево-миндальный пирог с пряной корицей</li>
+      <li>Урок 4: лимонный тарт с меренгой и таблица замен ингредиентов</li>
+    </ul>
+    <div class="okno-rez">Результат: 5 отработанных праздничных пирогов, которые держат форму и режутся ровно (образец)</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">1 490 ₽</span><span class="cena-star">3 900 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать за 1 490 ₽ <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-2" aria-labelledby="okno-2-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Практикум · 4 урока</span><h3 id="okno-2-zag">Домашняя бриошь и булочки с корицей</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Что внутри</h4>
+    <ul class="okno-spisok">
+      <li>Замес руками за 10 минут без планетарного миксера</li>
+      <li>Холодная расстойка на ночь: печёте утром, когда удобно</li>
+      <li>Три формовки: плетёнка, булочки с корицей и сливочной глазурью, мини-бриошь</li>
+    </ul>
+    <div class="okno-rez">Результат: воздушная волокнистая сдоба с первого раза без страха перед дрожжевым тестом (образец)</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">1 190 ₽</span><span class="cena-star">2 800 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать за 1 190 ₽ <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-3" aria-labelledby="okno-3-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Личная работа · 1 месяц</span><h3 id="okno-3-zag">Личный разбор меню и витрины</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Что входит</h4>
+    <ul class="okno-spisok">
+      <li>4 личных созвона по сборке сезонного ассортимента</li>
+      <li>Таблица себестоимости, раскладки и маржинальности по каждому десерту</li>
+      <li>Разбор фото, упаковки и текстов для приёма заказов</li>
+    </ul>
+    <div class="okno-rez">На зимний поток все места заняты (образец карточки-якоря «Мест нет»)</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-net">Мест нет</span><span class="cena-star">45 000 ₽</span></div>
+    <span class="kt-net" aria-disabled="true">Запись закрыта</span>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-4" aria-labelledby="okno-4-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Курс · 5 уроков</span><h3 id="okno-4-zag">Домашние торты без мастики и сложных форм</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Что внутри</h4>
+    <ul class="okno-spisok">
+      <li>Три базовых бисквита: медовый, шоколадный и ванильный с цитрусом</li>
+      <li>Два стабильных крема, которые не текут на столе</li>
+      <li>Сборка без выравнивания под линейку: живой ягодно-ореховый декор</li>
+    </ul>
+    <div class="okno-rez">Результат: уверенно собираете нарядный торт за один вечер из обычных продуктов (образец)</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">1 890 ₽</span><span class="cena-star">4 900 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать за 1 890 ₽ <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-5" aria-labelledby="okno-5-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Сборник · 8 рецептов</span><h3 id="okno-5-zag">Зефир, трюфели и пряное печенье</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Что внутри</h4>
+    <ul class="okno-spisok">
+      <li>Яблочно-брусничный зефир на агаре без приторности</li>
+      <li>Два вида шоколадных трюфелей и карамельный фундук</li>
+      <li>Пряное имбирное и апельсиновое печенье + гид по хранению и упаковке</li>
+    </ul>
+    <div class="okno-rez">Результат: готовые подарочные коробки на праздники с расчётом расхода продуктов (образец)</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">1 290 ₽</span><span class="cena-star">3 400 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать за 1 290 ₽ <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-6" aria-labelledby="okno-6-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Урок + чек-лист</span><h3 id="okno-6-zag">Зимний стол: сервировка, свет и текстиль</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Что внутри</h4>
+    <ul class="okno-spisok">
+      <li>Три готовые цветовые схемы стола без покупки новой посуды</li>
+      <li>Сценарий тёплого света: свечи, гирлянды и отражения</li>
+      <li>Чек-лист подготовки за 30 минут до прихода гостей</li>
+    </ul>
+    <div class="okno-rez">Результат: стол выглядит как из журнала без лишних трат на одноразовый декор (образец)</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">990 ₽</span><span class="cena-star">2 600 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать за 990 ₽ <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-pak-1" aria-labelledby="okno-pak-1-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Пакет · 3 мастер-класса</span><h3 id="okno-pak-1-zag">Набор «Уютная кухня»</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Состав пакета</h4>
+    <ul class="okno-spisok">
+      <li>Тарты и пироги с хрустящей основой (обычно 3 900 ₽)</li>
+      <li>Домашняя бриошь и булочки с корицей (обычно 2 800 ₽)</li>
+      <li>Зимний стол: сервировка, свет и текстиль (обычно 2 600 ₽)</li>
+    </ul>
+    <div class="okno-rez">Сумма обычных цен 9 300 ₽, акционных по отдельности 3 670 ₽ - пакетом за 2 490 ₽</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">2 490 ₽</span><span class="cena-star">9 300 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать пакет <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-pak-2" aria-labelledby="okno-pak-2-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Пакет · 2 мастер-класса</span><h3 id="okno-pak-2-zag">Набор «Праздничные десерты»</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Состав пакета</h4>
+    <ul class="okno-spisok">
+      <li>Домашние торты без мастики и сложных форм (обычно 4 900 ₽)</li>
+      <li>Зефир, трюфели и пряное печенье в коробках (обычно 3 400 ₽)</li>
+    </ul>
+    <div class="okno-rez">Сумма обычных цен 8 300 ₽, акционных по отдельности 3 180 ₽ - пакетом за 2 290 ₽</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">2 290 ₽</span><span class="cena-star">8 300 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать пакет <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="okno" id="okno-pak-3" aria-labelledby="okno-pak-3-zag">
+  <div class="okno-shapka">
+    <div><span class="kt-tip">Главный пакет · 5 мастер-классов</span><h3 id="okno-pak-3-zag">Пакет «Вся коллекция «Корицы»»</h3></div>
+    <button type="button" class="okno-x" data-zakryt aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="okno-telo">
+    <h4>Состав пакета</h4>
+    <ul class="okno-spisok">
+      <li>Тарты и пироги с хрустящей основой (обычно 3 900 ₽)</li>
+      <li>Домашняя бриошь и булочки с корицей (обычно 2 800 ₽)</li>
+      <li>Домашние торты без мастики и сложных форм (обычно 4 900 ₽)</li>
+      <li>Зефир, трюфели и пряное печенье (обычно 3 400 ₽)</li>
+      <li>Зимний стол: сервировка, свет и текстиль (обычно 2 600 ₽)</li>
+    </ul>
+    <div class="okno-rez">Сумма обычных цен 17 600 ₽, акционных по отдельности 6 850 ₽ - всей коллекцией за 4 490 ₽</div>
+  </div>
+  <div class="okno-niz">
+    <div class="ceny"><span class="cena-nov">4 490 ₽</span><span class="cena-star">17 600 ₽</span></div>
+    <a class="kn" href="#final" data-zakryt>Забрать коллекцию <svg class="i"><use href="#i-vverh"/></svg></a>
+  </div>
+</dialog>
+
+<div class="cookie" id="cookie" hidden role="alertdialog" aria-label="Согласие на cookie">
+  <div class="ck-in">
+    <button type="button" class="ck-x" aria-label="Закрыть">&#215;</button>
+    <p class="ck-t">Мы используем файлы cookie, чтобы пользоваться сайтом было удобно. Ознакомиться подробнее <a href="#" target="_blank" rel="noopener">здесь</a></p>
+    <button type="button" class="ck-ok">Хорошо, больше не показывать</button>
+  </div>
+</div>
+
+<div class="podval" id="podval">
+  <div class="pd-svet"><div class="pd-w">
+    <div class="pd-help">
+      <span>Возникли сложности с оплатой или технические трудности? Напишите мне в Telegram</span>
+      <a class="pd-tg" href="https://t.me/primer_school" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.6-4.7Z" fill="currentColor"/></svg>@primer_school</a>
+    </div>
+    <div class="pd-cab"><span>Уже оплатили и ищете уроки?</span><a href="#" target="_blank" rel="noopener">Вход в личный кабинет <span aria-hidden="true">&#8594;</span></a></div>
+    <p class="pd-note">*Инстаграм принадлежит компании Meta, признанной экстремистской организацией на территории РФ</p>
+  </div></div>
+  <footer class="pd-ft"><div class="pd-w">
+    <nav class="pd-docs" aria-label="Документы">
+      <a href="#" target="_blank" rel="noopener">Публичная оферта</a>
+      <a href="#" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на рекламную и информационную рассылку</a>
+      <a href="#" target="_blank" rel="noopener">Согласие на размещение отзывов</a>
+      <a href="#" target="_blank" rel="noopener">Отзывы клиентов</a>
+    </nav>
+    <p>&#169; ИП Образцова Анна Петровна (образец) · ИНН 000000000000 · ОГРНИП 000000000000000 · e-mail hello@primer.ru</p>
+    <p>2022-<span class="pd-year">2026</span>. Все права защищены</p>
+  </div></footer>
+</div>
+
+<script>
+/* Движение и интерактив стиля «Праздничная витрина» */
+(function(){
+  var redu = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Полоса прогресса сверху */
+  var progr = document.querySelector('.progr');
+  function updProgr(){
+    if(!progr) return;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    progr.style.width = (h > 0 ? Math.min(100, Math.max(0, scrollY / h * 100)) : 0) + '%';
+  }
+  addEventListener('scroll', updProgr, {passive:true});
+  addEventListener('resize', updProgr, {passive:true});
+  updProgr();
+
+  /* 2. Живая гирлянда: SVG-дуга и мерцающие огоньки по кривой Безье */
+  var colors = ['t1','t2','t3','t4'];
+  function buildGarland(el, seed){
+    var count = +(el.dataset.ogni || 9);
+    var w = 400, h = 50;
+    var p0 = [-10, 8], p1 = [200, 52], p2 = [410, 8];
+    var d = 'M '+p0[0]+' '+p0[1]+' Q '+p1[0]+' '+p1[1]+' '+p2[0]+' '+p2[1];
+    var html = '<svg class="gir-provod" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+
+      '<path class="gir-vetka" d="'+d+'"/>'+
+      '<path class="gir-nit" d="M -10 11 Q 200 57 410 11"/></svg>';
+    for(var i = 0; i < count; i++){
+      var t = (i + 0.5) / count;
+      var x = (1-t)*(1-t)*p0[0] + 2*(1-t)*t*p1[0] + t*t*p2[0];
+      var y = (1-t)*(1-t)*p0[1] + 2*(1-t)*t*p1[1] + t*t*p2[1];
+      var pctX = (x / w * 100).toFixed(2);
+      var pctY = (y / h * 100).toFixed(2);
+      var cls = colors[(i + seed) % colors.length];
+      var delay = -((i * 0.55 + seed * 0.37) % 3.2).toFixed(2);
+      html += '<span class="gir-og '+cls+'" style="left:'+pctX+'%;top:'+pctY+'%;--d:'+delay+'s"></span>';
+    }
+    el.innerHTML = html;
+  }
+  document.querySelectorAll('.girlyanda').forEach(function(g, idx){ buildGarland(g, idx); });
+
+  /* 3. Объёмные SVG-подвески-медальоны кодом (без чужих картинок) */
+  var ICONS = {
+    tort: '<path d="M40 80h40v-14c0-5-4-9-9-9H49c-5 0-9 4-9 9v14z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M40 70c5 3 10-3 15 0s10-3 15 0 10-3 10 0" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M52 57v-8M60 57v-11M68 57v-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="41" r="2.6" fill="currentColor"/>',
+    venchik: '<path d="M60 44v34M60 46c-12 6-14 22 0 28 14-6 12-22 0-28zM60 46c-6 8-6 20 0 28 6-8 6-20 0-28z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="55" y="77" width="10" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+    svecha: '<rect x="50" y="58" width="20" height="27" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M60 41c4 5 5 9 0 13-5-4-4-8 0-13z" fill="currentColor"/><path d="M44 85h32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+    chashka: '<path d="M43 58h26v14a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12V58z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M69 61h5a6 6 0 0 1 0 12h-5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M50 51c0-4 3-5 3-8M59 51c0-4 3-5 3-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    kniga: '<path d="M60 52c-6-5-16-6-21-3v32c5-3 15-2 21 3 6-5 16-6 21-3V49c-5-3-15-2-21 3z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 52v32" stroke="currentColor" stroke-width="2.2"/>',
+    zvezda: '<path d="M60 41l5.5 14.5L80 61l-14.5 5.5L60 81l-5.5-14.5L40 61l14.5-5.5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="61" r="4" fill="currentColor"/>',
+    korona: '<path d="M40 77l4-24 16 11 16-11 4 24z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 83h36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="44" cy="49" r="2.6" fill="currentColor"/><circle cx="60" cy="44" r="2.8" fill="currentColor"/><circle cx="76" cy="49" r="2.6" fill="currentColor"/>',
+    kalendar: '<rect x="42" y="48" width="36" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M42 59h36M52 43v9M68 43v9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="53" cy="69" r="2.5" fill="currentColor"/><circle cx="60" cy="69" r="2.5" fill="currentColor"/><circle cx="67" cy="69" r="2.5" fill="currentColor"/>',
+    kompas: '<circle cx="60" cy="62" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><polygon points="60,48 65,62 60,76 55,62" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="60" cy="62" r="3" fill="currentColor"/>',
+    korobka: '<rect x="41" y="58" width="38" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M38 58h44v-8H38zM60 50v33" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 50c-3-8-12-9-12-3 0 4 6 3 12 3s12 1 12-3c0-6-9-5-12 3z" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+    paket: '<rect x="40" y="56" width="40" height="27" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M37 56h46v-8H37zM60 48v35" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M60 48c-4-9-14-9-14-3 0 5 8 3 14 3s14 2 14-3c0-6-10-6-14 3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M49 69l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+
+  function medalSVG(znak, id, isBox){
+    var g1 = 'mg1_' + id, g2 = 'mg2_' + id;
+    var ic = ICONS[znak] || ICONS.zvezda;
+    var forma = isBox
+      ? '<rect x="18" y="28" width="84" height="84" rx="22" fill="url(#'+g1+')" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>'+
+        '<rect x="24" y="34" width="72" height="72" rx="17" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2" stroke-dasharray="3 4"/>'
+      : '<circle cx="60" cy="68" r="44" fill="url(#'+g1+')" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>'+
+        '<circle cx="60" cy="68" r="37" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1.2"/>';
+    return '<svg viewBox="0 0 120 128" aria-hidden="true" style="color:var(--on-dark)">'+
+      '<defs>'+
+        '<radialGradient id="'+g1+'" cx="32%" cy="26%" r="72%">'+
+          '<stop offset="0%" stop-color="var(--acc-l)"/>'+
+          '<stop offset="46%" stop-color="var(--ins)"/>'+
+          '<stop offset="100%" stop-color="var(--dark3)"/>'+
+        '</radialGradient>'+
+        '<linearGradient id="'+g2+'" x1="0" y1="0" x2="1" y2="1">'+
+          '<stop offset="0%" stop-color="rgba(255,255,255,.65)"/>'+
+          '<stop offset="100%" stop-color="rgba(255,255,255,0)"/>'+
+        '</linearGradient>'+
+      '</defs>'+
+      '<circle cx="60" cy="11" r="6" fill="none" stroke="var(--acc)" stroke-width="2.4"/>'+
+      '<rect x="52" y="16" width="16" height="10" rx="3" fill="var(--acc)" stroke="rgba(255,255,255,.5)" stroke-width="1"/>'+
+      forma+
+      '<ellipse cx="46" cy="47" rx="16" ry="8" transform="rotate(-24 46 47)" fill="url(#'+g2+')" opacity=".55"/>'+
+      '<g transform="translate(0,4)">'+ic+'</g>'+
+      '</svg>';
+  }
+
+  document.querySelectorAll('[data-znak]').forEach(function(el, i){
+    if(el.querySelector('img')) return;
+    var isBox = el.dataset.forma === 'paket';
+    el.innerHTML = medalSVG(el.dataset.znak, 'm'+i, isBox);
+  });
+
+  /* разная фаза покачивания у карточек */
+  document.querySelectorAll('.ob .podves').forEach(function(p, i){
+    p.style.setProperty('--sd', (5.2 + (i % 4) * 0.55).toFixed(2) + 's');
+    p.style.setProperty('--dl', (-((i * 1.15) % 4.8)).toFixed(2) + 's');
+  });
+
+  /* 4. Пауза анимации гирлянд и подвесок вне экрана */
+  if(!redu && 'IntersectionObserver' in window){
+    var ioAnim = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        en.target.classList.toggle('zhiva', en.isIntersecting);
+      });
+    }, {threshold: 0.05});
+    document.querySelectorAll('.girlyanda, .ob').forEach(function(el){ ioAnim.observe(el); });
+  } else {
+    document.querySelectorAll('.girlyanda, .ob').forEach(function(el){ el.classList.add('zhiva'); });
+  }
+
+  /* 5. Плавное появление блоков */
+  if(!redu && 'IntersectionObserver' in window){
+    var ioRev = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('vidno');
+          ioRev.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.08});
+    document.querySelectorAll('.poyav').forEach(function(el){ ioRev.observe(el); });
+  } else {
+    document.querySelectorAll('.poyav').forEach(function(el){ el.classList.add('vidno'); });
+  }
+
+  /* 6. Честный таймер акции (data-konec="2026-12-31T23:59:00+03:00" или "+72" только для образца) */
+  document.querySelectorAll('.tajmer[data-konec]').forEach(function(tm){
+    var raw = (tm.dataset.konec || '').trim();
+    if(!raw) return;
+    var end = /^\+\d+$/.test(raw) ? Date.now() + (+raw) * 3600000 : Date.parse(raw);
+    if(isNaN(end)) return;
+    var cells = tm.querySelectorAll('b');
+    function tick(){
+      var diff = Math.max(0, end - Date.now());
+      if(diff <= 0){
+        tm.innerHTML = '<span class="tajmer-konec">Акция завершена</span>';
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff / 3600000) % 24;
+      var m = Math.floor(diff / 60000) % 60;
+      var s = Math.floor(diff / 1000) % 60;
+      var vals = [d, h, m, s];
+      for(var i = 0; i < cells.length && i < 4; i++){
+        cells[i].textContent = String(vals[i]).padStart(2, '0');
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+  });
+
+  /* 7. Автоматический расчёт экономии у пакетов, если заданы data-cena и data-staraya */
+  function fmtRub(n){
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0\u20bd';
+  }
+  document.querySelectorAll('.ekonom[data-cena][data-staraya]').forEach(function(el){
+    var diff = (+el.dataset.staraya) - (+el.dataset.cena);
+    var out = el.querySelector('strong');
+    if(out && diff > 0) out.textContent = fmtRub(diff);
+  });
+
+  /* 8. Фильтры категорий со счётчиком + живой поиск по каталогу и пакетам */
+  var kart = [].slice.call(document.querySelectorAll('.karta'));
+  var filtry = [].slice.call(document.querySelectorAll('.filtr[data-kat]'));
+  var poisk = document.querySelector('.poisk input');
+  var sbrosBtn = document.querySelector('.poisk-sbros');
+  var pusto = document.querySelector('.pusto');
+  var tekKat = 'vse';
+
+  /* считаем количество по категориям при загрузке */
+  filtry.forEach(function(btn){
+    var k = btn.dataset.kat;
+    var n = k === 'vse' ? kart.length : kart.filter(function(c){ return c.dataset.kat === k; }).length;
+    var s = btn.querySelector('.sch');
+    if(s) s.textContent = n;
+  });
+
+  function applyFilter(){
+    var q = poisk ? poisk.value.trim().toLowerCase() : '';
+    if(sbrosBtn) sbrosBtn.hidden = !q;
+    var shown = 0;
+    kart.forEach(function(c){
+      var okKat = tekKat === 'vse' || c.dataset.kat === tekKat;
+      var txt = (c.dataset.poisk || c.textContent || '').toLowerCase();
+      var okQ = !q || txt.indexOf(q) !== -1;
+      c.hidden = !(okKat && okQ);
+      if(!c.hidden) shown++;
+    });
+    document.querySelectorAll('[data-gruppa]').forEach(function(gr){
+      var hasVis = !!gr.querySelector('.karta:not([hidden])');
+      gr.hidden = !hasVis;
+    });
+    if(pusto) pusto.hidden = shown > 0;
+    filtry.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.kat === tekKat)); });
+  }
+
+  filtry.forEach(function(b){
+    b.addEventListener('click', function(){
+      tekKat = b.dataset.kat || 'vse';
+      applyFilter();
+    });
+  });
+  if(poisk) poisk.addEventListener('input', applyFilter);
+  if(sbrosBtn) sbrosBtn.addEventListener('click', function(){ if(poisk){ poisk.value = ''; poisk.focus(); } applyFilter(); });
+  document.querySelectorAll('[data-sbros]').forEach(function(b){
+    b.addEventListener('click', function(){ tekKat = 'vse'; if(poisk) poisk.value = ''; applyFilter(); });
+  });
+  applyFilter();
+
+  /* 9. Модальные окна «Программа / Состав» (<dialog class="okno">) */
+  var lastOpener = null;
+  document.addEventListener('click', function(e){
+    var op = e.target.closest('[data-okno]');
+    if(op){
+      var d = document.getElementById(op.dataset.okno);
+      if(d && typeof d.showModal === 'function'){
+        lastOpener = op;
+        d.showModal();
+        d.scrollTop = 0;
+      }
+      return;
+    }
+    var cl = e.target.closest('[data-zakryt]');
+    if(cl){
+      var dlg = cl.closest('dialog.okno');
+      if(dlg && dlg.open) dlg.close();
+      return;
+    }
+    if(e.target.matches && e.target.matches('dialog.okno')){
+      var r = e.target.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom){
+        e.target.close();
+      }
+    }
+  });
+  document.querySelectorAll('dialog.okno').forEach(function(d){
+    d.addEventListener('close', function(){ if(lastOpener) lastOpener.focus(); });
+  });
+
+  /* 10. Аккордеон «Перед покупкой» */
+  document.querySelectorAll('.vop-knopka').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.vop');
+      var open = item.classList.toggle('otkr');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+})();
+
+/* Фишка «Подвал с документами»: год всегда текущий, руками не обновлять */
+document.querySelectorAll('.podval .pd-year').forEach(function(y){y.textContent=String(new Date().getFullYear())});
+
+/* Фишка «Окно согласия на cookie»: показываем, пока человек не нажал «Хорошо» или крестик, ответ помним в браузере */
+(function(){
+  var el=document.querySelector('.cookie');if(!el)return;
+  var key='cookie-ok-'+location.hostname, q=location.search+location.hash, m=/[?&#]blok=([\w-]+)/.exec(q);
+  if(m){ if(m[1]==='cookie'){el.classList.add('ck-static');el.hidden=false} else el.hidden=true; return }
+  var ok=null;try{ok=localStorage.getItem(key)}catch(e){}
+  if(ok)return;
+  setTimeout(function(){el.hidden=false},1200);
+  el.addEventListener('click',function(e){
+    if(e.target.closest('.ck-ok,.ck-x')){el.hidden=true;try{localStorage.setItem(key,String(Date.now()))}catch(er){}}
+  });
+})();
+
+</script>
+</body>
+</html>
