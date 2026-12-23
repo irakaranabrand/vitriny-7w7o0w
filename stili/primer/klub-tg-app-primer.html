@@ -87,12 +87,12 @@ html:not(.js) .tab{display:block}
 
 /* нижняя таблетка вкладок - только телефон */
 .dok{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;height:66px;padding:6px;
-  display:grid;grid-template-columns:repeat(5,1fr);background:var(--dark);border-radius:999px;box-shadow:0 18px 34px -14px color-mix(in srgb,var(--dark) 75%,transparent)}
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--dark);border-radius:999px;box-shadow:0 18px 34px -14px color-mix(in srgb,var(--dark) 75%,transparent)}
 .dok a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--on-dark-mute);font:700 10.5px/1 var(--fb);border-radius:999px;transition:color .3s}
 .dok a .i{width:21px;height:21px;transition:transform .45s var(--pruzh)}
 .dok a.tek{color:var(--ink)}
 .dok a.tek .i{transform:translateY(-1px) scale(1.08)}
-.dok-i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;background:var(--acc);transform:translateX(calc(var(--i,0)*100%));transition:transform .55s var(--pruzh)}
+.dok-i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/var(--n,5));border-radius:999px;background:var(--acc);transform:translateX(calc(var(--i,0)*100%));transition:transform .55s var(--pruzh)}
 @media (min-width:900px){.dok{display:none}}
 
 /* ===== общие детали ===== */
@@ -502,6 +502,70 @@ html.list-on,html.list-on body{overflow:hidden}
 .sled b{font:700 18px/1.2 var(--fd)}
 .sled .i{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--acc);color:var(--ink)}
 
+/* ===== квесты: ключи, карточки-талоны, значки, розыгрыш, общая цель ===== */
+@media (max-width:480px){.dok a{font-size:9.5px;letter-spacing:-.02em}}
+.rail-kl{margin-left:auto;font:600 12px/1 var(--fm);font-style:normal;background:var(--acc);color:var(--ink);min-width:24px;padding:6px 7px;border-radius:999px;text-align:center}
+.svyazka{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px 18px;border-radius:var(--r);background:var(--acc-50)}
+.sv-kl{display:flex;flex:none;padding-left:14px}
+.sv-kl i{width:46px;height:46px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;background:var(--dark);color:var(--acc);border:2px solid var(--acc-50);transition:transform .6s var(--pruzh),opacity .4s,background .3s}
+.sv-kl i:nth-child(odd){transform:rotate(-14deg)}.sv-kl i:nth-child(even){transform:rotate(10deg)}
+.sv-kl i.pust{background:transparent;color:var(--t3);border:2px dashed var(--s-ink2)}
+.sv-t{font:700 19px/1.2 var(--fd)}
+.sv-p{font-size:14.5px;color:var(--t2);margin-top:4px;line-height:1.4}
+.kvesty-s{display:grid;gap:16px;margin-top:22px}
+@media (min-width:620px){.kvesty-s{grid-template-columns:1fr 1fr}}
+@media (min-width:1200px){.kvesty-s{grid-template-columns:repeat(3,1fr)}}
+.kv{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:22px;padding:18px 18px 18px 34px;box-shadow:var(--ten)}
+.kv-zub{position:absolute;left:0;top:0;bottom:0;width:18px;border-radius:22px 0 0 22px;background:radial-gradient(circle at 18px 9px,var(--card) 4px,transparent 4.5px) 0 0/18px 18px,var(--s-ink2)}
+.kv[data-status=rabota] .kv-zub{background:radial-gradient(circle at 18px 9px,var(--card) 4px,transparent 4.5px) 0 0/18px 18px,var(--ins)}
+.kv[data-status=gotov] .kv-zub{background:radial-gradient(circle at 18px 9px,var(--card) 4px,transparent 4.5px) 0 0/18px 18px,var(--acc)}
+.kv-v{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kv-polka{font:700 20px/1 var(--fr);color:var(--ins)}
+.kv-min{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 var(--fm);color:var(--t2);white-space:nowrap}
+.kv-min .i{width:15px;height:15px}
+.kv h3{font-size:19px;font-weight:700;line-height:1.2;margin-top:12px}
+.kv p{font-size:14.5px;line-height:1.45;color:var(--t2);margin:7px 0 16px}
+.kv-n{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.kv-n .knopka{flex:1 1 auto;padding:0 16px;font-size:14.5px}
+.kv-idti,.kv-gotov,.kv-itog{display:none}
+.kv[data-status=rabota] .kv-otkr,.kv[data-status=gotov] .kv-otkr{display:none}
+.kv[data-status=rabota] .kv-idti,.kv[data-status=rabota] .kv-gotov{display:inline-flex}
+.kv[data-status=gotov] .kv-itog{display:inline-flex;align-items:center;gap:8px;min-height:46px;font-weight:800;color:var(--acc-ink)}
+.kv-otkr.sprosit{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.kv-otkr.sprosit .i{color:var(--acc);animation:povorot .5s var(--pruzh)}
+@keyframes povorot{from{transform:rotate(0)}50%{transform:rotate(-70deg)}to{transform:rotate(0)}}
+.znachki{margin-top:34px}
+.zn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px}
+@media (min-width:760px){.zn{grid-template-columns:repeat(6,1fr)}}
+.zn li{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;color:var(--t2)}
+.zn b{font-weight:700;font-size:13px;line-height:1.25}
+.zn-m{width:62px;height:62px;border-radius:50% 50% 50% 16px;display:grid;place-items:center;font:700 24px/1 var(--fd);color:var(--t3);border:2px dashed var(--s-ink2);transition:background .4s,color .4s}
+.zn li.est{color:var(--ink)}
+.zn li.est .zn-m{background:var(--dark);border:2px solid var(--dark);color:var(--acc);transform:rotate(-6deg)}
+.zn li.nov .zn-m{animation:pryg .7s var(--pruzh)}
+.rozygrysh h2{display:flex;gap:12px;align-items:flex-start}
+.rozygrysh h2 .i{width:28px;height:28px;color:var(--acc);margin-top:1px}
+.rozygrysh .otschet{margin-top:18px}
+.rozygrysh .ot b{color:var(--ink)}
+.rozygrysh .ot small,.rozygrysh .otschet>i{color:var(--on-dark-mute)}
+.dopusk{margin-top:20px;padding-top:16px;border-top:1px dashed var(--dark-line)}
+.rozygrysh .dopusk p{margin:0;color:var(--on-dark);font-weight:700}
+.dopusk small{color:var(--on-dark-mute)}
+.dp-p,.vm-p{height:10px;border-radius:10px;background:var(--dark2);margin:10px 0;overflow:hidden}
+.dp-p i,.vm-p i{display:block;height:100%;width:0;border-radius:10px;background:var(--acc);transition:width 1s var(--plavno)}
+.vm-p{background:var(--bg2)}
+.za li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;padding:11px 0;border-top:1px dashed var(--line)}
+.za li:first-child{border-top:0;padding-top:2px}
+.za b{font:600 20px/1 var(--fm);color:var(--ins)}
+.za span{display:flex;flex-direction:column;font-weight:700;font-size:15px;line-height:1.35}
+.za small{font-weight:600}
+.vm-ch{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.vm-ch b{font:600 46px/1 var(--fm)}
+.zhizn{margin:16px 0 18px}
+.zhizn li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.35}
+.zhizn .ava{width:32px;height:32px;font-size:13px;box-shadow:none}
+.vmeste .knopka{width:100%}
+
 /* всплывашка */
 .tost{position:fixed;z-index:90;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100% - 32px);width:max-content;
   background:var(--dark);color:var(--on-dark);font-weight:700;font-size:14.5px;line-height:1.35;padding:12px 18px;border-radius:18px;box-shadow:0 14px 30px -12px var(--dark);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--pruzh);text-align:center}
@@ -520,6 +584,8 @@ html.blok-mode .list{position:static}
 html.blok-mode .list-fon{display:none}
 html.blok-mode .list-in{position:static;transform:none;border-radius:0;overflow:visible;width:auto;box-shadow:none}
 html.blok-mode .ur-sh{position:static}
+html.blok-mode .znachki .yar,html.blok-mode .rozygrysh .yar,html.blok-mode .vmeste .yar{top:7px}
+html.blok-mode .znachki,html.blok-mode .rozygrysh,html.blok-mode .vmeste{padding-top:42px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -598,7 +664,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   КАТАЛОГ БЛОКОВ стиля «Клуб в Telegram-приложении» (klub-tg-app): кабинет участницы, который открывается внутри
   Telegram как мини-приложение и тем же файлом в браузере. ВСЁ В ОДНОМ МЕСТЕ: задание дня, программы, уроки, календарь,
   малые группы, профиль. Урок открывается листом ВНУТРИ приложения, наружу ведут только канал и чат (правило «одна дверь»).
-  Вкладки: Сегодня · Программы · Календарь · Круги · Профиль. Переключаются без перезагрузки (адрес #segodnya, #programmy...).
+  Вкладки: Сегодня · Программы · Квесты · Календарь · Круги · Профиль. Переключаются без перезагрузки (адрес #segodnya, #programmy...).
   Урок: адрес #urok-2 (номер = data-urok у <article class="ur">). Уроков несколько - размножь article целиком.
   На телефоне снизу плавающая панель вкладок, от 900 px слева колонка меню.
   Это живой макет: он не принимает оплату, не хранит людей и ничего не запоминает. Работающее приложение делается отдельно.
@@ -633,6 +699,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <symbol id="t-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="t-cam" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.3"/></symbol>
   <symbol id="t-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="t-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.6"/><path d="M11.4 12.1L20 3.5M16.2 7.3l3 3M13.6 9.9l1.8 1.8"/></symbol>
+  <symbol id="t-gift" viewBox="0 0 24 24"><path d="M4.5 11.5V20h15v-8.5M3.5 7.5h17v4h-17zM12 7.5V20"/><path d="M12 7.5C9 7.5 7 6.4 7 4.9 7 3 10.6 2.8 12 7.5 13.4 2.8 17 3 17 4.9c0 1.5-2 2.6-5 2.6z"/></symbol>
   <symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
 </svg>
 
@@ -644,6 +712,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <nav class="rail-nav">
     <a href="#segodnya" data-tab="segodnya"><svg class="i"><use href="#t-sun"/></svg>Сегодня</a>
     <a href="#programmy" data-tab="programmy"><svg class="i"><use href="#t-book"/></svg>Программы</a>
+    <a href="#kvesty" data-tab="kvesty"><svg class="i"><use href="#t-key"/></svg>Квесты<em class="rail-kl"><span class="kl-n">0</span></em></a>
     <a href="#kalendar" data-tab="kalendar"><svg class="i"><use href="#t-cal"/></svg>Календарь</a>
     <a href="#krugi" data-tab="krugi"><svg class="i"><use href="#t-krug"/></svg>Круги</a>
     <a href="#profil" data-tab="profil"><svg class="i"><use href="#t-user"/></svg>Профиль</a>
@@ -817,6 +886,118 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </article>
 </section>
 
+<!-- ===== ВКЛАДКА «КВЕСТЫ»: игра вокруг учёбы, чтобы в чате была жизнь. Ключи даёт подписка (data-klyuchi - сколько сейчас,
+  data-v-mesyac - сколько приходит в месяц), ключ открывает один квест на выбор, квест даёт вещь на руках, значок и билеты.
+  Билеты ведут к розыгрышу недели и финалу месяца, работы видит весь чат. Статус квеста: zakryt / rabota / gotov.
+  data-znachok у квеста = data-zn у значка: сделала квест - значок загорается. data-bilety-kv - билетов за квест.
+  Розыгрыш по случаю проводится по опубликованным правилам (скилл yurist). Призов нет - блок .rozygrysh удалить -->
+<section class="tab" id="kvesty" data-tab="kvesty" data-klyuchi="2" data-v-mesyac="3" data-kogda="1 января" data-bilety-kv="2">
+  <div class="privet rv"><h1>Квесты</h1><p class="pod">Отдых от уроков: один вечер, и у тебя вещь, которую хочется показать</p></div>
+
+  <article class="svyazka rv" aria-label="Мои ключи">
+    <div class="sv-kl" aria-hidden="true"></div>
+    <div><p class="sv-t"><b class="kl-n">0</b> <span class="kl-slovo">ключей</span> на руках</p><p class="sv-p">Каждый месяц подписки даёт 3 ключа. Один ключ открывает один квест на выбор, ключи не сгорают</p></div>
+  </article>
+
+  <div class="kvesty-s">
+    <article class="kv rv" data-status="rabota" data-znachok="1">
+      <span class="kv-zub" aria-hidden="true"></span>
+      <div class="kv-v"><span class="kv-polka">на вечер</span><span class="kv-min"><svg class="i"><use href="#t-clock"/></svg>25 мин</span></div>
+      <h3>Открытка другу за один вечер</h3>
+      <p>Готовая открытка А6 с подписью, которую можно отправить почтой</p>
+      <div class="kv-n"><button type="button" class="knopka kontur kv-otkr"><svg class="i"><use href="#t-key"/></svg><span>Открыть за 1 ключ</span></button><button type="button" class="knopka temn kv-idti">Открыть квест</button><button type="button" class="knopka svet kv-gotov">Сделала</button><span class="kv-itog"><svg class="i"><use href="#t-check"/></svg>сделано</span></div>
+    </article>
+    <article class="kv rv" data-status="gotov" data-znachok="2">
+      <span class="kv-zub" aria-hidden="true"></span>
+      <div class="kv-v"><span class="kv-polka">для себя</span><span class="kv-min"><svg class="i"><use href="#t-clock"/></svg>15 мин</span></div>
+      <h3>Карта своих красок</h3>
+      <p>Лист со всеми твоими цветами и смесями, висит над столом</p>
+      <div class="kv-n"><button type="button" class="knopka kontur kv-otkr"><svg class="i"><use href="#t-key"/></svg><span>Открыть за 1 ключ</span></button><button type="button" class="knopka temn kv-idti">Открыть квест</button><button type="button" class="knopka svet kv-gotov">Сделала</button><span class="kv-itog"><svg class="i"><use href="#t-check"/></svg>сделано</span></div>
+    </article>
+    <article class="kv rv" data-status="zakryt" data-znachok="3">
+      <span class="kv-zub" aria-hidden="true"></span>
+      <div class="kv-v"><span class="kv-polka">в подарок</span><span class="kv-min"><svg class="i"><use href="#t-clock"/></svg>30 мин</span></div>
+      <h3>Четыре закладки из одного листа</h3>
+      <p>Четыре закладки с ветками и ягодами, перевязанные ниткой</p>
+      <div class="kv-n"><button type="button" class="knopka kontur kv-otkr"><svg class="i"><use href="#t-key"/></svg><span>Открыть за 1 ключ</span></button><button type="button" class="knopka temn kv-idti">Открыть квест</button><button type="button" class="knopka svet kv-gotov">Сделала</button><span class="kv-itog"><svg class="i"><use href="#t-check"/></svg>сделано</span></div>
+    </article>
+    <article class="kv rv" data-status="zakryt" data-znachok="4">
+      <span class="kv-zub" aria-hidden="true"></span>
+      <div class="kv-v"><span class="kv-polka">на вечер</span><span class="kv-min"><svg class="i"><use href="#t-clock"/></svg>20 мин</span></div>
+      <h3>Вид из твоего окна</h3>
+      <p>Маленький пейзаж с натуры, даже если за окном двор</p>
+      <div class="kv-n"><button type="button" class="knopka kontur kv-otkr"><svg class="i"><use href="#t-key"/></svg><span>Открыть за 1 ключ</span></button><button type="button" class="knopka temn kv-idti">Открыть квест</button><button type="button" class="knopka svet kv-gotov">Сделала</button><span class="kv-itog"><svg class="i"><use href="#t-check"/></svg>сделано</span></div>
+    </article>
+    <article class="kv rv" data-status="zakryt" data-znachok="5">
+      <span class="kv-zub" aria-hidden="true"></span>
+      <div class="kv-v"><span class="kv-polka">для дома</span><span class="kv-min"><svg class="i"><use href="#t-clock"/></svg>30 мин</span></div>
+      <h3>Рамка и паспарту из картона</h3>
+      <p>Работа в рамке на стене, без похода в мастерскую</p>
+      <div class="kv-n"><button type="button" class="knopka kontur kv-otkr"><svg class="i"><use href="#t-key"/></svg><span>Открыть за 1 ключ</span></button><button type="button" class="knopka temn kv-idti">Открыть квест</button><button type="button" class="knopka svet kv-gotov">Сделала</button><span class="kv-itog"><svg class="i"><use href="#t-check"/></svg>сделано</span></div>
+    </article>
+    <article class="kv rv" data-status="zakryt" data-znachok="6">
+      <span class="kv-zub" aria-hidden="true"></span>
+      <div class="kv-v"><span class="kv-polka">в подарок</span><span class="kv-min"><svg class="i"><use href="#t-clock"/></svg>25 мин</span></div>
+      <h3>Портрет кота в три пятна</h3>
+      <p>Кот, которого узнают хозяева. Подойдёт и собака</p>
+      <div class="kv-n"><button type="button" class="knopka kontur kv-otkr"><svg class="i"><use href="#t-key"/></svg><span>Открыть за 1 ключ</span></button><button type="button" class="knopka temn kv-idti">Открыть квест</button><button type="button" class="knopka svet kv-gotov">Сделала</button><span class="kv-itog"><svg class="i"><use href="#t-check"/></svg>сделано</span></div>
+    </article>
+  </div>
+
+  <article class="karta znachki rv" id="znachki">
+    <span class="yar">мои значки · <span class="zn-est">0</span> из <span class="zn-vsego">0</span></span>
+    <ul class="zn">
+      <li data-zn="1"><span class="zn-m">П</span><b>Почтальон</b></li>
+      <li data-zn="2"><span class="zn-m">К</span><b>Колорист</b></li>
+      <li data-zn="3"><span class="zn-m">С</span><b>Садовница</b></li>
+      <li data-zn="4"><span class="zn-m">С</span><b>Соседка</b></li>
+      <li data-zn="5"><span class="zn-m">Х</span><b>Хозяйка галереи</b></li>
+      <li data-zn="6"><span class="zn-m">К</span><b>Кошатница</b></li>
+    </ul>
+  </article>
+
+  <div class="kol2">
+  <div class="kol">
+    <article class="zadanie rozygrysh rv" id="rozygrysh" data-efir="2026-12-27T20:00:00+03:00">
+      <span class="yar">розыгрыш 27.12</span>
+      <h2><svg class="i"><use href="#t-gift"/></svg>Набор кистей из белки</h2>
+      <p>Участвуют все, кто получил на этой неделе хотя бы один билет. Список билетов выкладываем в чат за час</p>
+      <div class="otschet" aria-label="До розыгрыша">
+        <span class="ot"><b data-ch="d">00</b><small>дн</small></span><i>:</i>
+        <span class="ot"><b data-ch="h">00</b><small>ч</small></span><i>:</i>
+        <span class="ot"><b data-ch="m">00</b><small>мин</small></span><i>:</i>
+        <span class="ot"><b data-ch="s">00</b><small>сек</small></span>
+      </div>
+      <div class="dopusk" data-nado="5"><p><span class="dp-t"></span></p><div class="dp-p"><i></i></div><small>В финале 30 декабря: разбор работы на эфире и три набора бумаги</small></div>
+    </article>
+    <article class="karta rv">
+      <span class="yar">за что билеты</span>
+      <ul class="za">
+      <li><b>+1</b><span>Первая работа по уроку<small>фото в чат, один раз на старте</small></span></li>
+      <li><b>+2</b><span>Любой пройденный квест<small>фото или видео в чат</small></span></li>
+      <li><b>+2</b><span>Работа недели<small>раз в неделю, в стену побед</small></span></li>
+      <li><b>+1</b><span>Помогла другой участнице<small>три «спасибо» за неделю</small></span></li>
+      </ul>
+    </article>
+  </div>
+  <div class="kol">
+    <article class="karta vmeste rv" id="vmeste" data-sdelano="37" data-cel="50">
+      <span class="yar">делаем вместе</span>
+      <p class="vm-ch"><b class="vm-n">0</b><span>из <span class="vm-c"></span> работ</span></p>
+      <div class="vm-p"><i></i></div>
+      <p class="pod">Закроем цель вместе - всем откроется дополнительный эфир «Зимний лес»</p>
+      <ul class="zhizn">
+      <li><span class="ava" data-pd="bukva">О</span><span><b data-pd="imya">Оля</b> закрыла квест «Вид из окна»</span><small>12 мин</small></li>
+      <li><span class="ava" data-pd="bukva">Д</span><span><b data-pd="imya">Даша</b> помогла с бумагой и получила билет</span><small>1 ч</small></li>
+      <li><span class="ava" data-pd="bukva">Н</span><span><b data-pd="imya">Наташа</b> повесила первую работу в рамке</span><small>3 ч</small></li>
+      <li><span class="ava" data-pd="bukva">К</span><span><b data-pd="imya">Катя</b> получила значок «Колорист»</span><small>вчера</small></li>
+      </ul>
+      <a class="knopka temn" href="https://t.me/primer_chat_kluba" target="_blank" rel="noopener"><svg class="i"><use href="#t-chat"/></svg>Показать работу в чате</a>
+    </article>
+  </div>
+  </div>
+</section>
+
 <!-- ===== ВКЛАДКА «КАЛЕНДАРЬ»: месяц сеткой с точками событий, фильтр по категориям, события по датам, «В календарь».
   data-mesyac у .kal - месяц сетки в виде 2026-12. У события: data-start (2026-12-14T19:00:00+03:00), data-dlit (минуты),
   data-kat: efir (эфир), otkrytie (открытие урока или модуля), krug (круги), dedlayn (дедлайн).
@@ -979,6 +1160,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <span class="dok-i" aria-hidden="true"></span>
   <a href="#segodnya" data-tab="segodnya"><svg class="i"><use href="#t-sun"/></svg><span>Сегодня</span></a>
   <a href="#programmy" data-tab="programmy"><svg class="i"><use href="#t-book"/></svg><span>Программы</span></a>
+  <a href="#kvesty" data-tab="kvesty"><svg class="i"><use href="#t-key"/></svg><span>Квесты</span></a>
   <a href="#kalendar" data-tab="kalendar"><svg class="i"><use href="#t-cal"/></svg><span>Календарь</span></a>
   <a href="#krugi" data-tab="krugi"><svg class="i"><use href="#t-krug"/></svg><span>Круги</span></a>
   <a href="#profil" data-tab="profil"><svg class="i"><use href="#t-user"/></svg><span>Профиль</span></a>
@@ -1123,7 +1305,7 @@ if(tg){try{tg.ready();tg.expand()}catch(e){}}
 
 /* ===== билеты: общий счёт в шапке и в профиле, +1 летит от кнопки ===== */
 var bil=parseInt(app.dataset.bilety,10)||0;
-function risBil(){$('.bil-n').forEach(function(b){b.textContent=bil})}
+function risBil(){$('.bil-n').forEach(function(b){b.textContent=bil});kvPolosy()}
 function plusBil(k,za,ot){bil+=k;risBil();$('.bil-n').forEach(pryg);
   if(ot&&ot.getBoundingClientRect){var r=ot.getBoundingClientRect(),f=D.createElement('span');f.className='letit';f.textContent='+'+k;
     f.style.left=Math.min(innerWidth-60,Math.max(8,r.left+r.width/2-20))+'px';f.style.top=Math.max(8,r.top-6)+'px';D.body.appendChild(f);setTimeout(function(){f.remove()},1100)}
@@ -1137,11 +1319,12 @@ function vzvesti(scope){$('.rv',scope).forEach(function(e,i){e.classList.remove(
 
 /* ===== вкладки ===== */
 var TABS=$('.tab').map(function(t){return t.id}),cur=TABS[0]||'segodnya',dok=D.querySelector('.dok');
+if(dok)dok.style.setProperty('--n',$('a[data-tab]',dok).length||5);
 function pokazat(id){cur=id;
   $('.tab').forEach(function(t){t.classList.toggle('tek',t.id===id)});
   $('[data-tab]').forEach(function(a){if(a.tagName==='A')a.classList.toggle('tek',a.dataset.tab===id)});
   if(dok)dok.style.setProperty('--i',Math.max(0,TABS.indexOf(id)));
-  var t=D.getElementById(id);if(t){vzvesti(t);if(id==='profil')lestnica()}}
+  var t=D.getElementById(id);if(t){vzvesti(t);if(id==='profil')lestnica();if(id==='kvesty')kvPolosy()}}
 $('a[data-tab]').forEach(function(a){a.addEventListener('click',function(){if(location.hash==='#'+a.dataset.tab){window.scrollTo({top:0,behavior:'smooth'})}})});
 
 /* ===== урок листом поверх вкладки ===== */
@@ -1239,6 +1422,25 @@ $('.sdat').forEach(function(s){var inp=s.querySelector('input[type=file]'),prev=
     say('Работа в стене побед. +1 билет')})});
 $('.sled').forEach(function(b){b.addEventListener('click',function(){var u=b.closest('.ur'),n=u&&u.dataset.sled;
   if(n&&urokN(n)){location.replace('#urok-'+n);return}say((u&&u.dataset.sledNet)||'Следующий урок откроется по расписанию')})});
+
+/* ===== КВЕСТЫ: ключ открывает квест (второе нажатие подтверждает), «Сделала» зажигает значок и даёт билеты ===== */
+function kvPolosy(){$('.dopusk').forEach(function(d){var n=+d.dataset.nado||1,ost=Math.max(0,n-bil),t=d.querySelector('.dp-t'),i=d.querySelector('i');
+    if(t)t.textContent=ost?'До финала месяца ещё '+ost+' '+slovo(ost,'билет','билета','билетов'):'Ты в финале месяца';if(i)i.style.width=Math.min(100,bil/n*100)+'%'});
+  $('.vmeste').forEach(function(v){var s=+v.dataset.sdelano||0,c=+v.dataset.cel||1;v.querySelector('.vm-n').textContent=s;v.querySelector('.vm-c').textContent=c;v.querySelector('.vm-p i').style.width=Math.min(100,s/c*100)+'%'})}
+$('#kvesty').forEach(function(q){var kl=+q.dataset.klyuchi||0,vm=+q.dataset.vMesyac||kl,box=q.querySelector('.sv-kl');
+  for(var i=0;box&&i<Math.max(vm,kl);i++){var x=D.createElement('i');x.innerHTML='<svg class="i"><use href="#t-key"/></svg>';box.appendChild(x)}
+  function risKl(){$('.kl-n').forEach(function(b){b.textContent=kl});$('.kl-slovo',q).forEach(function(b){b.textContent=slovo(kl,'ключ','ключа','ключей')});if(box)$('i',box).forEach(function(x,k){x.classList.toggle('pust',k>=kl)})}
+  function risZn(nov){var li=$('.zn li',q),n=0;li.forEach(function(l){var kv=q.querySelector('.kv[data-znachok="'+l.dataset.zn+'"]'),on=!!kv&&kv.dataset.status==='gotov';l.classList.toggle('est',on);if(on)n++;if(nov===l.dataset.zn)l.classList.add('nov')});
+    var a=q.querySelector('.zn-est'),b=q.querySelector('.zn-vsego');if(a)a.textContent=n;if(b)b.textContent=li.length}
+  $('.kv',q).forEach(function(k){var o=k.querySelector('.kv-otkr'),sp=o.querySelector('span'),base=sp.textContent,t0;
+    function sbros(){clearTimeout(t0);o.classList.remove('sprosit');sp.textContent=base}
+    o.addEventListener('click',function(){if(!kl){say('Ключи кончились. Новые придут '+(q.dataset.kogda||'в следующем месяце'));return}
+      if(!o.classList.contains('sprosit')){o.classList.add('sprosit');sp.textContent='Потратить ключ?';t0=setTimeout(sbros,4000);return}
+      sbros();kl--;k.dataset.status='rabota';risKl();say('Квест открыт. Осталось: '+kl+' '+slovo(kl,'ключ','ключа','ключей'))});
+    k.querySelector('.kv-idti').addEventListener('click',function(){say('Квест откроется здесь же листом, как урок. В макете это пример')});
+    k.querySelector('.kv-gotov').addEventListener('click',function(){var b=+q.dataset.biletyKv||1;k.dataset.status='gotov';risZn(k.dataset.znachok);
+      $('.vmeste',q).forEach(function(v){v.dataset.sdelano=(+v.dataset.sdelano||0)+1});plusBil(b,'Квест «'+k.querySelector('h3').textContent+'»',k);say('Значок твой. +'+b+' '+slovo(b,'билет','билета','билетов')+', покажи работу в чате')})});
+  risKl();risZn()});
 
 /* ===== КАЛЕНДАРЬ ===== */
 var MES=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],DN=['вс','пн','вт','ср','чт','пт','сб'];
